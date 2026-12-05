@@ -3,6 +3,14 @@ export const fmtInt = (n) => Math.round(n).toLocaleString('id-ID');
 export const fmtDec = (n, d = 2) =>
   Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
 
+export const fmtRpShort = (rp) => {
+  const val = Number(rp) || 0;
+  if (val >= 1e12) return `Rp ${fmtDec(val / 1e12, 2)} T`;
+  if (val >= 1e9) return `Rp ${fmtDec(val / 1e9, 1)} M`;
+  if (val >= 1e6) return `Rp ${fmtDec(val / 1e6, 1)} Jt`;
+  return `Rp ${fmtInt(val)}`;
+};
+
 export function calcMedian(sortedArr) {
   if (!sortedArr.length) return 0;
   const mid = Math.floor(sortedArr.length / 2);
@@ -11,13 +19,15 @@ export function calcMedian(sortedArr) {
     : sortedArr[mid];
 }
 
-export function calcPcrPrediction(reg) {
+export function calcPcrPrediction(reg, modelSummary) {
   const [pc0, pc1, pc2, pc3] = reg.pcs;
-  return 2825078.04 + 497469.26 * pc0 + 30509.17 * pc1 - 110224.37 * pc2 + 620639.18 * pc3;
+  const intercept = modelSummary?.intercept ?? 2944880.19;
+  const [b0, b1, b2, b3] = modelSummary?.betas ?? [496088.91, -110744.71, -116080.93, 434890.06];
+  return intercept + b0 * pc0 + b1 * pc1 + b2 * pc2 + b3 * pc3;
 }
 
-export function calcRegionGap(reg) {
-  return Math.max(0, calcPcrPrediction(reg) - reg.y_total);
+export function calcRegionGap(reg, modelSummary) {
+  return Math.max(0, calcPcrPrediction(reg, modelSummary) - reg.y_total);
 }
 
 export function calcInfraComparison(regions, items) {
