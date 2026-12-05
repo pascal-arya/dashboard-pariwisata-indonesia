@@ -1,0 +1,2744 @@
+{
+  "variables": [
+    {
+      "key": "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang",
+      "label": "Akomodasi Hotel Nonbintang",
+      "jabar_mean": 122.75,
+      "jabar_std": 149.96,
+      "imp_beta": 0.0511,
+      "corr_y": 0.3621,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Kamar yang Tersedia pada Hotel Nonbintang",
+      "label": "Kamar Hotel Nonbintang",
+      "jabar_mean": 2257.12,
+      "jabar_std": 2399.98,
+      "imp_beta": 0.0891,
+      "corr_y": 0.4315,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang",
+      "label": "Tempat Tidur Hotel Nonbintang",
+      "jabar_mean": 3339.38,
+      "jabar_std": 3724.58,
+      "imp_beta": 0.0631,
+      "corr_y": 0.4446,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Akomodasi yang Tersedia pada Hotel Bintang",
+      "label": "Akomodasi Hotel Bintang",
+      "jabar_mean": 27.08,
+      "jabar_std": 43.16,
+      "imp_beta": 0.1261,
+      "corr_y": 0.5421,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Kamar yang Tersedia pada Hotel Bintang",
+      "label": "Kamar Hotel Bintang",
+      "jabar_mean": 2553.0,
+      "jabar_std": 4153.01,
+      "imp_beta": 0.1309,
+      "corr_y": 0.5614,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang",
+      "label": "Tempat Tidur Hotel Bintang",
+      "jabar_mean": 3769.67,
+      "jabar_std": 6078.99,
+      "imp_beta": 0.1299,
+      "corr_y": 0.5747,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)",
+      "label": "Potensi ODTW",
+      "jabar_mean": 50.33,
+      "jabar_std": 55.36,
+      "imp_beta": -0.004,
+      "corr_y": 0.2564,
+      "high_imp": false
+    },
+    {
+      "key": "Jumlah Rumah Sakit Umum",
+      "label": "Rumah Sakit Umum",
+      "jabar_mean": 15.42,
+      "jabar_std": 12.97,
+      "imp_beta": 0.0213,
+      "corr_y": 0.2544,
+      "high_imp": false
+    },
+    {
+      "key": "Jumlah Rumah Sakit Khusus",
+      "label": "Rumah Sakit Khusus",
+      "jabar_mean": 2.17,
+      "jabar_std": 3.31,
+      "imp_beta": 0.1338,
+      "corr_y": 0.4042,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Puskesmas Rawat Inap",
+      "label": "Puskesmas Rawat Inap",
+      "jabar_mean": 11.12,
+      "jabar_std": 11.37,
+      "imp_beta": 0.22,
+      "corr_y": 0.1152,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Puskesmas Non Rawat Inap",
+      "label": "Puskesmas Non Rawat Inap",
+      "jabar_mean": 32.71,
+      "jabar_std": 20.28,
+      "imp_beta": -0.0741,
+      "corr_y": 0.2204,
+      "high_imp": false
+    },
+    {
+      "key": "Jumlah Klinik Pratama",
+      "label": "Klinik Pratama",
+      "jabar_mean": 155.12,
+      "jabar_std": 130.88,
+      "imp_beta": 0.0572,
+      "corr_y": 0.3508,
+      "high_imp": true
+    },
+    {
+      "key": "Jumlah Posyandu",
+      "label": "Posyandu",
+      "jabar_mean": 2105.17,
+      "jabar_std": 1293.06,
+      "imp_beta": -0.0102,
+      "corr_y": 0.1743,
+      "high_imp": false
+    }
+  ],
+  "regions": [
+    {
+      "name": "Bogor",
+      "cluster": 1,
+      "cluster_name": "Cluster 1: Destinasi Wisata Alam & Nonbintang",
+      "cluster_short": "Wisata Alam",
+      "cluster_color": "#059669",
+      "y_total": 5069798,
+      "y_nusan": 4778893,
+      "y_manca": 290905,
+      "pcs": [
+        4.835,
+        3.133,
+        1.929,
+        0.075
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 545.0,
+          "z": 2.816,
+          "c_mean": 329.33,
+          "gap_c_pct": 65.5,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 7247.0,
+          "z": 2.079,
+          "c_mean": 4997.33,
+          "gap_c_pct": 45.0,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 12653.0,
+          "z": 2.501,
+          "c_mean": 8066.17,
+          "gap_c_pct": 56.9,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 59.0,
+          "z": 0.74,
+          "c_mean": 26.83,
+          "gap_c_pct": 119.9,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 6590.0,
+          "z": 0.972,
+          "c_mean": 2368.33,
+          "gap_c_pct": 178.3,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 10725.0,
+          "z": 1.144,
+          "c_mean": 3730.17,
+          "gap_c_pct": 187.5,
+          "q": "Q2"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 121.0,
+          "z": 1.277,
+          "c_mean": 117.83,
+          "gap_c_pct": 2.7,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 31.0,
+          "z": 1.202,
+          "c_mean": 12.5,
+          "gap_c_pct": 148.0,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 0.17,
+          "gap_c_pct": 500.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 30.0,
+          "z": 1.66,
+          "c_mean": 16.0,
+          "gap_c_pct": 87.5,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 71.0,
+          "z": 1.888,
+          "c_mean": 42.33,
+          "gap_c_pct": 67.7,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 286.0,
+          "z": 1.0,
+          "c_mean": 140.33,
+          "gap_c_pct": 103.8,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 5169.0,
+          "z": 2.369,
+          "c_mean": 3500.0,
+          "gap_c_pct": 47.7,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Sukabumi",
+      "cluster": 1,
+      "cluster_name": "Cluster 1: Destinasi Wisata Alam & Nonbintang",
+      "cluster_short": "Wisata Alam",
+      "cluster_color": "#059669",
+      "y_total": 2341787,
+      "y_nusan": 2334951,
+      "y_manca": 6836,
+      "pcs": [
+        0.027,
+        1.417,
+        0.585,
+        -1.025
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 207.0,
+          "z": 0.562,
+          "c_mean": 329.33,
+          "gap_c_pct": -37.1,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 3411.0,
+          "z": 0.481,
+          "c_mean": 4997.33,
+          "gap_c_pct": -31.7,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 4932.0,
+          "z": 0.428,
+          "c_mean": 8066.17,
+          "gap_c_pct": -38.9,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 8.0,
+          "z": -0.442,
+          "c_mean": 26.83,
+          "gap_c_pct": -70.2,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 454.0,
+          "z": -0.505,
+          "c_mean": 2368.33,
+          "gap_c_pct": -80.8,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 655.0,
+          "z": -0.512,
+          "c_mean": 3730.17,
+          "gap_c_pct": -82.4,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 61.0,
+          "z": 0.193,
+          "c_mean": 117.83,
+          "gap_c_pct": -48.2,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 9.0,
+          "z": -0.495,
+          "c_mean": 12.5,
+          "gap_c_pct": -28.0,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 0.17,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 10.0,
+          "z": -0.099,
+          "c_mean": 16.0,
+          "gap_c_pct": -37.5,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 48.0,
+          "z": 0.754,
+          "c_mean": 42.33,
+          "gap_c_pct": 13.4,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 105.0,
+          "z": -0.383,
+          "c_mean": 140.33,
+          "gap_c_pct": -25.2,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 3583.0,
+          "z": 1.143,
+          "c_mean": 3500.0,
+          "gap_c_pct": 2.4,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Cianjur",
+      "cluster": 1,
+      "cluster_name": "Cluster 1: Destinasi Wisata Alam & Nonbintang",
+      "cluster_short": "Wisata Alam",
+      "cluster_color": "#059669",
+      "y_total": 1909179,
+      "y_nusan": 1798238,
+      "y_manca": 110941,
+      "pcs": [
+        0.569,
+        1.387,
+        -0.426,
+        -0.773
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 222.0,
+          "z": 0.662,
+          "c_mean": 329.33,
+          "gap_c_pct": -32.6,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 3204.0,
+          "z": 0.395,
+          "c_mean": 4997.33,
+          "gap_c_pct": -35.9,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 5250.0,
+          "z": 0.513,
+          "c_mean": 8066.17,
+          "gap_c_pct": -34.9,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 36.0,
+          "z": 0.207,
+          "c_mean": 26.83,
+          "gap_c_pct": 34.2,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 3335.0,
+          "z": 0.188,
+          "c_mean": 2368.33,
+          "gap_c_pct": 40.8,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 5090.0,
+          "z": 0.217,
+          "c_mean": 3730.17,
+          "gap_c_pct": 36.5,
+          "q": "Q2"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 100.0,
+          "z": 0.897,
+          "c_mean": 117.83,
+          "gap_c_pct": -15.1,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 8.0,
+          "z": -0.572,
+          "c_mean": 12.5,
+          "gap_c_pct": -36.0,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 0.17,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 8.0,
+          "z": -0.275,
+          "c_mean": 16.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 39.0,
+          "z": 0.31,
+          "c_mean": 42.33,
+          "gap_c_pct": -7.9,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 71.0,
+          "z": -0.643,
+          "c_mean": 140.33,
+          "gap_c_pct": -49.4,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 2950.0,
+          "z": 0.653,
+          "c_mean": 3500.0,
+          "gap_c_pct": -15.7,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Bandung",
+      "cluster": 1,
+      "cluster_name": "Cluster 1: Destinasi Wisata Alam & Nonbintang",
+      "cluster_short": "Wisata Alam",
+      "cluster_color": "#059669",
+      "y_total": 5085250,
+      "y_nusan": 4147682,
+      "y_manca": 937568,
+      "pcs": [
+        0.849,
+        1.039,
+        1.418,
+        -1.613
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 202.0,
+          "z": 0.528,
+          "c_mean": 329.33,
+          "gap_c_pct": -38.7,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 2676.0,
+          "z": 0.175,
+          "c_mean": 4997.33,
+          "gap_c_pct": -46.5,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 6094.0,
+          "z": 0.74,
+          "c_mean": 8066.17,
+          "gap_c_pct": -24.4,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 19.0,
+          "z": -0.187,
+          "c_mean": 26.83,
+          "gap_c_pct": -29.2,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 1155.0,
+          "z": -0.337,
+          "c_mean": 2368.33,
+          "gap_c_pct": -51.2,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1761.0,
+          "z": -0.33,
+          "c_mean": 3730.17,
+          "gap_c_pct": -52.8,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 77.0,
+          "z": 0.482,
+          "c_mean": 117.83,
+          "gap_c_pct": -34.7,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 17.0,
+          "z": 0.122,
+          "c_mean": 12.5,
+          "gap_c_pct": 36.0,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 0.17,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 4.0,
+          "z": -0.627,
+          "c_mean": 16.0,
+          "gap_c_pct": -75.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 58.0,
+          "z": 1.247,
+          "c_mean": 42.33,
+          "gap_c_pct": 37.0,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 221.0,
+          "z": 0.503,
+          "c_mean": 140.33,
+          "gap_c_pct": 57.5,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 4364.0,
+          "z": 1.747,
+          "c_mean": 3500.0,
+          "gap_c_pct": 24.7,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Garut",
+      "cluster": 1,
+      "cluster_name": "Cluster 1: Destinasi Wisata Alam & Nonbintang",
+      "cluster_short": "Wisata Alam",
+      "cluster_color": "#059669",
+      "y_total": 1136233,
+      "y_nusan": 1135133,
+      "y_manca": 1100,
+      "pcs": [
+        1.24,
+        3.735,
+        0.904,
+        0.654
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 371.0,
+          "z": 1.655,
+          "c_mean": 329.33,
+          "gap_c_pct": 12.7,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 6520.0,
+          "z": 1.776,
+          "c_mean": 4997.33,
+          "gap_c_pct": 30.5,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 8815.0,
+          "z": 1.47,
+          "c_mean": 8066.17,
+          "gap_c_pct": 9.3,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 14.0,
+          "z": -0.303,
+          "c_mean": 26.83,
+          "gap_c_pct": -47.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 1021.0,
+          "z": -0.369,
+          "c_mean": 2368.33,
+          "gap_c_pct": -56.9,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1291.0,
+          "z": -0.408,
+          "c_mean": 3730.17,
+          "gap_c_pct": -65.4,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 115.0,
+          "z": 1.168,
+          "c_mean": 117.83,
+          "gap_c_pct": -2.4,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 9.0,
+          "z": -0.495,
+          "c_mean": 12.5,
+          "gap_c_pct": -28.0,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 0.17,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 33.0,
+          "z": 1.924,
+          "c_mean": 16.0,
+          "gap_c_pct": 106.2,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 34.0,
+          "z": 0.064,
+          "c_mean": 42.33,
+          "gap_c_pct": -19.7,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 130.0,
+          "z": -0.192,
+          "c_mean": 140.33,
+          "gap_c_pct": -7.4,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 4403.0,
+          "z": 1.777,
+          "c_mean": 3500.0,
+          "gap_c_pct": 25.8,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Ciamis",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 1772345,
+      "y_nusan": 1772123,
+      "y_manca": 222,
+      "pcs": [
+        -2.051,
+        0.24,
+        -0.133,
+        1.154
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 29.0,
+          "z": -0.625,
+          "c_mean": 40.2,
+          "gap_c_pct": -27.9,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 827.0,
+          "z": -0.596,
+          "c_mean": 890.13,
+          "gap_c_pct": -7.1,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1273.0,
+          "z": -0.555,
+          "c_mean": 1206.07,
+          "gap_c_pct": 5.5,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 0.0,
+          "z": -0.628,
+          "c_mean": 13.67,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 0.0,
+          "z": -0.615,
+          "c_mean": 1208.07,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 0.0,
+          "z": -0.62,
+          "c_mean": 1803.07,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 20.0,
+          "z": -0.548,
+          "c_mean": 31.53,
+          "gap_c_pct": -36.6,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 5.0,
+          "z": -0.803,
+          "c_mean": 11.33,
+          "gap_c_pct": -55.9,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 2.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 24.0,
+          "z": 1.132,
+          "c_mean": 11.13,
+          "gap_c_pct": 115.6,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 13.0,
+          "z": -0.972,
+          "c_mean": 23.13,
+          "gap_c_pct": -43.8,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 77.0,
+          "z": -0.597,
+          "c_mean": 110.93,
+          "gap_c_pct": -30.6,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 1620.0,
+          "z": -0.375,
+          "c_mean": 1528.8,
+          "gap_c_pct": 6.0,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kuningan",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 2939923,
+      "y_nusan": 2939742,
+      "y_manca": 181,
+      "pcs": [
+        -1.285,
+        0.471,
+        -0.674,
+        -0.692
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 57.0,
+          "z": -0.438,
+          "c_mean": 40.2,
+          "gap_c_pct": 41.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1215.0,
+          "z": -0.434,
+          "c_mean": 890.13,
+          "gap_c_pct": 36.5,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1607.0,
+          "z": -0.465,
+          "c_mean": 1206.07,
+          "gap_c_pct": 33.2,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 11.0,
+          "z": -0.373,
+          "c_mean": 13.67,
+          "gap_c_pct": -19.5,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 667.0,
+          "z": -0.454,
+          "c_mean": 1208.07,
+          "gap_c_pct": -44.8,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1025.0,
+          "z": -0.452,
+          "c_mean": 1803.07,
+          "gap_c_pct": -43.2,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 117.0,
+          "z": 1.204,
+          "c_mean": 31.53,
+          "gap_c_pct": 271.0,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 11.0,
+          "z": -0.341,
+          "c_mean": 11.33,
+          "gap_c_pct": -2.9,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 2.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 6.0,
+          "z": -0.451,
+          "c_mean": 11.13,
+          "gap_c_pct": -46.1,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 31.0,
+          "z": -0.084,
+          "c_mean": 23.13,
+          "gap_c_pct": 34.0,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 31.0,
+          "z": -0.948,
+          "c_mean": 110.93,
+          "gap_c_pct": -72.1,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 1443.0,
+          "z": -0.512,
+          "c_mean": 1528.8,
+          "gap_c_pct": -5.6,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Cirebon",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 925779,
+      "y_nusan": 925779,
+      "y_manca": 0,
+      "pcs": [
+        -0.853,
+        -0.513,
+        0.553,
+        -0.482
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 38.0,
+          "z": -0.565,
+          "c_mean": 40.2,
+          "gap_c_pct": -5.5,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 861.0,
+          "z": -0.582,
+          "c_mean": 890.13,
+          "gap_c_pct": -3.3,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1184.0,
+          "z": -0.579,
+          "c_mean": 1206.07,
+          "gap_c_pct": -1.8,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 10.0,
+          "z": -0.396,
+          "c_mean": 13.67,
+          "gap_c_pct": -26.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 855.0,
+          "z": -0.409,
+          "c_mean": 1208.07,
+          "gap_c_pct": -29.2,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1264.0,
+          "z": -0.412,
+          "c_mean": 1803.07,
+          "gap_c_pct": -29.9,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 8.0,
+          "z": -0.765,
+          "c_mean": 31.53,
+          "gap_c_pct": -74.6,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 12.0,
+          "z": -0.263,
+          "c_mean": 11.33,
+          "gap_c_pct": 5.9,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 2.0,
+          "z": -0.05,
+          "c_mean": 2.0,
+          "gap_c_pct": 0.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 11.0,
+          "z": -0.011,
+          "c_mean": 11.13,
+          "gap_c_pct": -1.2,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 49.0,
+          "z": 0.803,
+          "c_mean": 23.13,
+          "gap_c_pct": 111.8,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 104.0,
+          "z": -0.391,
+          "c_mean": 110.93,
+          "gap_c_pct": -6.3,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 2716.0,
+          "z": 0.472,
+          "c_mean": 1528.8,
+          "gap_c_pct": 77.7,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Majalengka",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 1646963,
+      "y_nusan": 1646955,
+      "y_manca": 8,
+      "pcs": [
+        -1.914,
+        -0.302,
+        -0.437,
+        -0.128
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 17.0,
+          "z": -0.705,
+          "c_mean": 40.2,
+          "gap_c_pct": -57.7,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 342.0,
+          "z": -0.798,
+          "c_mean": 890.13,
+          "gap_c_pct": -61.6,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 440.0,
+          "z": -0.778,
+          "c_mean": 1206.07,
+          "gap_c_pct": -63.5,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 11.0,
+          "z": -0.373,
+          "c_mean": 13.67,
+          "gap_c_pct": -19.5,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 689.0,
+          "z": -0.449,
+          "c_mean": 1208.07,
+          "gap_c_pct": -43.0,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1058.0,
+          "z": -0.446,
+          "c_mean": 1803.07,
+          "gap_c_pct": -41.3,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 31.0,
+          "z": -0.349,
+          "c_mean": 31.53,
+          "gap_c_pct": -1.7,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 6.0,
+          "z": -0.726,
+          "c_mean": 11.33,
+          "gap_c_pct": -47.1,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 2.0,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 9.0,
+          "z": -0.187,
+          "c_mean": 11.13,
+          "gap_c_pct": -19.2,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 23.0,
+          "z": -0.479,
+          "c_mean": 23.13,
+          "gap_c_pct": -0.6,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 64.0,
+          "z": -0.696,
+          "c_mean": 110.93,
+          "gap_c_pct": -42.3,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 1509.0,
+          "z": -0.461,
+          "c_mean": 1528.8,
+          "gap_c_pct": -1.3,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Sumedang",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 1753200,
+      "y_nusan": 1741818,
+      "y_manca": 11382,
+      "pcs": [
+        -1.992,
+        0.039,
+        -0.133,
+        0.516
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 22.0,
+          "z": -0.672,
+          "c_mean": 40.2,
+          "gap_c_pct": -45.3,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 468.0,
+          "z": -0.745,
+          "c_mean": 890.13,
+          "gap_c_pct": -47.4,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 644.0,
+          "z": -0.724,
+          "c_mean": 1206.07,
+          "gap_c_pct": -46.6,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 6.0,
+          "z": -0.489,
+          "c_mean": 13.67,
+          "gap_c_pct": -56.1,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 427.0,
+          "z": -0.512,
+          "c_mean": 1208.07,
+          "gap_c_pct": -64.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 557.0,
+          "z": -0.528,
+          "c_mean": 1803.07,
+          "gap_c_pct": -69.1,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 31.0,
+          "z": -0.349,
+          "c_mean": 31.53,
+          "gap_c_pct": -1.7,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 5.0,
+          "z": -0.803,
+          "c_mean": 11.33,
+          "gap_c_pct": -55.9,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 2.0,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 17.0,
+          "z": 0.517,
+          "c_mean": 11.13,
+          "gap_c_pct": 52.7,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 18.0,
+          "z": -0.725,
+          "c_mean": 23.13,
+          "gap_c_pct": -22.2,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 90.0,
+          "z": -0.498,
+          "c_mean": 110.93,
+          "gap_c_pct": -18.9,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 1721.0,
+          "z": -0.297,
+          "c_mean": 1528.8,
+          "gap_c_pct": 12.6,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Indramayu",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 842487,
+      "y_nusan": 842413,
+      "y_manca": 74,
+      "pcs": [
+        -1.459,
+        -0.321,
+        0.253,
+        -0.464
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 29.0,
+          "z": -0.625,
+          "c_mean": 40.2,
+          "gap_c_pct": -27.9,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 590.0,
+          "z": -0.695,
+          "c_mean": 890.13,
+          "gap_c_pct": -33.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 828.0,
+          "z": -0.674,
+          "c_mean": 1206.07,
+          "gap_c_pct": -31.3,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 4.0,
+          "z": -0.535,
+          "c_mean": 13.67,
+          "gap_c_pct": -70.7,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 254.0,
+          "z": -0.554,
+          "c_mean": 1208.07,
+          "gap_c_pct": -79.0,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 361.0,
+          "z": -0.561,
+          "c_mean": 1803.07,
+          "gap_c_pct": -80.0,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 17.0,
+          "z": -0.602,
+          "c_mean": 31.53,
+          "gap_c_pct": -46.1,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 11.0,
+          "z": -0.341,
+          "c_mean": 11.33,
+          "gap_c_pct": -2.9,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 2.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 10.0,
+          "z": -0.099,
+          "c_mean": 11.13,
+          "gap_c_pct": -10.2,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 39.0,
+          "z": 0.31,
+          "c_mean": 23.13,
+          "gap_c_pct": 68.6,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 60.0,
+          "z": -0.727,
+          "c_mean": 110.93,
+          "gap_c_pct": -45.9,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 2369.0,
+          "z": 0.204,
+          "c_mean": 1528.8,
+          "gap_c_pct": 55.0,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Subang",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 1816633,
+      "y_nusan": 1799777,
+      "y_manca": 16856,
+      "pcs": [
+        -0.972,
+        0.938,
+        0.006,
+        1.118
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 138.0,
+          "z": 0.102,
+          "c_mean": 40.2,
+          "gap_c_pct": 243.3,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1934.0,
+          "z": -0.135,
+          "c_mean": 890.13,
+          "gap_c_pct": 117.3,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 2557.0,
+          "z": -0.21,
+          "c_mean": 1206.07,
+          "gap_c_pct": 112.0,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 15.0,
+          "z": -0.28,
+          "c_mean": 13.67,
+          "gap_c_pct": 9.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 1043.0,
+          "z": -0.364,
+          "c_mean": 1208.07,
+          "gap_c_pct": -13.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1631.0,
+          "z": -0.352,
+          "c_mean": 1803.07,
+          "gap_c_pct": -9.5,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 69.0,
+          "z": 0.337,
+          "c_mean": 31.53,
+          "gap_c_pct": 118.8,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 11.0,
+          "z": -0.341,
+          "c_mean": 11.33,
+          "gap_c_pct": -2.9,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 2.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 25.0,
+          "z": 1.22,
+          "c_mean": 11.13,
+          "gap_c_pct": 124.6,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 15.0,
+          "z": -0.873,
+          "c_mean": 23.13,
+          "gap_c_pct": -35.2,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 111.0,
+          "z": -0.337,
+          "c_mean": 110.93,
+          "gap_c_pct": 0.1,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 1931.0,
+          "z": -0.135,
+          "c_mean": 1528.8,
+          "gap_c_pct": 26.3,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Purwakarta",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 1894233,
+      "y_nusan": 1894036,
+      "y_manca": 197,
+      "pcs": [
+        -1.964,
+        -0.492,
+        -0.485,
+        0.266
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 24.0,
+          "z": -0.658,
+          "c_mean": 40.2,
+          "gap_c_pct": -40.3,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 662.0,
+          "z": -0.665,
+          "c_mean": 890.13,
+          "gap_c_pct": -25.6,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 715.0,
+          "z": -0.705,
+          "c_mean": 1206.07,
+          "gap_c_pct": -40.7,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 6.0,
+          "z": -0.489,
+          "c_mean": 13.67,
+          "gap_c_pct": -56.1,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 513.0,
+          "z": -0.491,
+          "c_mean": 1208.07,
+          "gap_c_pct": -57.5,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 632.0,
+          "z": -0.516,
+          "c_mean": 1803.07,
+          "gap_c_pct": -64.9,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 27.0,
+          "z": -0.421,
+          "c_mean": 31.53,
+          "gap_c_pct": -14.4,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 10.0,
+          "z": -0.418,
+          "c_mean": 11.33,
+          "gap_c_pct": -11.8,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 2.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 9.0,
+          "z": -0.187,
+          "c_mean": 11.13,
+          "gap_c_pct": -19.2,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 11.0,
+          "z": -1.07,
+          "c_mean": 23.13,
+          "gap_c_pct": -52.4,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 105.0,
+          "z": -0.383,
+          "c_mean": 110.93,
+          "gap_c_pct": -5.3,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 1070.0,
+          "z": -0.801,
+          "c_mean": 1528.8,
+          "gap_c_pct": -30.0,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Karawang",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 7111064,
+      "y_nusan": 7110861,
+      "y_manca": 203,
+      "pcs": [
+        -0.669,
+        -0.33,
+        1.867,
+        2.755
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 24.0,
+          "z": -0.658,
+          "c_mean": 40.2,
+          "gap_c_pct": -40.3,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 706.0,
+          "z": -0.646,
+          "c_mean": 890.13,
+          "gap_c_pct": -20.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 833.0,
+          "z": -0.673,
+          "c_mean": 1206.07,
+          "gap_c_pct": -30.9,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 16.0,
+          "z": -0.257,
+          "c_mean": 13.67,
+          "gap_c_pct": 17.1,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 2256.0,
+          "z": -0.072,
+          "c_mean": 1208.07,
+          "gap_c_pct": 86.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 3097.0,
+          "z": -0.111,
+          "c_mean": 1803.07,
+          "gap_c_pct": 71.8,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 32.0,
+          "z": -0.331,
+          "c_mean": 31.53,
+          "gap_c_pct": 1.5,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 27.0,
+          "z": 0.893,
+          "c_mean": 11.33,
+          "gap_c_pct": 138.2,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 2.0,
+          "z": -0.05,
+          "c_mean": 2.0,
+          "gap_c_pct": 0.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 40.0,
+          "z": 2.539,
+          "c_mean": 11.13,
+          "gap_c_pct": 259.3,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 10.0,
+          "z": -1.12,
+          "c_mean": 23.13,
+          "gap_c_pct": -56.8,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 333.0,
+          "z": 1.359,
+          "c_mean": 110.93,
+          "gap_c_pct": 200.2,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 2395.0,
+          "z": 0.224,
+          "c_mean": 1528.8,
+          "gap_c_pct": 56.7,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Bekasi",
+      "cluster": 0,
+      "cluster_name": "Cluster 0: Urban/Industri Padat Faskes",
+      "cluster_short": "Urban/Industri",
+      "cluster_color": "#D97706",
+      "y_total": 3181877,
+      "y_nusan": 3125007,
+      "y_manca": 56870,
+      "pcs": [
+        1.745,
+        -2.67,
+        2.757,
+        -0.179
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 26.0,
+          "z": -0.645,
+          "c_mean": 36.5,
+          "gap_c_pct": -28.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1376.0,
+          "z": -0.367,
+          "c_mean": 1424.0,
+          "gap_c_pct": -3.4,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1376.0,
+          "z": -0.527,
+          "c_mean": 1482.0,
+          "gap_c_pct": -7.2,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 39.0,
+          "z": 0.276,
+          "c_mean": 33.0,
+          "gap_c_pct": 18.2,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 5289.0,
+          "z": 0.659,
+          "c_mean": 4367.5,
+          "gap_c_pct": 21.1,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 6868.0,
+          "z": 0.51,
+          "c_mean": 5818.0,
+          "gap_c_pct": 18.0,
+          "q": "Q2"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 15.0,
+          "z": -0.638,
+          "c_mean": 9.0,
+          "gap_c_pct": 66.7,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 51.0,
+          "z": 2.744,
+          "c_mean": 49.0,
+          "gap_c_pct": 4.1,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 4.0,
+          "z": 0.555,
+          "c_mean": 3.0,
+          "gap_c_pct": 33.3,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 4.0,
+          "z": -0.627,
+          "c_mean": 2.0,
+          "gap_c_pct": 100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 51.0,
+          "z": 0.902,
+          "c_mean": 52.0,
+          "gap_c_pct": -1.9,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 524.0,
+          "z": 2.818,
+          "c_mean": 464.0,
+          "gap_c_pct": 12.9,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 2967.0,
+          "z": 0.667,
+          "c_mean": 2294.5,
+          "gap_c_pct": 29.3,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Bandung Barat",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 3885070,
+      "y_nusan": 3768518,
+      "y_manca": 116552,
+      "pcs": [
+        -0.532,
+        -0.011,
+        -0.81,
+        -0.046
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 74.0,
+          "z": -0.325,
+          "c_mean": 40.2,
+          "gap_c_pct": 84.1,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1722.0,
+          "z": -0.223,
+          "c_mean": 890.13,
+          "gap_c_pct": 93.5,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 2525.0,
+          "z": -0.219,
+          "c_mean": 1206.07,
+          "gap_c_pct": 109.4,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 20.0,
+          "z": -0.164,
+          "c_mean": 13.67,
+          "gap_c_pct": 46.3,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 1251.0,
+          "z": -0.314,
+          "c_mean": 1208.07,
+          "gap_c_pct": 3.6,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1933.0,
+          "z": -0.302,
+          "c_mean": 1803.07,
+          "gap_c_pct": 7.2,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 75.0,
+          "z": 0.446,
+          "c_mean": 31.53,
+          "gap_c_pct": 137.8,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 6.0,
+          "z": -0.726,
+          "c_mean": 11.33,
+          "gap_c_pct": -47.1,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 6.0,
+          "z": 1.16,
+          "c_mean": 2.0,
+          "gap_c_pct": 200.0,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 7.0,
+          "z": -0.363,
+          "c_mean": 11.13,
+          "gap_c_pct": -37.1,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 25.0,
+          "z": -0.38,
+          "c_mean": 23.13,
+          "gap_c_pct": 8.1,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 90.0,
+          "z": -0.498,
+          "c_mean": 110.93,
+          "gap_c_pct": -18.9,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 2347.0,
+          "z": 0.187,
+          "c_mean": 1528.8,
+          "gap_c_pct": 53.5,
+          "q": "Q4"
+        }
+      }
+    },
+    {
+      "name": "Pangandaran",
+      "cluster": 1,
+      "cluster_name": "Cluster 1: Destinasi Wisata Alam & Nonbintang",
+      "cluster_short": "Wisata Alam",
+      "cluster_color": "#059669",
+      "y_total": 5192687,
+      "y_nusan": 5188753,
+      "y_manca": 3934,
+      "pcs": [
+        0.659,
+        4.1,
+        -2.414,
+        -0.18
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 429.0,
+          "z": 2.042,
+          "c_mean": 329.33,
+          "gap_c_pct": 30.3,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 6926.0,
+          "z": 1.945,
+          "c_mean": 4997.33,
+          "gap_c_pct": 38.6,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 10653.0,
+          "z": 1.964,
+          "c_mean": 8066.17,
+          "gap_c_pct": 32.1,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 25.0,
+          "z": -0.048,
+          "c_mean": 26.83,
+          "gap_c_pct": -6.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 1655.0,
+          "z": -0.216,
+          "c_mean": 2368.33,
+          "gap_c_pct": -30.1,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 2859.0,
+          "z": -0.15,
+          "c_mean": 3730.17,
+          "gap_c_pct": -23.4,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 233.0,
+          "z": 3.3,
+          "c_mean": 117.83,
+          "gap_c_pct": 97.7,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 1.0,
+          "z": -1.112,
+          "c_mean": 12.5,
+          "gap_c_pct": -92.0,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 0.17,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 11.0,
+          "z": -0.011,
+          "c_mean": 16.0,
+          "gap_c_pct": -31.2,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 4.0,
+          "z": -1.416,
+          "c_mean": 42.33,
+          "gap_c_pct": -90.6,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 29.0,
+          "z": -0.964,
+          "c_mean": 140.33,
+          "gap_c_pct": -79.3,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 531.0,
+          "z": -1.217,
+          "c_mean": 3500.0,
+          "gap_c_pct": -84.8,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Bogor",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 7052973,
+      "y_nusan": 6885041,
+      "y_manca": 167932,
+      "pcs": [
+        0.038,
+        -1.853,
+        -0.94,
+        -0.001
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 41.0,
+          "z": -0.545,
+          "c_mean": 40.2,
+          "gap_c_pct": 2.0,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1156.0,
+          "z": -0.459,
+          "c_mean": 890.13,
+          "gap_c_pct": 29.9,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1337.0,
+          "z": -0.538,
+          "c_mean": 1206.07,
+          "gap_c_pct": 10.9,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 46.0,
+          "z": 0.438,
+          "c_mean": 13.67,
+          "gap_c_pct": 236.6,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 5221.0,
+          "z": 0.642,
+          "c_mean": 1208.07,
+          "gap_c_pct": 332.2,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 7997.0,
+          "z": 0.695,
+          "c_mean": 1803.07,
+          "gap_c_pct": 343.5,
+          "q": "Q2"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 9.0,
+          "z": -0.747,
+          "c_mean": 31.53,
+          "gap_c_pct": -71.5,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 18.0,
+          "z": 0.199,
+          "c_mean": 11.33,
+          "gap_c_pct": 58.8,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 4.0,
+          "z": 0.555,
+          "c_mean": 2.0,
+          "gap_c_pct": 100.0,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 0.0,
+          "z": -0.978,
+          "c_mean": 11.13,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 25.0,
+          "z": -0.38,
+          "c_mean": 23.13,
+          "gap_c_pct": 8.1,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 156.0,
+          "z": 0.007,
+          "c_mean": 110.93,
+          "gap_c_pct": 40.6,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 1000.0,
+          "z": -0.855,
+          "c_mean": 1528.8,
+          "gap_c_pct": -34.6,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Sukabumi",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 421221,
+      "y_nusan": 419659,
+      "y_manca": 1562,
+      "pcs": [
+        -2.149,
+        -0.77,
+        -1.195,
+        -0.471
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 34.0,
+          "z": -0.592,
+          "c_mean": 40.2,
+          "gap_c_pct": -15.4,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 688.0,
+          "z": -0.654,
+          "c_mean": 890.13,
+          "gap_c_pct": -22.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 924.0,
+          "z": -0.648,
+          "c_mean": 1206.07,
+          "gap_c_pct": -23.4,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 10.0,
+          "z": -0.396,
+          "c_mean": 13.67,
+          "gap_c_pct": -26.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 708.0,
+          "z": -0.444,
+          "c_mean": 1208.07,
+          "gap_c_pct": -41.4,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1099.0,
+          "z": -0.439,
+          "c_mean": 1803.07,
+          "gap_c_pct": -39.0,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 3.0,
+          "z": -0.855,
+          "c_mean": 31.53,
+          "gap_c_pct": -90.5,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 6.0,
+          "z": -0.726,
+          "c_mean": 11.33,
+          "gap_c_pct": -47.1,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 0.0,
+          "z": -0.655,
+          "c_mean": 2.0,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 0.0,
+          "z": -0.978,
+          "c_mean": 11.13,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 15.0,
+          "z": -0.873,
+          "c_mean": 23.13,
+          "gap_c_pct": -35.2,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 37.0,
+          "z": -0.903,
+          "c_mean": 110.93,
+          "gap_c_pct": -66.6,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 462.0,
+          "z": -1.271,
+          "c_mean": 1528.8,
+          "gap_c_pct": -69.8,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Bandung",
+      "cluster": 3,
+      "cluster_name": "Cluster 3: Pusat Metropolitan & Hotel Bintang",
+      "cluster_short": "Metropolitan",
+      "cluster_color": "#7C3AED",
+      "y_total": 6966283,
+      "y_nusan": 6940916,
+      "y_manca": 25367,
+      "pcs": [
+        8.608,
+        -2.804,
+        -2.706,
+        0.61
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 294.0,
+          "z": 1.142,
+          "c_mean": 294.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 7987.0,
+          "z": 2.387,
+          "c_mean": 7987.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 10693.0,
+          "z": 1.974,
+          "c_mean": 10693.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 218.0,
+          "z": 4.424,
+          "c_mean": 218.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 20206.0,
+          "z": 4.251,
+          "c_mean": 20206.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 29409.0,
+          "z": 4.218,
+          "c_mean": 29409.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 10.0,
+          "z": -0.729,
+          "c_mean": 10.0,
+          "gap_c_pct": 0.0,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 27.0,
+          "z": 0.893,
+          "c_mean": 27.0,
+          "gap_c_pct": 0.0,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 15.0,
+          "z": 3.882,
+          "c_mean": 15.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 0.0,
+          "z": -0.978,
+          "c_mean": 0.0,
+          "gap_c_pct": 0.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 80.0,
+          "z": 2.332,
+          "c_mean": 80.0,
+          "gap_c_pct": 0.0,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 289.0,
+          "z": 1.023,
+          "c_mean": 289.0,
+          "gap_c_pct": 0.0,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 2003.0,
+          "z": -0.079,
+          "c_mean": 2003.0,
+          "gap_c_pct": 0.0,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Cirebon",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 1742316,
+      "y_nusan": 1726674,
+      "y_manca": 15642,
+      "pcs": [
+        -1.318,
+        -1.151,
+        -1.273,
+        -0.376
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 35.0,
+          "z": -0.585,
+          "c_mean": 40.2,
+          "gap_c_pct": -12.9,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1014.0,
+          "z": -0.518,
+          "c_mean": 890.13,
+          "gap_c_pct": 13.9,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1515.0,
+          "z": -0.49,
+          "c_mean": 1206.07,
+          "gap_c_pct": 25.6,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 30.0,
+          "z": 0.068,
+          "c_mean": 13.67,
+          "gap_c_pct": 119.5,
+          "q": "Q2"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 2402.0,
+          "z": -0.036,
+          "c_mean": 1208.07,
+          "gap_c_pct": 98.8,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 3417.0,
+          "z": -0.058,
+          "c_mean": 1803.07,
+          "gap_c_pct": 89.5,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 1.0,
+          "z": -0.891,
+          "c_mean": 31.53,
+          "gap_c_pct": -96.8,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 9.0,
+          "z": -0.495,
+          "c_mean": 11.33,
+          "gap_c_pct": -20.6,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 1.0,
+          "z": -0.353,
+          "c_mean": 2.0,
+          "gap_c_pct": -50.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 0.0,
+          "z": -0.978,
+          "c_mean": 11.13,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 22.0,
+          "z": -0.528,
+          "c_mean": 23.13,
+          "gap_c_pct": -4.9,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 69.0,
+          "z": -0.658,
+          "c_mean": 110.93,
+          "gap_c_pct": -37.8,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 350.0,
+          "z": -1.357,
+          "c_mean": 1528.8,
+          "gap_c_pct": -77.1,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Bekasi",
+      "cluster": 0,
+      "cluster_name": "Cluster 0: Urban/Industri Padat Faskes",
+      "cluster_short": "Urban/Industri",
+      "cluster_color": "#D97706",
+      "y_total": 570040,
+      "y_nusan": 570040,
+      "y_manca": 0,
+      "pcs": [
+        0.829,
+        -2.413,
+        1.983,
+        -0.76
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 47.0,
+          "z": -0.505,
+          "c_mean": 36.5,
+          "gap_c_pct": 28.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 1472.0,
+          "z": -0.327,
+          "c_mean": 1424.0,
+          "gap_c_pct": 3.4,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1588.0,
+          "z": -0.47,
+          "c_mean": 1482.0,
+          "gap_c_pct": 7.2,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 27.0,
+          "z": -0.002,
+          "c_mean": 33.0,
+          "gap_c_pct": -18.2,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 3446.0,
+          "z": 0.215,
+          "c_mean": 4367.5,
+          "gap_c_pct": -21.1,
+          "q": "Q2"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 4768.0,
+          "z": 0.164,
+          "c_mean": 5818.0,
+          "gap_c_pct": -18.0,
+          "q": "Q2"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 3.0,
+          "z": -0.855,
+          "c_mean": 9.0,
+          "gap_c_pct": -66.7,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 47.0,
+          "z": 2.435,
+          "c_mean": 49.0,
+          "gap_c_pct": -4.1,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 2.0,
+          "z": -0.05,
+          "c_mean": 3.0,
+          "gap_c_pct": -33.3,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 0.0,
+          "z": -0.978,
+          "c_mean": 2.0,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 53.0,
+          "z": 1.001,
+          "c_mean": 52.0,
+          "gap_c_pct": 1.9,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 404.0,
+          "z": 1.902,
+          "c_mean": 464.0,
+          "gap_c_pct": -12.9,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 1622.0,
+          "z": -0.374,
+          "c_mean": 2294.5,
+          "gap_c_pct": -29.3,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Depok",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 2210583,
+      "y_nusan": 2210574,
+      "y_manca": 9,
+      "pcs": [
+        -0.786,
+        -1.881,
+        0.524,
+        -0.554
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 11.0,
+          "z": -0.745,
+          "c_mean": 40.2,
+          "gap_c_pct": -72.6,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 372.0,
+          "z": -0.785,
+          "c_mean": 890.13,
+          "gap_c_pct": -58.2,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 524.0,
+          "z": -0.756,
+          "c_mean": 1206.07,
+          "gap_c_pct": -56.6,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 7.0,
+          "z": -0.465,
+          "c_mean": 13.67,
+          "gap_c_pct": -48.8,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 894.0,
+          "z": -0.399,
+          "c_mean": 1208.07,
+          "gap_c_pct": -26.0,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1628.0,
+          "z": -0.352,
+          "c_mean": 1803.07,
+          "gap_c_pct": -9.7,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 19.0,
+          "z": -0.566,
+          "c_mean": 31.53,
+          "gap_c_pct": -39.7,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 24.0,
+          "z": 0.662,
+          "c_mean": 11.33,
+          "gap_c_pct": 111.8,
+          "q": "Q4"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 4.0,
+          "z": 0.555,
+          "c_mean": 2.0,
+          "gap_c_pct": 100.0,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 0.0,
+          "z": -0.978,
+          "c_mean": 11.13,
+          "gap_c_pct": -100.0,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 38.0,
+          "z": 0.261,
+          "c_mean": 23.13,
+          "gap_c_pct": 64.3,
+          "q": "Q4"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 275.0,
+          "z": 0.916,
+          "c_mean": 110.93,
+          "gap_c_pct": 147.9,
+          "q": "Q2"
+        },
+        "Jumlah Posyandu": {
+          "val": 1081.0,
+          "z": -0.792,
+          "c_mean": 1528.8,
+          "gap_c_pct": -29.3,
+          "q": "Q3"
+        }
+      }
+    },
+    {
+      "name": "Kota Tasikmalaya",
+      "cluster": 2,
+      "cluster_name": "Cluster 2: Berkembang / Akomodasi Moderat",
+      "cluster_short": "Berkembang",
+      "cluster_color": "#2563EB",
+      "y_total": 333949,
+      "y_nusan": 333865,
+      "y_manca": 84,
+      "pcs": [
+        -1.455,
+        -0.986,
+        -1.153,
+        0.597
+      ],
+      "metrics": {
+        "Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang": {
+          "val": 30.0,
+          "z": -0.618,
+          "c_mean": 40.2,
+          "gap_c_pct": -25.4,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Nonbintang": {
+          "val": 795.0,
+          "z": -0.609,
+          "c_mean": 890.13,
+          "gap_c_pct": -10.7,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang": {
+          "val": 1185.0,
+          "z": -0.578,
+          "c_mean": 1206.07,
+          "gap_c_pct": -1.7,
+          "q": "Q1"
+        },
+        "Jumlah Akomodasi yang Tersedia pada Hotel Bintang": {
+          "val": 13.0,
+          "z": -0.326,
+          "c_mean": 13.67,
+          "gap_c_pct": -4.9,
+          "q": "Q1"
+        },
+        "Jumlah Kamar yang Tersedia pada Hotel Bintang": {
+          "val": 941.0,
+          "z": -0.388,
+          "c_mean": 1208.07,
+          "gap_c_pct": -22.1,
+          "q": "Q1"
+        },
+        "Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang": {
+          "val": 1347.0,
+          "z": -0.399,
+          "c_mean": 1803.07,
+          "gap_c_pct": -25.3,
+          "q": "Q1"
+        },
+        "Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)": {
+          "val": 14.0,
+          "z": -0.656,
+          "c_mean": 31.53,
+          "gap_c_pct": -55.6,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Umum": {
+          "val": 9.0,
+          "z": -0.495,
+          "c_mean": 11.33,
+          "gap_c_pct": -20.6,
+          "q": "Q3"
+        },
+        "Jumlah Rumah Sakit Khusus": {
+          "val": 6.0,
+          "z": 1.16,
+          "c_mean": 2.0,
+          "gap_c_pct": 200.0,
+          "q": "Q2"
+        },
+        "Jumlah Puskesmas Rawat Inap": {
+          "val": 9.0,
+          "z": -0.187,
+          "c_mean": 11.13,
+          "gap_c_pct": -19.2,
+          "q": "Q1"
+        },
+        "Jumlah Puskesmas Non Rawat Inap": {
+          "val": 13.0,
+          "z": -0.972,
+          "c_mean": 23.13,
+          "gap_c_pct": -43.8,
+          "q": "Q3"
+        },
+        "Jumlah Klinik Pratama": {
+          "val": 62.0,
+          "z": -0.712,
+          "c_mean": 110.93,
+          "gap_c_pct": -44.1,
+          "q": "Q1"
+        },
+        "Jumlah Posyandu": {
+          "val": 918.0,
+          "z": -0.918,
+          "c_mean": 1528.8,
+          "gap_c_pct": -40.0,
+          "q": "Q3"
+        }
+      }
+    }
+  ],
+  "na_regions": [
+    "Tasikmalaya",
+    "Kota Cimahi",
+    "Kota Banjar"
+  ]
+}
