@@ -1,16 +1,21 @@
 import React, { useMemo, useState } from 'react';
-import { calcInfraComparison, calcMedian, calcRegionGap, fmtDec, fmtInt } from '../utils/analytics.js';
+import { calcInfraComparison, calcMedian, calcRegionGap, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
 
 const ODTW_KEY = 'Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)';
 const HOTEL_KEY = 'Jumlah Kamar yang Tersedia pada Hotel Bintang';
 const KLINIK_KEY = 'Jumlah Klinik Pratama';
+const JALAN_KEY = 'Panjang Jalan (km)';
+const RM_KEY = 'Jumlah Rumah Makan dan Restoran';
+const CRIME_KEY = 'Risiko Kriminalitas (Crime Rate)';
 
 const P2_INFRA_ITEMS = [
   { key: 'Jumlah Akomodasi yang Tersedia pada Hotel Bintang', name: 'Hotel Bintang' },
   { key: 'Jumlah Klinik Pratama', name: 'Klinik Pratama' },
   { key: 'Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang', name: 'Akom. Nonbintang' },
+  { key: RM_KEY, name: 'Rumah Makan' },
+  { key: JALAN_KEY, name: 'Panjang Jalan' },
+  { key: CRIME_KEY, name: 'Crime Rate' },
   { key: 'Jumlah Rumah Sakit Umum', name: 'RS Umum' },
-  { key: 'Jumlah Posyandu', name: 'Posyandu' },
   { key: 'Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)', name: 'Potensi ODTW' }
 ];
 
@@ -19,15 +24,15 @@ const CORR_KEYS = [
   'Jumlah Kamar yang Tersedia pada Hotel Bintang',
   'Jumlah Akomodasi yang Tersedia pada Hotel Bintang',
   'Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang',
-  'Jumlah Kamar yang Tersedia pada Hotel Nonbintang',
-  'Jumlah Rumah Sakit Khusus',
-  'Jumlah Klinik Pratama',
+  CRIME_KEY,
+  RM_KEY,
+  JALAN_KEY,
   'Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)'
 ];
 
-function getParadoxInfo(r) {
-  const hiO = r.metrics[ODTW_KEY].val >= 27;
-  const hiY = r.y_total >= 1816633;
+function getParadoxInfo(r, medOdtw, medY) {
+  const hiO = r.metrics[ODTW_KEY].val >= medOdtw;
+  const hiY = r.y_total >= medY;
   if (hiO && !hiY) return { code: 'hl', label: 'Banyak ODTW, Sepi Wisatawan', color: '#e11d48' };
   if (!hiO && hiY) return { code: 'lh', label: 'Sedikit ODTW, Ramai Wisatawan', color: '#0284c7' };
   if (hiO && hiY) return { code: 'hh', label: 'Banyak ODTW & Ramai Wisatawan', color: '#059669' };
@@ -36,6 +41,7 @@ function getParadoxInfo(r) {
 
 function getVal(r, key) {
   if (key === 'y_total') return r.y_total;
+  if (key === 'wasted_value_rp') return r.wasted?.wasted_value_rp ?? 0;
   return r.metrics[key]?.val ?? 0;
 }
 
@@ -47,8 +53,13 @@ function describeCorr(r) {
 }
 
 export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
+  const ms = data.model_summary;
+  const paradoxMedOdtw = ms?.med_odtw ?? 31;
+  const paradoxMedY = ms?.med_y ?? 1894233;
+
   const infraComp = useMemo(() => calcInfraComparison(data.regions, P2_INFRA_ITEMS), [data]);
   const [metricKey, setMetricKey] = useState('paradox');
+  const [rankMode, setRankMode] = useState('model');
   const [scatterXKey, setScatterXKey] = useState(ODTW_KEY);
   const [highlightReg, setHighlightReg] = useState(null);
   const [paradoxFilt, setParadoxFilt] = useState('ALL');
@@ -70,8 +81,8 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
     r.metrics[ODTW_KEY].val >= minOdtw &&
     r.metrics[HOTEL_KEY].val >= minHotel &&
     r.metrics[KLINIK_KEY].val >= minKlinik &&
-    (paradoxFilt === 'ALL' || getParadoxInfo(r).code === paradoxFilt)
-  ), [data, minY, minOdtw, minHotel, minKlinik, paradoxFilt]);
+    (paradoxFilt === 'ALL' || getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).code === paradoxFilt)
+  ), [data, minY, minOdtw, minHotel, minKlinik, paradoxFilt, paradoxMedOdtw, paradoxMedY]);
 
   const filteredSet = useMemo(() => new Set(filteredRegs.map(r => r.name)), [filteredRegs]);
   const baseRegs = filteredRegs.length ? filteredRegs : data.regions;
@@ -105,11 +116,20 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
   const sx = x => pad.l + (x / xMax) * pW;
   const sy = y => pad.t + pH - (y / yMax) * pH;
 
-  // Top 8 Wasted Potential
-  const wastedList = useMemo(() => baseRegs.map(r => {
-    const gap = calcRegionGap(r);
-    return { name: r.name, gap, actual: r.y_total };
-  }).sort((a, b) => b.gap - a.gap).slice(0, 8), [baseRegs]);
+  // Top 8 Wasted Potential (Model Gap vs Wasted Value Rp)
+  const wastedList = useMemo(() => {
+    if (rankMode === 'wasted' && data.wasted_all_regions?.length) {
+      return data.wasted_all_regions
+        .filter(w => w.wasted_value_rp > 0)
+        .map(w => ({ name: w.name, gap: w.wasted_value_rp, modeled: Boolean(regMap[w.name]) }))
+        .sort((a, b) => b.gap - a.gap)
+        .slice(0, 8);
+    }
+    return baseRegs.map(r => {
+      const gap = calcRegionGap(r, ms);
+      return { name: r.name, gap, modeled: true };
+    }).sort((a, b) => b.gap - a.gap).slice(0, 8);
+  }, [rankMode, baseRegs, data.wasted_all_regions, regMap, ms]);
   const maxGap = Math.max(...wastedList.map(w => w.gap), 1);
 
   // Histogram
@@ -127,14 +147,19 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
   const valsAll = baseRegs.map(r => getVal(r, activeMetKey)).sort((a, b) => a - b);
   const meanV = valsAll.reduce((a, b) => a + b, 0) / valsAll.length;
   const medV = calcMedian(valsAll);
-  const fStat = v => activeMetKey === 'y_total' ? `${(v / 1e6).toFixed(2).replace('.', ',')} jt` : fmtInt(v);
+  const fStat = v => {
+    if (activeMetKey === 'y_total') return `${(v / 1e6).toFixed(2).replace('.', ',')} jt`;
+    if (activeMetKey === 'wasted_value_rp') return fmtRpShort(v);
+    return fmtInt(v);
+  };
+  const odtwCorr = varMap[ODTW_KEY]?.corr_y ?? 0.25;
 
   return (
     <section>
       <div className="action-banner">
         <span className="action-step">02 &bull; Pembuktian Data</span>
         <div className="action-title-txt">
-          Korelasi ODTW terhadap kunjungan lemah (r = +0,26); Hotel Bintang adalah penggerak utama yang signifikan secara statistik.
+          Korelasi ODTW terhadap kunjungan lemah (r = {odtwCorr >= 0 ? '+' : ''}{odtwCorr.toFixed(2).replace('.', ',')}); Hotel Bintang adalah penggerak utama yang signifikan secara statistik ({data.regions.length} Kab/Kota).
         </div>
       </div>
 
@@ -217,19 +242,23 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
                 <select className="select-clean" value={metricKey} onChange={e => setMetricKey(e.target.value)} style={{ fontSize: '0.72rem', padding: '4px 8px', maxWidth: 165 }}>
                   <option value="paradox">Paradoks ODTW vs Wisatawan</option>
                   <option value="y_total">Total Pengunjung 2025</option>
+                  <option value="wasted_value_rp">Wasted Value (Rp)</option>
                   <option value={ODTW_KEY}>Potensi ODTW</option>
                   <option value={HOTEL_KEY}>Kamar Hotel Bintang</option>
                   <option value={KLINIK_KEY}>Klinik Pratama</option>
+                  <option value={RM_KEY}>Rumah Makan &amp; Restoran</option>
+                  <option value={JALAN_KEY}>Panjang Jalan (km)</option>
+                  <option value={CRIME_KEY}>Risiko Kriminalitas</option>
                 </select>
               </div>
               <div className="map-wrap" style={{ padding: 4 }} onMouseLeave={() => setMapTip(null)}>
                 <svg viewBox="0 0 800 560" style={{ width: '100%', maxHeight: 178, display: 'block' }}>
                   {mapPaths.map(mp => {
                     const r = regMap[mp.name];
-                    if (!r) return <path key={mp.name} className="map-region na-region" d={mp.d} />;
+                    if (!r) return <path key={mp.name} className="map-region na-region" d={mp.d} onMouseEnter={() => setMapTip({ name: mp.name, info: data.na_reasons?.[mp.name] || 'Data NA' })} />;
                     let fill;
                     if (metricKey === 'paradox') {
-                      fill = getParadoxInfo(r).color;
+                      fill = getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).color;
                     } else {
                       const t = Math.pow(getVal(r, activeMetKey) / maxVal, 0.55);
                       fill = `rgb(${Math.round(255 - t * 23)},${Math.round(237 - t * 155)},${Math.round(230 - t * 185)})`;
@@ -243,7 +272,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
                         d={mp.d}
                         fill={fill}
                         onClick={() => toggleHl(r.name)}
-                        onMouseEnter={() => setMapTip({ name: r.name, info: metricKey === 'paradox' ? getParadoxInfo(r).label : `${fmtInt(getVal(r, activeMetKey))}` })}
+                        onMouseEnter={() => setMapTip({ name: r.name, info: metricKey === 'paradox' ? getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).label : activeMetKey === 'wasted_value_rp' ? fmtRpShort(getVal(r, activeMetKey)) : `${fmtInt(getVal(r, activeMetKey))}` })}
                       />
                     );
                   })}
@@ -294,18 +323,28 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
 
             {/* Top 8 Wasted Potential */}
             <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ marginBottom: 6 }}>
+              <div className="card-header" style={{ marginBottom: 6, flexWrap: 'wrap', gap: 4 }}>
                 <div>
                   <div className="card-title">Top 8 Potensi Belum Tergarap</div>
-                  <div className="card-sub">Selisih potensi model vs realisasi</div>
+                  <div className="card-sub">{rankMode === 'wasted' ? 'Wasted Value ODTW (27 Kab/Kota)' : 'Selisih potensi model vs realisasi'}</div>
+                </div>
+                <div style={{ display: 'inline-flex', gap: 4 }}>
+                  <button type="button" className={`btn-pill ${rankMode === 'model' ? 'active' : ''}`} style={{ padding: '3px 8px', fontSize: '0.67rem' }} onClick={() => setRankMode('model')}>Model (Jt)</button>
+                  <button type="button" className={`btn-pill ${rankMode === 'wasted' ? 'active' : ''}`} style={{ padding: '3px 8px', fontSize: '0.67rem' }} onClick={() => setRankMode('wasted')}>Wasted (Rp)</button>
                 </div>
               </div>
               <div className="p2-bars-compact">
                 {wastedList.map((item, idx) => (
-                  <div key={item.name} className={`p2-rank-row ${highlightReg === item.name ? 'active' : ''}`} onClick={() => toggleHl(item.name)}>
-                    <span className="p2-rank-name">{idx + 1}. {item.name}</span>
+                  <div
+                    key={item.name}
+                    className={`p2-rank-row ${highlightReg === item.name ? 'active' : ''}`}
+                    style={!item.modeled ? { opacity: 0.72, cursor: 'default' } : undefined}
+                    onClick={() => item.modeled && toggleHl(item.name)}
+                    title={!item.modeled ? 'Wilayah NA pada model PCR 21 daerah' : undefined}
+                  >
+                    <span className="p2-rank-name">{idx + 1}. {item.name}{!item.modeled ? ' (NA)' : ''}</span>
                     <div className="p2-bar-track"><div className="p2-bar-fill sig" style={{ width: `${Math.max(4, (item.gap / maxGap) * 100)}%` }} /></div>
-                    <span className="p2-rank-val">+{(item.gap / 1e6).toFixed(2).replace('.', ',')} jt</span>
+                    <span className="p2-rank-val">{rankMode === 'wasted' ? fmtRpShort(item.gap) : `+${(item.gap / 1e6).toFixed(2).replace('.', ',')} jt`}</span>
                   </div>
                 ))}
               </div>
@@ -333,7 +372,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
                         <rect x={bx} y={by} width={bw} height={Math.max(4, bh)} rx="6" fill={i === 0 ? '#18181b' : '#f25c3b'} opacity="0.85" />
                         <text x={bx + bw / 2} y={by - 5} textAnchor="middle" fontSize="10" fontWeight="800" fill="#18181b">{b.count}</text>
                         <text x={bx + bw / 2} y={hPad.t + hpH + 14} textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#71717a">
-                          {activeMetKey === 'y_total' ? `${(b.lo / 1e6).toFixed(1)}jt` : fmtInt(b.lo)}
+                          {activeMetKey === 'y_total' ? `${(b.lo / 1e6).toFixed(1)}jt` : activeMetKey === 'wasted_value_rp' ? `${(b.lo / 1e12).toFixed(1)}T` : fmtInt(b.lo)}
                         </text>
                       </g>
                     );
@@ -354,21 +393,21 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
               <div className="card-header" style={{ marginBottom: 6 }}>
                 <div>
                   <div className="card-title">Dampak Infrastruktur: Kurang vs Mapan</div>
-                  <div className="card-sub">Rata-rata wisatawan 2025 (24 daerah)</div>
+                  <div className="card-sub">Rata-rata wisatawan 2025 ({data.regions.length} daerah)</div>
                 </div>
               </div>
               <div className="svg-wrap" style={{ padding: 4 }} onMouseLeave={() => setInfraTip(null)}>
-                <svg viewBox="0 0 540 245" style={{ width: '100%', maxHeight: 162, display: 'block' }}>
+                <svg viewBox="0 0 540 270" style={{ width: '100%', maxHeight: 168, display: 'block' }}>
                   <circle cx={124} cy={10} r={4} fill="#18181b" /><text x={132} y={13} fontSize="9.5" fontWeight="700" fill="#18181b">Fasilitas Kurang (&lt; Med)</text>
                   <circle cx={276} cy={10} r={4} fill="#f25c3b" /><text x={284} y={13} fontSize="9.5" fontWeight="700" fill="#f25c3b">Fasilitas Mapan (&ge; Med)</text>
                   {infraComp.map((c, i) => {
-                    const rowH = (245 - 30) / 6, y = 22 + i * rowH + 3, bh = (rowH - 10) / 2, stPW = 540 - 118 - 44;
+                    const rowH = (270 - 30) / infraComp.length, y = 22 + i * rowH + 2, bh = Math.max(5, (rowH - 8) / 2), stPW = 540 - 118 - 44;
                     return (
                       <g key={c.name} onMouseEnter={() => setInfraTip(c)} style={{ cursor: 'pointer' }}>
-                        <text x={112} y={y + bh + 4} textAnchor="end" fontSize="10" fontWeight="700" fill="#18181b">{c.name}</text>
-                        <rect x={118} y={y} width={(c.k / 4.5) * stPW} height={bh} rx="3" fill="#18181b" />
-                        <rect x={118} y={y + bh + 2} width={(c.m / 4.5) * stPW} height={bh} rx="3" fill="#f25c3b" />
-                        <text x={123 + (c.m / 4.5) * stPW} y={y + bh + 2 + bh - 1} fontSize="9" fontWeight="800" fill="#f25c3b">{fmtDec(c.m, 2)} jt</text>
+                        <text x={112} y={y + bh + 4} textAnchor="end" fontSize="9.5" fontWeight="700" fill="#18181b">{c.name}</text>
+                        <rect x={118} y={y} width={(c.k / 5.0) * stPW} height={bh} rx="3" fill="#18181b" />
+                        <rect x={118} y={y + bh + 2} width={(c.m / 5.0) * stPW} height={bh} rx="3" fill="#f25c3b" />
+                        <text x={123 + (c.m / 5.0) * stPW} y={y + bh + 2 + bh - 1} fontSize="8.8" fontWeight="800" fill="#f25c3b">{fmtDec(c.m, 2)} jt</text>
                       </g>
                     );
                   })}
@@ -382,7 +421,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
               <div className="card-header" style={{ marginBottom: 6 }}>
                 <div>
                   <div className="card-title">Korelasi Indikator ke Wisatawan (r)</div>
-                  <div className="card-sub">Korelasi terhadap kunjungan (24 daerah)</div>
+                  <div className="card-sub">Korelasi terhadap kunjungan ({data.regions.length} daerah)</div>
                 </div>
               </div>
               <div className="p2-bars-compact">
@@ -392,9 +431,9 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
                     <div key={v.key} className="p2-bar-item" style={isOdtw ? { background: '#fff1f2' } : undefined}>
                       <div className="p2-bar-top">
                         <span>{v.label}{isOdtw ? ' (Lemah)' : ''}</span>
-                        <span style={{ color: isHi ? 'var(--accent)' : 'var(--text-muted)' }}>r = +{v.corr_y.toFixed(2).replace('.', ',')}</span>
+                        <span style={{ color: isHi ? 'var(--accent)' : 'var(--text-muted)' }}>r = {v.corr_y >= 0 ? '+' : ''}{v.corr_y.toFixed(2).replace('.', ',')}</span>
                       </div>
-                      <div className="p2-bar-track"><div className={`p2-bar-fill ${isHi ? 'sig' : ''}`} style={{ width: `${Math.max(4, v.corr_y * 100)}%` }} /></div>
+                      <div className="p2-bar-track"><div className={`p2-bar-fill ${isHi ? 'sig' : ''}`} style={{ width: `${Math.max(4, Math.abs(v.corr_y) * 100)}%` }} /></div>
                     </div>
                   );
                 })}

@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SlidingToggle from './SlidingToggle.jsx';
-import { calcRegionGap, fmtDec, fmtInt } from '../utils/analytics.js';
+import { calcRegionGap, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
 
 const Q_FILL = { Q1: '#f43f5e', Q2: '#10b981', Q3: '#cbd5e1', Q4: '#38bdf8' };
 const C_FILL = { 0: '#f59e0b', 1: '#10b981', 2: '#60a5fa', 3: '#8b5cf6' };
 const CLUSTER_DESC = {
-  0: 'Kawasan urban/industri penyangga dengan fasilitas kesehatan padat dan hotel bisnis memadai, namun minim potensi wisata alam/ODTW.',
-  1: 'Destinasi wisata alam & rekreasi utama di Jawa Barat: unggul di Potensi ODTW & Hotel Nonbintang serta kapasitas akomodasi di atas rata-rata.',
+  0: 'Kawasan urban penyangga metropolitan dengan kepadatan fasilitas kesehatan, rumah makan, dan akses jalan tertinggi, serta kunjungan tinggi.',
+  1: 'Destinasi wisata alam & rekreasi utama di Jawa Barat: unggul di Potensi ODTW, Hotel Nonbintang, serta infrastruktur jalan wilayah luas.',
   2: 'Daerah berkembang dengan kapasitas akomodasi hotel relatif moderat–rendah dan ODTW moderat; beberapa daerah tetap tinggi pengunjung karena wisata day-trip.',
   3: 'Pusat pariwisata metropolitan & MICE (Kota Bandung): kapasitas Hotel Bintang & akomodasi paling dominan se-Jabar dibanding daerah lain.'
 };
@@ -24,6 +24,8 @@ const PRIMARY_DRIVER_KEYS = new Set([
 ]);
 
 const getUnitLabel = (key) => {
+  if (key.includes('Jalan')) return 'km';
+  if (key.includes('Kriminalitas')) return 'per 100 rb';
   if (key.includes('Kamar')) return 'kamar';
   if (key.includes('Tempat Tidur')) return 'tempat tidur';
   if (key.includes('ODTW')) return 'objek';
@@ -32,7 +34,7 @@ const getUnitLabel = (key) => {
 
 const PC_GROUPS = [
   {
-    label: 'Hotel & Urban',
+    label: 'Hotel & Urban (PC1)',
     keys: [
       'Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang',
       'Jumlah Kamar yang Tersedia pada Hotel Bintang',
@@ -44,21 +46,24 @@ const PC_GROUPS = [
     ]
   },
   {
-    label: 'ODTW & Hotel Nonbintang',
+    label: 'Akses Jalan & Wilayah (PC2)',
+    keys: ['Panjang Jalan (km)', 'Risiko Kriminalitas (Crime Rate)', 'Jumlah Posyandu', 'Jumlah Klinik Pratama', 'Jumlah Rumah Sakit Umum']
+  },
+  {
+    label: 'ODTW & Nonbintang (PC3)',
     keys: ['Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)', 'Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang']
   },
   {
-    label: 'Klinik, RSU & Posyandu',
-    keys: ['Jumlah Klinik Pratama', 'Jumlah Rumah Sakit Umum', 'Jumlah Posyandu']
-  },
-  { label: 'Puskesmas Rawat Inap', keys: ['Jumlah Puskesmas Rawat Inap'] }
+    label: 'Kuliner & Rawat Inap (PC4)',
+    keys: ['Jumlah Rumah Makan dan Restoran', 'Jumlah Puskesmas Rawat Inap']
+  }
 ];
 
 const PC_VARS = [
-  [{ name: 'Hotel Bintang', dir: 'up' }, { name: 'Hotel Nonbintang', dir: 'up' }, { name: 'Pusk. Non Rawat Inap', dir: 'up' }, { name: 'RS Khusus', dir: 'up' }],
-  [{ name: 'Potensi ODTW', dir: 'up' }, { name: 'Akomodasi Nonbintang', dir: 'up' }, { name: 'Pusk. Rawat Inap', dir: 'up' }, { name: 'RS Khusus', dir: 'down' }],
-  [{ name: 'Klinik Pratama', dir: 'up' }, { name: 'RS Umum', dir: 'up' }, { name: 'Posyandu', dir: 'up' }],
-  [{ name: 'Pusk. Rawat Inap', dir: 'up' }, { name: 'Pusk. Non Rawat Inap', dir: 'down' }]
+  [{ name: 'Hotel Bintang', dir: 'up' }, { name: 'Hotel Nonbintang', dir: 'up' }],
+  [{ name: 'Panjang Jalan', dir: 'up' }, { name: 'Crime Rate', dir: 'down' }],
+  [{ name: 'Potensi ODTW', dir: 'up' }, { name: 'Klinik Pratama', dir: 'down' }],
+  [{ name: 'Rumah Makan', dir: 'up' }, { name: 'Pusk. Rawat Inap', dir: 'up' }]
 ];
 
 function useAnimatedNumber(target, duration = 550) {
@@ -135,7 +140,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
     setCheckedKeys(new Set());
   };
 
-  const regionGap = calcRegionGap(activeReg);
+  const regionGap = calcRegionGap(activeReg, data.model_summary);
 
   const q1Items = useMemo(() => {
     return data.variables
@@ -210,7 +215,8 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
   const x0 = sx(0), yCut = sy(0.05);
 
   const m = activeReg.metrics;
-  const pcLabels = ['Hotel & Urban', 'ODTW & Nonbintang', 'Klinik & RSU', 'Pusk. Rawat Inap'];
+  const ex = activeReg.extra || {};
+  const pcLabels = ['Hotel & Urban', 'Jalan & Wilayah', 'ODTW vs Faskes', 'Kuliner & R. Inap'];
   const pcIcons = [
     <svg key="0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /></svg>,
     <svg key="1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>,
@@ -279,7 +285,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
             <svg id="jabarMap" viewBox="0 0 800 560" style={{ width: '100%', maxHeight: 315, display: 'block' }}>
               {mapPaths.map(mp => {
                 const r = regMap[mp.name];
-                if (!r) return <path key={mp.name} className="map-region na-region" d={mp.d} onMouseEnter={() => setMapTip({ name: mp.name, na: true })} />;
+                if (!r) return <path key={mp.name} className="map-region na-region" d={mp.d} onMouseEnter={() => setMapTip({ name: mp.name, na: true, reason: data.na_reasons?.[mp.name] })} />;
                 let fill = C_FILL[r.cluster];
                 let dimmed = false;
                 if (mapMode === 'focus') {
@@ -309,7 +315,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
             {mapTip && (
               <div className="tooltip" style={{ left: 10, top: 10 }}>
                 {mapTip.na ? (
-                  <><strong>{mapTip.name}</strong><br />Data Hotel Bintang 2025: <code>NA</code></>
+                  <><strong>{mapTip.name}</strong><br />{mapTip.reason || 'Data 2025: NA'}</>
                 ) : mapMode === 'overview' ? (
                   <><strong>{mapTip.name}</strong><br />{mapTip.r.cluster_short} (C{mapTip.r.cluster})<br />Pengunjung: <strong>{fmtInt(mapTip.r.y_total)}</strong></>
                 ) : (
@@ -339,7 +345,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
           </div>
 
           <div className="na-note">
-            <strong>Wilayah Abu-abu (NA):</strong> <em>Tasikmalaya, Kota Cimahi, dan Kota Banjar</em> tidak diikutsertakan dalam model karena data Hotel Bintang 2025 bernilai <code>NA</code>.
+            <strong>Wilayah Abu-abu (6 NA):</strong> <em>Tasikmalaya, Kota Cimahi, Kota Banjar</em> (Hotel Bintang 2025 NA) &bull; <em>Bekasi, Kota Bekasi, Kota Depok</em> (Kriminalitas Polda Jabar 2025 NA / Polda Metro Jaya).
           </div>
         </aside>
 
@@ -352,6 +358,11 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 {regionGap > 50000 && (
                   <span className="region-gap-pill has-gap">
                     Potensi +{fmtDec(regionGap / 1e6, 2)} jt
+                  </span>
+                )}
+                {activeReg.wasted?.wasted_value_rp > 0 && (
+                  <span className="region-gap-pill has-gap">
+                    Wasted Value {fmtRpShort(activeReg.wasted.wasted_value_rp)}
                   </span>
                 )}
               </div>
@@ -406,6 +417,27 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                         </div>
                       );
                     })}
+                  </div>
+                </div>
+
+                <div className="pc-section" style={{ marginTop: 8 }}>
+                  <div className="pc-section-title">Indikator Baru 2025 (Akses, Kuliner &amp; Keamanan)</div>
+                  <div className="pc-strip" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+                    <div className="pc-chip">
+                      <div className="pc-chip-lbl">Panjang Jalan (2025)</div>
+                      <div className="pc-chip-val" style={{ color: 'var(--text)' }}>{fmtInt(m['Panjang Jalan (km)'].val)} km</div>
+                      <div className="pc-chip-rank">Negara {fmtInt(ex.jalan_negara_km || 0)} &bull; Prov {fmtInt(ex.jalan_provinsi_km || 0)} &bull; Kab {fmtInt(ex.jalan_kabkota_km || 0)}</div>
+                    </div>
+                    <div className="pc-chip">
+                      <div className="pc-chip-lbl">Rumah Makan &amp; Restoran</div>
+                      <div className="pc-chip-val" style={{ color: 'var(--text)' }}>{fmtInt(m['Jumlah Rumah Makan dan Restoran'].val)} unit</div>
+                      <div className="pc-chip-rank">Gap Cluster: {m['Jumlah Rumah Makan dan Restoran'].gap_c_pct >= 0 ? '+' : ''}{fmtDec(m['Jumlah Rumah Makan dan Restoran'].gap_c_pct, 1)}%</div>
+                    </div>
+                    <div className="pc-chip">
+                      <div className="pc-chip-lbl">Risiko Kriminalitas (2025)</div>
+                      <div className="pc-chip-val" style={{ color: 'var(--text)' }}>{fmtInt(m['Risiko Kriminalitas (Crime Rate)'].val)} / 100 rb</div>
+                      <div className="pc-chip-rank">Selesai {fmtDec(ex.crime_selesai_pct_2025 || 0, 0)}% &bull; {activeReg.name === 'Bandung Barat' ? 'Polres Cimahi' : (ex.polres || 'Polres')}</div>
+                    </div>
                   </div>
                 </div>
               </div>

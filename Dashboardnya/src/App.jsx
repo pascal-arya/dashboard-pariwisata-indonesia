@@ -28,7 +28,7 @@ export default function App() {
       <header className="header">
         <div className="header-title">
           <h1>Dashboard Pariwisata Jawa Barat 2025</h1>
-          <p>Analisis Infrastruktur &amp; Potensi Kunjungan &bull; 24 Kab/Kota</p>
+          <p>Analisis Infrastruktur &amp; Potensi Kunjungan &bull; {data.regions.length} Kab/Kota Termodelkan &bull; {data.wasted_summary?.coverage_count ?? 27} Kab/Kota Wasted Value</p>
         </div>
         <div className="header-actions">
           <button type="button" className="method-btn" onClick={() => setMethodOpen(true)}>
@@ -72,7 +72,7 @@ export default function App() {
         />
       )}
 
-      <MethodologyModal open={methodOpen} onClose={() => setMethodOpen(false)} />
+      <MethodologyModal open={methodOpen} onClose={() => setMethodOpen(false)} data={data} />
     </div>
   );
 }
