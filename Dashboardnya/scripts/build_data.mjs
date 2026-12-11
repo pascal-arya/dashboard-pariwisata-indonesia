@@ -421,6 +421,22 @@ for (let i = 1; i < crimLines.length; i++) {
   }
 }
 
+// 3b. Parse Timbulan Sampah 2025 (27 Kab/Kota, CHSE Cleanliness)
+const sampahPath = path.join(ROOT_DIR, '4.5.11 Timbulan Sampah.csv');
+const sampahLines = fs.readFileSync(sampahPath, 'utf8').trim().split(/\r?\n/);
+const sampahData = {};
+for (let i = 1; i < sampahLines.length; i++) {
+  const c = sampahLines[i].split(',');
+  const raw = (c[0] || '').trim();
+  if (!raw || raw === 'Jawa Barat') continue;
+  const name = raw.startsWith('Kabupaten ') ? raw.slice(10) : raw;
+  sampahData[name] = {
+    total_ton_hari: Number(c[1]),
+    terolah_ton_hari: Number(c[2]),
+    terolah_pct: Number(c[3])
+  };
+}
+
 // 4. Parse Wasted Value 2025 Excel
 const xlsxPath = path.join(ROOT_DIR, 'Data_Pariwisata_Jabar_2025_WastedValue.xlsx');
 const sheets = parseXlsxSheets(xlsxPath);
@@ -699,7 +715,10 @@ const regions = modeledRegions.map((reg, i) => {
       jalan_provinsi_km: jalanData[reg.name].provinsi,
       jalan_kabkota_km: jalanData[reg.name].kabkota,
       polres: crimData[reg.name].polres,
-      crime_selesai_pct_2025: crimData[reg.name].crime_selesai_pct_2025
+      crime_selesai_pct_2025: crimData[reg.name].crime_selesai_pct_2025,
+      sampah_ton_hari: sampahData[reg.name]?.total_ton_hari ?? null,
+      sampah_terolah_ton: sampahData[reg.name]?.terolah_ton_hari ?? null,
+      sampah_terolah_pct: sampahData[reg.name]?.terolah_pct ?? null
     },
     wasted: wastedByReg[reg.name] || null
   };
@@ -739,11 +758,25 @@ const modelSummary = {
   paradox_lh_count: paradoxLH
 };
 
+const naProfiles = Object.keys(naReasons).map(name => ({
+  name,
+  reason: naReasons[name],
+  wasted: wastedByReg[name] || null,
+  jalan_total_km: jalanData[name]?.total ?? null,
+  jalan_negara_km: jalanData[name]?.negara ?? null,
+  jalan_provinsi_km: jalanData[name]?.provinsi ?? null,
+  jalan_kabkota_km: jalanData[name]?.kabkota ?? null,
+  rumah_makan: rmData[name] ?? null,
+  sampah_ton_hari: sampahData[name]?.total_ton_hari ?? null,
+  sampah_terolah_pct: sampahData[name]?.terolah_pct ?? null
+}));
+
 const output = {
   regions,
   variables,
   na_regions: Object.keys(naReasons),
   na_reasons: naReasons,
+  na_profiles: naProfiles,
   model_summary: modelSummary,
   wasted_summary: wastedSummary,
   wasted_all_regions: wastedAllRegions

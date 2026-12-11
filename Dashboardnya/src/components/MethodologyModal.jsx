@@ -41,7 +41,7 @@ export default function MethodologyModal({ open, onClose, data }) {
               <ul>
                 <li><strong>PCA (4 Dimensi) &rarr; Regresi PCR:</strong> Mereduksi multikolinearitas {ms?.n_variables ?? 16} indikator ({fmtDec(ms?.explained_var_pct ?? 88.1, 1)}% varians). Model signifikan (<strong>R&sup2; = {fmtDec(ms?.r2_pct ?? 47.52, 2)}%</strong>, <strong>F = {fmtDec(ms?.f_stat ?? 3.621, 3)}</strong>, <strong>p = {fmtDec(ms?.p_value ?? 0.0276, 4)}</strong>, n = {ms?.n_regions ?? 21}).</li>
                 <li><strong>K-Means Clustering (k = 4):</strong> Mengelompokkan daerah menjadi 4 tipologi (<em>Urban/Penyangga, Wisata Alam, Berkembang, Metropolitan</em>).</li>
-                <li><strong>Matriks IPA:</strong> Memetakan posisi fasilitas daerah (<em>Performance</em>) vs bobot model (<em>Importance &beta;</em>, cut-off 0,05).</li>
+                <li><strong>Matriks IPA &amp; Indeks Kesiapan 5 Pilar (0&ndash;100):</strong> Memetakan posisi fasilitas daerah vs bobot model (cut-off 0,05), serta menggabungkan skor standar 2025 lintas 5 pilar (Akomodasi, Jalan, Kuliner, Kesehatan/Keamanan, dan <em>Timbulan Sampah Terolah CHSE 2025</em>) ke dalam Matriks Prioritas Investasi 2&times;2.</li>
               </ul>
             </div>
           </div>

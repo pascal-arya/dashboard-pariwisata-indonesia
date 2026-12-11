@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SlidingToggle from './SlidingToggle.jsx';
-import { calcRegionGap, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
+import { calcEconomicImpact, calcRegionGap, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
 
-const Q_FILL = { Q1: '#f43f5e', Q2: '#10b981', Q3: '#cbd5e1', Q4: '#38bdf8' };
-const C_FILL = { 0: '#f59e0b', 1: '#10b981', 2: '#60a5fa', 3: '#8b5cf6' };
+const Q_FILL = { Q1: '#be123c', Q2: '#047857', Q3: '#cbd5e1', Q4: '#0284c7' };
+const C_FILL = { 0: '#d97706', 1: '#059669', 2: '#2563eb', 3: '#7c3aed' };
 const CLUSTER_DESC = {
-  0: 'Kawasan urban penyangga metropolitan dengan kepadatan fasilitas kesehatan, rumah makan, dan akses jalan tertinggi, serta kunjungan tinggi.',
-  1: 'Destinasi wisata alam & rekreasi utama di Jawa Barat: unggul di Potensi ODTW, Hotel Nonbintang, serta infrastruktur jalan wilayah luas.',
-  2: 'Daerah berkembang dengan kapasitas akomodasi hotel relatif moderat–rendah dan ODTW moderat; beberapa daerah tetap tinggi pengunjung karena wisata day-trip.',
-  3: 'Pusat pariwisata metropolitan & MICE (Kota Bandung): kapasitas Hotel Bintang & akomodasi paling dominan se-Jabar dibanding daerah lain.'
+  0: 'Kawasan urban penyangga metropolitan dengan kepadatan fasilitas kesehatan, rumah makan, dan akses jalan tertinggi.',
+  1: 'Destinasi wisata alam & rekreasi utama di Jawa Barat: unggul di jumlah objek wisata alam (ODTW), namun perlu penguatan akomodasi & sanitasi.',
+  2: 'Daerah berkembang dengan kapasitas akomodasi hotel relatif moderat–rendah; beberapa daerah tetap ramai lewat wisata harian (day-trip).',
+  3: 'Pusat pariwisata metropolitan & MICE (Kota Bandung): kapasitas Hotel Bintang dan amenitas kota paling dominan se-Jawa Barat.'
 };
 
 const HOTEL_STAR_KEYS = new Set([
@@ -34,7 +34,7 @@ const getUnitLabel = (key) => {
 
 const PC_GROUPS = [
   {
-    label: 'Hotel & Urban (PC1)',
+    label: 'Akomodasi & Perkotaan',
     keys: [
       'Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang',
       'Jumlah Kamar yang Tersedia pada Hotel Bintang',
@@ -46,27 +46,20 @@ const PC_GROUPS = [
     ]
   },
   {
-    label: 'Akses Jalan & Wilayah (PC2)',
+    label: 'Akses Jalan & Keamanan',
     keys: ['Panjang Jalan (km)', 'Risiko Kriminalitas (Crime Rate)', 'Jumlah Posyandu', 'Jumlah Klinik Pratama', 'Jumlah Rumah Sakit Umum']
   },
   {
-    label: 'ODTW & Nonbintang (PC3)',
+    label: 'Objek Wisata & Penginapan Lokal',
     keys: ['Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)', 'Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang']
   },
   {
-    label: 'Kuliner & Rawat Inap (PC4)',
+    label: 'Kuliner & Kesehatan Dasar',
     keys: ['Jumlah Rumah Makan dan Restoran', 'Jumlah Puskesmas Rawat Inap']
   }
 ];
 
-const PC_VARS = [
-  [{ name: 'Hotel Bintang', dir: 'up' }, { name: 'Hotel Nonbintang', dir: 'up' }],
-  [{ name: 'Panjang Jalan', dir: 'up' }, { name: 'Crime Rate', dir: 'down' }],
-  [{ name: 'Potensi ODTW', dir: 'up' }, { name: 'Klinik Pratama', dir: 'down' }],
-  [{ name: 'Rumah Makan', dir: 'up' }, { name: 'Pusk. Rawat Inap', dir: 'up' }]
-];
-
-function useAnimatedNumber(target, duration = 550) {
+function useAnimatedNumber(target, duration = 450) {
   const [display, setDisplay] = useState(target);
   const prevRef = useRef(target);
 
@@ -78,8 +71,7 @@ function useAnimatedNumber(target, duration = 550) {
     const tick = (now) => {
       const t = Math.min(1, (now - startTime) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      const next = Math.round(startVal + (target - startVal) * eased);
-      setDisplay(next);
+      setDisplay(Math.round(startVal + (target - startVal) * eased));
       if (t < 1) rafId = requestAnimationFrame(tick);
       else prevRef.current = target;
     };
@@ -93,7 +85,13 @@ function useAnimatedNumber(target, duration = 550) {
   return display;
 }
 
-export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelectRegion, onOpenMethod }) {
+function levelBadge(z) {
+  if (z >= 0.6) return { text: 'Kuat', color: '#047857' };
+  if (z >= -0.25) return { text: 'Sedang', color: '#1d4ed8' };
+  return { text: 'Perlu Ditingkatkan', color: '#be123c' };
+}
+
+export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelectRegion, onGoPolicy, onOpenMethod }) {
   const [mapMode, setMapMode] = useState('overview');
   const [selectedVar, setSelectedVar] = useState('Jumlah Akomodasi yang Tersedia pada Hotel Bintang');
   const [onlyQ1, setOnlyQ1] = useState(false);
@@ -166,8 +164,13 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
     return q1Items.filter(r => checkedKeys.has(r.key)).reduce((s, r) => s + calcPrioGain(r), 0);
   }, [q1Items, checkedKeys, benchmarkMode]);
 
-  const animatedTotal = useAnimatedNumber(activeReg.y_total + totalGain, 550);
-  const animatedGain = useAnimatedNumber(totalGain, 550);
+  const econImpact = useMemo(
+    () => calcEconomicImpact(totalGain, data.wasted_summary),
+    [totalGain, data.wasted_summary]
+  );
+
+  const animatedTotal = useAnimatedNumber(activeReg.y_total + totalGain, 450);
+  const animatedGain = useAnimatedNumber(totalGain, 450);
 
   const toggleCheck = (key) => {
     setCheckedKeys(prev => {
@@ -178,28 +181,13 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
     });
   };
 
-  // Focus counts
   const scopeRegions = benchmarkMode === 'cluster'
     ? data.regions.filter(r => r.cluster === activeReg.cluster)
     : data.regions;
   const qCounts = { Q1: 0, Q2: 0, Q3: 0, Q4: 0 };
   scopeRegions.forEach(r => qCounts[getQuad(r, selectedVar)]++);
 
-  // Cluster PC means
   const clusterMembers = data.regions.filter(r => r.cluster === activeReg.cluster);
-  const pcMeans = [0, 1, 2, 3].map(i => clusterMembers.reduce((s, r) => s + r.pcs[i], 0) / clusterMembers.length);
-
-  const describePC = (pcIdx, val) => {
-    const n = data.regions.length;
-    const pct = Math.round((data.regions.filter(r => r.pcs[pcIdx] <= val).length / n) * 100);
-    const rank = data.regions.filter(r => r.pcs[pcIdx] > val).length + 1;
-    let label = 'Rendah', color = '#e11d48';
-    if (pct >= 80) { label = 'Sangat Tinggi'; color = '#047857'; }
-    else if (pct >= 60) { label = 'Di Atas Rata-rata'; color = '#059669'; }
-    else if (pct >= 40) { label = 'Rata-rata Jabar'; color = '#2563eb'; }
-    else if (pct >= 20) { label = 'Di Bawah Rata-rata'; color = '#d97706'; }
-    return { pct, rank, n, label, color };
-  };
 
   // IPA chart geometry
   const xVals = data.variables.map(v => getPerf(activeReg, v.key));
@@ -209,28 +197,30 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
   const yMin = Math.min(-0.10, Math.min(...bVals) - 0.03);
   const yMax = Math.max(0.26, Math.max(...bVals) + 0.03);
   const pad = { l: 48, r: 20, t: 24, b: 42 };
-  const plotW = 520 - pad.l - pad.r, plotH = 380 - pad.t - pad.b;
+  const plotW = 520 - pad.l - pad.r, plotH = 360 - pad.t - pad.b;
   const sx = x => pad.l + ((x - xMin) / (xMax - xMin)) * plotW;
   const sy = y => pad.t + plotH - ((y - yMin) / (yMax - yMin)) * plotH;
   const x0 = sx(0), yCut = sy(0.05);
 
   const m = activeReg.metrics;
   const ex = activeReg.extra || {};
-  const pcLabels = ['Hotel & Urban', 'Jalan & Wilayah', 'ODTW vs Faskes', 'Kuliner & R. Inap'];
-  const pcIcons = [
-    <svg key="0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /></svg>,
-    <svg key="1" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>,
-    <svg key="2" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 6v12" /><path d="M6 12h12" /><rect x="3" y="3" width="18" height="18" rx="4" /></svg>,
-    <svg key="3" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12h4l3-9 4 18 3-9h6" /></svg>
-  ];
+  const hotelLvl = levelBadge(m['Jumlah Kamar yang Tersedia pada Hotel Bintang']?.z ?? 0);
+  const jalanLvl = levelBadge(m['Panjang Jalan (km)']?.z ?? 0);
+  const rmLvl = levelBadge(m['Jumlah Rumah Makan dan Restoran']?.z ?? 0);
+  const sampahPct = ex.sampah_terolah_pct ?? 0;
 
   return (
-    <div>
+    <section>
       <div className="action-banner">
-        <span className="action-step">03 &bull; Rekomendasi Aksi</span>
-        <div className="action-title-txt">
-          Pilih daerah di peta untuk meninjau prioritas infrastruktur (IPA) dan simulasi penambahan pengunjung.
+        <div className="action-banner-left">
+          <span className="action-step">03 &bull; Diagnosis Daerah</span>
+          <div className="action-title-txt">
+            Pilih kabupaten/kota pada peta untuk melihat kesenjangan fasilitas dan simulasi tambahan nilai ekonomi.
+          </div>
         </div>
+        <button type="button" className="btn-primary" onClick={() => onGoPolicy(activeReg.name)}>
+          Playbook Aksi {activeReg.name} &rarr;
+        </button>
       </div>
 
       <div className="main-grid">
@@ -241,16 +231,14 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
               <div className="card-title">Peta Jawa Barat</div>
               <div className="card-sub">
                 {mapMode === 'overview'
-                  ? 'Warna wilayah menunjukkan Cluster K-Means'
-                  : benchmarkMode === 'cluster'
-                    ? `Menyorot sesama ${activeReg.cluster_short}`
-                    : `Merah (Q1) perlu memprioritaskan ${varMap[selectedVar].label}`}
+                  ? 'Warna menunjukkan kelompok tipologi wilayah'
+                  : `Merah (Q1) = perlu memprioritaskan ${varMap[selectedVar].label}`}
               </div>
             </div>
             <SlidingToggle
               options={[
-                { value: 'overview', label: 'Overview Cluster' },
-                { value: 'focus', label: 'Fokus Variabel' }
+                { value: 'overview', label: 'Tipologi' },
+                { value: 'focus', label: 'Fokus Fasilitas' }
               ]}
               value={mapMode}
               onChange={val => {
@@ -261,7 +249,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
           </div>
 
           {mapMode === 'focus' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10, padding: '10px 12px', background: 'var(--surface-2)', borderRadius: 10 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 10, padding: '10px 12px', background: 'var(--surface-2)', borderRadius: 10, border: '1px solid var(--border)' }}>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                 <select className="select-clean" value={selectedVar} onChange={e => setSelectedVar(e.target.value)} style={{ flex: 1, minWidth: 180 }}>
                   {PC_GROUPS.map(g => (
@@ -273,10 +261,10 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 <button type="button" className={`btn-pill ${onlyQ1 ? 'active' : ''}`} onClick={() => setOnlyQ1(v => !v)}>Hanya Prioritas (Q1)</button>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                <span className="q-pill q1">Q1 Prioritas: {qCounts.Q1}</span>
-                <span className="q-pill q2">Q2 Pertahankan: {qCounts.Q2}</span>
-                <span className="q-pill q3">Q3 Rendah: {qCounts.Q3}</span>
-                <span className="q-pill q4">Q4 Cukup: {qCounts.Q4}</span>
+                <span className="q-pill q1">Prioritas: {qCounts.Q1}</span>
+                <span className="q-pill q2">Pertahankan: {qCounts.Q2}</span>
+                <span className="q-pill q3">Rendah: {qCounts.Q3}</span>
+                <span className="q-pill q4">Cukup: {qCounts.Q4}</span>
               </div>
             </div>
           )}
@@ -291,7 +279,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 if (mapMode === 'focus') {
                   const q = getQuad(r, selectedVar);
                   if (benchmarkMode === 'cluster' && r.cluster !== activeReg.cluster) {
-                    fill = '#e2e8f0'; dimmed = true;
+                    fill = '#e4e4e7'; dimmed = true;
                   } else {
                     fill = Q_FILL[q];
                     if (onlyQ1 && q !== 'Q1') dimmed = true;
@@ -317,9 +305,9 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 {mapTip.na ? (
                   <><strong>{mapTip.name}</strong><br />{mapTip.reason || 'Data 2025: NA'}</>
                 ) : mapMode === 'overview' ? (
-                  <><strong>{mapTip.name}</strong><br />{mapTip.r.cluster_short} (C{mapTip.r.cluster})<br />Pengunjung: <strong>{fmtInt(mapTip.r.y_total)}</strong></>
+                  <><strong>{mapTip.name}</strong><br />{mapTip.r.cluster_short}<br />Pengunjung: <strong>{fmtInt(mapTip.r.y_total)}</strong></>
                 ) : (
-                  <><strong>{mapTip.name} ({mapTip.q})</strong><br />{mapTip.r.cluster_short}<br />{varMap[selectedVar].label}: <strong>{fmtInt(mapTip.r.metrics[selectedVar].val)}</strong></>
+                  <><strong>{mapTip.name} ({mapTip.q})</strong><br />{varMap[selectedVar].label}: <strong>{fmtInt(mapTip.r.metrics[selectedVar].val)}</strong></>
                 )}
               </div>
             )}
@@ -328,151 +316,149 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
           <div className="map-legend">
             {mapMode === 'overview' ? (
               <>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[1] }} />Wisata Alam (C1)</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[2] }} />Berkembang (C2)</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[0] }} />Urban/Industri (C0)</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[3] }} />Metropolitan (C3)</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: '#e2e8f0' }} />NA</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[1] }} />Wisata Alam</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[2] }} />Berkembang</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[0] }} />Urban/Penyangga</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[3] }} />Metropolitan</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: '#e4e4e7' }} />NA</span>
               </>
             ) : (
               <>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q1 }} />Q1 Prioritas</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q2 }} />Q2 Pertahankan</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q3 }} />Q3 Rendah</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q4 }} />Q4 Cukup</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q1 }} />Prioritas (Q1)</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q2 }} />Pertahankan (Q2)</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q3 }} />Rendah (Q3)</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: Q_FILL.Q4 }} />Cukup (Q4)</span>
               </>
             )}
           </div>
 
           <div className="na-note">
-            <strong>Wilayah Abu-abu (6 NA):</strong> <em>Tasikmalaya, Kota Cimahi, Kota Banjar</em> (Hotel Bintang 2025 NA) &bull; <em>Bekasi, Kota Bekasi, Kota Depok</em> (Kriminalitas Polda Jabar 2025 NA / Polda Metro Jaya).
+            <strong>6 Wilayah Abu-abu (Data NA 2025):</strong> Kab. Tasikmalaya, Kota Cimahi, Kota Banjar (Hotel Bintang NA) &bull; Bekasi, Kota Bekasi, Kota Depok (Kriminalitas Polda Metro Jaya). Profil parsial Kab. Tasikmalaya (Wasted Rp 6,81 T) tersedia di Tab <strong>Aksi Pemerintah</strong>.
           </div>
         </aside>
 
-        {/* Right: Overview + IPA */}
+        {/* Right: 3 Clean Blocks */}
         <main className="right-stack">
+          {/* Block 1 & 2: Header, 4 KPIs, Economic Sim Bar & Plain-Language Profile */}
           <section className="card">
             <div className="region-hero">
               <div className="region-hero-left">
                 <h2>{activeReg.name}</h2>
                 {regionGap > 50000 && (
-                  <span className="region-gap-pill has-gap">
-                    Potensi +{fmtDec(regionGap / 1e6, 2)} jt
-                  </span>
-                )}
-                {activeReg.wasted?.wasted_value_rp > 0 && (
-                  <span className="region-gap-pill has-gap">
-                    Wasted Value {fmtRpShort(activeReg.wasted.wasted_value_rp)}
-                  </span>
+                  <span className="region-gap-pill">Potensi Model +{fmtDec(regionGap / 1e6, 2)} jt</span>
                 )}
               </div>
-              <button type="button" className={`cluster-badge ${clusterOpen ? 'expanded' : ''}`} style={{ background: activeReg.cluster_color }} onClick={() => setClusterOpen(v => !v)}>
-                <span>Cluster {activeReg.cluster}: {activeReg.cluster_short}</span>
-                <span className="chev">&rsaquo;</span>
+              <button
+                type="button"
+                className="cluster-badge"
+                style={{ background: activeReg.cluster_color }}
+                onClick={() => setClusterOpen(v => !v)}
+              >
+                <span>{activeReg.cluster_short}</span>
+                <span>{clusterOpen ? '−' : '+'}</span>
               </button>
             </div>
 
-            <div className={`overview-body ${clusterOpen ? 'expanded' : ''}`}>
-              <div className="overview-main">
-                <div className="kpi-grid">
-                  <div className={`kpi-box ${totalGain > 0 ? 'hero-simulated' : 'hero-default'}`}>
-                    <div className="kpi-label">{totalGain > 0 ? 'Simulasi Pengunjung 2025' : 'Total Pengunjung 2025'}</div>
-                    <div className="kpi-val">{fmtInt(animatedTotal)}</div>
-                    <div className="kpi-sub">
-                      {totalGain > 0
-                        ? <>Awal: {fmtInt(activeReg.y_total)} &bull; <strong>+{fmtInt(animatedGain)} (+{((totalGain / activeReg.y_total) * 100).toFixed(1).replace('.', ',')}%)</strong></>
-                        : <>Lokal: {fmtInt(activeReg.y_nusan)} &bull; Asing: {fmtInt(activeReg.y_manca)}</>}
-                    </div>
-                  </div>
-                  <div className="kpi-box">
-                    <div className="kpi-label">Hotel Bintang</div>
-                    <div className="kpi-val">{fmtInt(m['Jumlah Akomodasi yang Tersedia pada Hotel Bintang'].val)} unit</div>
-                    <div className="kpi-sub">{fmtInt(m['Jumlah Kamar yang Tersedia pada Hotel Bintang'].val)} kamar tersedia</div>
-                  </div>
-                  <div className="kpi-box">
-                    <div className="kpi-label">Hotel Nonbintang</div>
-                    <div className="kpi-val">{fmtInt(m['Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang'].val)} unit</div>
-                    <div className="kpi-sub">{fmtInt(m['Jumlah Kamar yang Tersedia pada Hotel Nonbintang'].val)} kamar tersedia</div>
-                  </div>
-                  <div className="kpi-box">
-                    <div className="kpi-label">Potensi ODTW</div>
-                    <div className="kpi-val">{fmtInt(m['Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)'].val)} objek</div>
-                    <div className="kpi-sub">Gap Cluster: {m['Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)'].gap_c_pct >= 0 ? '+' : ''}{fmtDec(m['Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)'].gap_c_pct, 1)}%</div>
-                  </div>
-                </div>
+            {clusterOpen && (
+              <div className="cluster-drawer">
+                <strong>{activeReg.cluster_name}</strong> ({clusterMembers.length} daerah): {CLUSTER_DESC[activeReg.cluster]}
+              </div>
+            )}
 
-                <div className="pc-section">
-                  <div className="pc-section-title">Karakteristik Wilayah (4 Dimensi Utama)</div>
-                  <div className="pc-strip">
-                    {activeReg.pcs.map((v, i) => {
-                      const d = describePC(i, v);
-                      return (
-                        <div key={i} className="pc-chip">
-                          <div className="pc-chip-head">
-                            <span className="pc-chip-ico">{pcIcons[i]}</span>
-                            <span className="pc-chip-lbl">{pcLabels[i]}</span>
-                          </div>
-                          <span className="pc-chip-val" style={{ color: d.color }}>{d.label}</span>
-                          <span className="pc-chip-rank">Peringkat #{d.rank} dari {d.n} daerah</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div className="pc-section" style={{ marginTop: 8 }}>
-                  <div className="pc-section-title">Indikator Baru 2025 (Akses, Kuliner &amp; Keamanan)</div>
-                  <div className="pc-strip" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
-                    <div className="pc-chip">
-                      <div className="pc-chip-lbl">Panjang Jalan (2025)</div>
-                      <div className="pc-chip-val" style={{ color: 'var(--text)' }}>{fmtInt(m['Panjang Jalan (km)'].val)} km</div>
-                      <div className="pc-chip-rank">Negara {fmtInt(ex.jalan_negara_km || 0)} &bull; Prov {fmtInt(ex.jalan_provinsi_km || 0)} &bull; Kab {fmtInt(ex.jalan_kabkota_km || 0)}</div>
-                    </div>
-                    <div className="pc-chip">
-                      <div className="pc-chip-lbl">Rumah Makan &amp; Restoran</div>
-                      <div className="pc-chip-val" style={{ color: 'var(--text)' }}>{fmtInt(m['Jumlah Rumah Makan dan Restoran'].val)} unit</div>
-                      <div className="pc-chip-rank">Gap Cluster: {m['Jumlah Rumah Makan dan Restoran'].gap_c_pct >= 0 ? '+' : ''}{fmtDec(m['Jumlah Rumah Makan dan Restoran'].gap_c_pct, 1)}%</div>
-                    </div>
-                    <div className="pc-chip">
-                      <div className="pc-chip-lbl">Risiko Kriminalitas (2025)</div>
-                      <div className="pc-chip-val" style={{ color: 'var(--text)' }}>{fmtInt(m['Risiko Kriminalitas (Crime Rate)'].val)} / 100 rb</div>
-                      <div className="pc-chip-rank">Selesai {fmtDec(ex.crime_selesai_pct_2025 || 0, 0)}% &bull; {activeReg.name === 'Bandung Barat' ? 'Polres Cimahi' : (ex.polres || 'Polres')}</div>
-                    </div>
-                  </div>
+            <div className="kpi-grid" style={{ marginTop: clusterOpen ? 12 : 0 }}>
+              <div className={`kpi-box ${totalGain > 0 ? 'hero-simulated' : ''}`}>
+                <div className="kpi-label">{totalGain > 0 ? 'Simulasi Pengunjung 2025' : 'Total Pengunjung 2025'}</div>
+                <div className="kpi-val">{fmtInt(animatedTotal)}</div>
+                <div className="kpi-sub">
+                  {totalGain > 0
+                    ? <>Awal: {fmtInt(activeReg.y_total)} &bull; <strong>+{fmtInt(animatedGain)} (+{((totalGain / activeReg.y_total) * 100).toFixed(1).replace('.', ',')}%)</strong></>
+                    : <>Wisnus: {fmtInt(activeReg.y_nusan)} &bull; Wisman: {fmtInt(activeReg.y_manca)}</>}
                 </div>
               </div>
 
-              <div className="cluster-drawer" aria-hidden={!clusterOpen}>
-                <div style={{ fontSize: '0.75rem' }}><strong>{activeReg.cluster_name}</strong> ({clusterMembers.length} daerah)</div>
-                <div style={{ fontSize: '0.67rem', color: 'var(--text-muted)', marginTop: 2, lineHeight: 1.35 }}>
-                  {CLUSTER_DESC[activeReg.cluster]} <em>(Dihitung dari 4 Principal Component PC1&ndash;PC4)</em>
+              <div className="kpi-box">
+                <div className="kpi-label">Hotel Bintang</div>
+                <div className="kpi-val">{fmtInt(m['Jumlah Akomodasi yang Tersedia pada Hotel Bintang'].val)} unit</div>
+                <div className="kpi-sub">{fmtInt(m['Jumlah Kamar yang Tersedia pada Hotel Bintang'].val)} kamar tersedia</div>
+              </div>
+
+              <div className="kpi-box">
+                <div className="kpi-label">Potensi Objek Wisata</div>
+                <div className="kpi-val">{fmtInt(m['Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)'].val)} ODTW</div>
+                <div className="kpi-sub">Nonbintang: {fmtInt(m['Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang'].val)} unit</div>
+              </div>
+
+              <div className="kpi-box">
+                <div className="kpi-label">Wasted Value 2025</div>
+                <div className="kpi-val" style={{ color: (activeReg.wasted?.wasted_value_rp || 0) > 0 ? 'var(--crit)' : 'var(--good)' }}>
+                  {(activeReg.wasted?.wasted_value_rp || 0) > 0 ? fmtRpShort(activeReg.wasted.wasted_value_rp) : 'Optimal'}
                 </div>
-                <div className="cluster-pc-grid">
-                  {pcMeans.map((v, i) => {
-                    const d = describePC(i, v);
-                    return (
-                      <div key={i} className="cluster-pc-box">
-                        <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700 }}>{pcLabels[i]} (PC{i + 1})</div>
-                        <div style={{ fontSize: '0.74rem', fontWeight: 800, color: d.color, marginTop: 1 }}>{d.label}</div>
-                        <div className="pc-meter"><div className="pc-meter-fill" style={{ width: `${Math.max(8, d.pct)}%`, background: d.color }} /></div>
-                        <div className="pc-var-tags">
-                          {PC_VARS[i].slice(0, 2).map(item => <span key={item.name} className={`pc-var-tag ${item.dir}`}>{item.dir === 'up' ? '↑' : '↓'} {item.name}</span>)}
-                        </div>
-                      </div>
-                    );
-                  })}
+                <div className="kpi-sub">
+                  {(activeReg.wasted?.wasted_value_rp || 0) > 0
+                    ? `Target ideal: ${fmtDec((activeReg.wasted.target_ideal_kunjungan || 0) / 1e6, 2)} jt`
+                    : 'Melampaui benchmark Jabar'}
                 </div>
+              </div>
+            </div>
+
+            {totalGain > 0 && (
+              <div className="econ-sim-bar">
+                <div>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--good)' }}>
+                    Estimasi Dampak Ekonomi Tambahan (Asumsi BPS Rp {fmtInt(econImpact.spendPerVisit)}/kunjungan)
+                  </div>
+                  <div className="num" style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text)', marginTop: 2 }}>
+                    +{fmtRpShort(econImpact.totalRp)}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                  {econImpact.breakdown.map(b => (
+                    <span key={b.komponen}>
+                      <strong>{b.komponen.split('/')[0].trim()}:</strong> +{fmtRpShort(b.rp)}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Plain-language 2025 Profile Strip */}
+            <div className="profile-strip">
+              <div className="profile-chip">
+                <div className="profile-chip-lbl">Daya Tampung Hotel</div>
+                <div className="profile-chip-val" style={{ color: hotelLvl.color }}>{hotelLvl.text}</div>
+                <div className="profile-chip-sub">{fmtInt(m['Jumlah Kamar yang Tersedia pada Hotel Bintang'].val)} kamar bintang</div>
+              </div>
+              <div className="profile-chip">
+                <div className="profile-chip-lbl">Akses Jalan (2025)</div>
+                <div className="profile-chip-val" style={{ color: jalanLvl.color }}>{jalanLvl.text}</div>
+                <div className="profile-chip-sub">{fmtInt(m['Panjang Jalan (km)'].val)} km total ruas</div>
+              </div>
+              <div className="profile-chip">
+                <div className="profile-chip-lbl">Sentra Kuliner</div>
+                <div className="profile-chip-val" style={{ color: rmLvl.color }}>{rmLvl.text}</div>
+                <div className="profile-chip-sub">{fmtInt(m['Jumlah Rumah Makan dan Restoran'].val)} rumah makan</div>
+              </div>
+              <div className="profile-chip">
+                <div className="profile-chip-lbl">Keamanan &amp; Sampah</div>
+                <div className="profile-chip-val" style={{ color: sampahPct >= 25 ? '#047857' : '#be123c' }}>
+                  {fmtDec(sampahPct, 1)}% terolah
+                </div>
+                <div className="profile-chip-sub">Crime rate {fmtInt(m['Risiko Kriminalitas (Crime Rate)'].val)}/100 rb</div>
               </div>
             </div>
           </section>
 
+          {/* Block 3: IPA Matrix & Simulator */}
           <section className="card">
             <div className="card-header" style={{ flexWrap: 'wrap', gap: 10 }}>
-              <div className="card-title">IPA Matrix &amp; Prioritas Peningkatan</div>
+              <div>
+                <div className="card-title">Matriks Prioritas Fasilitas (IPA) &amp; Simulator</div>
+                <div className="card-sub">Centang fasilitas prioritas di sebelah kanan untuk melihat simulasi tambahan wisatawan &amp; rupiah</div>
+              </div>
               <SlidingToggle
                 options={[
-                  { value: 'jabar', label: 'vs Jabar' },
-                  { value: 'cluster', label: 'vs Cluster' }
+                  { value: 'jabar', label: 'vs Rata-rata Jabar' },
+                  { value: 'cluster', label: 'vs Sesama Tipologi' }
                 ]}
                 value={benchmarkMode}
                 onChange={val => {
@@ -484,22 +470,22 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
 
             <div className="ipa-split">
               <div className="svg-wrap" onMouseLeave={() => setIpaTip(null)}>
-                <svg id="ipaChart" viewBox="0 0 520 380" style={{ width: '100%', maxHeight: 215, display: 'block' }}>
+                <svg id="ipaChart" viewBox="0 0 520 360" style={{ width: '100%', maxHeight: 245, display: 'block' }}>
                   <rect x={pad.l} y={pad.t} width={x0 - pad.l} height={yCut - pad.t} fill="#fff1f2" opacity="0.7" />
                   <rect x={x0} y={pad.t} width={pad.l + plotW - x0} height={yCut - pad.t} fill="#ecfdf5" opacity="0.7" />
                   <rect x={pad.l} y={yCut} width={x0 - pad.l} height={pad.t + plotH - yCut} fill="#f8fafc" opacity="0.9" />
-                  <rect x={x0} y={yCut} width={pad.l + plotW - x0} height={pad.t + plotH - yCut} fill="#f0f9ff" opacity="0.7" />
-                  <text x={pad.l + 8} y={pad.t + 16} fontSize="10" fontWeight="800" fill="#be123c">Q1: PRIORITAS UTAMA</text>
-                  <text x={pad.l + plotW - 8} y={pad.t + 16} textAnchor="end" fontSize="10" fontWeight="800" fill="#047857">Q2: PERTAHANKAN</text>
-                  <text x={pad.l + 8} y={pad.t + plotH - 8} fontSize="10" fontWeight="700" fill="#64748b">Q3: PRIORITAS RENDAH</text>
-                  <text x={pad.l + plotW - 8} y={pad.t + plotH - 8} textAnchor="end" fontSize="10" fontWeight="700" fill="#0369a1">Q4: SUDAH CUKUP</text>
-                  <line x1={x0} y1={pad.t} x2={x0} y2={pad.t + plotH} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth="1.2" />
-                  <line x1={pad.l} y1={yCut} x2={pad.l + plotW} y2={yCut} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth="1.2" />
-                  <text x={pad.l + plotW / 2} y={372} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569">
-                    {benchmarkMode === 'cluster' ? 'Selisih Fasilitas vs Sesama Cluster (0% = Setara Cluster)' : 'Posisi Fasilitas vs Rata-rata Jabar (0 = Setara Rata-rata)'}
+                  <rect x={x0} y={yCut} width={pad.l + plotW - x0} height={pad.t + plotH - yCut} fill="#eff6ff" opacity="0.7" />
+                  <text x={pad.l + 8} y={pad.t + 16} fontSize="10" fontWeight="700" fill="#be123c">Prioritas Utama (Q1)</text>
+                  <text x={pad.l + plotW - 8} y={pad.t + 16} textAnchor="end" fontSize="10" fontWeight="700" fill="#047857">Pertahankan (Q2)</text>
+                  <text x={pad.l + 8} y={pad.t + plotH - 8} fontSize="10" fontWeight="600" fill="#64748b">Prioritas Rendah (Q3)</text>
+                  <text x={pad.l + plotW - 8} y={pad.t + plotH - 8} textAnchor="end" fontSize="10" fontWeight="600" fill="#1d4ed8">Sudah Cukup (Q4)</text>
+                  <line x1={x0} y1={pad.t} x2={x0} y2={pad.t + plotH} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
+                  <line x1={pad.l} y1={yCut} x2={pad.l + plotW} y2={yCut} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
+                  <text x={pad.l + plotW / 2} y={352} textAnchor="middle" fontSize="10" fontWeight="600" fill="#52525b">
+                    {benchmarkMode === 'cluster' ? 'Selisih Fasilitas vs Sesama Tipologi (0% = Setara)' : 'Posisi Fasilitas vs Rata-rata Jabar (0 = Setara)'}
                   </text>
-                  <text x={14} y={pad.t + plotH / 2} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569" transform={`rotate(-90 14 ${pad.t + plotH / 2})`}>
-                    Tingkat Pengaruh ke Wisatawan (Bobot Model)
+                  <text x={14} y={pad.t + plotH / 2} textAnchor="middle" fontSize="10" fontWeight="600" fill="#52525b" transform={`rotate(-90 14 ${pad.t + plotH / 2})`}>
+                    Dampak terhadap Kunjungan
                   </text>
                   {data.variables.map(v => {
                     const q = getQuad(activeReg, v.key);
@@ -509,9 +495,9 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                         key={v.key}
                         cx={sx(getPerf(activeReg, v.key))}
                         cy={sy(v.imp_beta)}
-                        r={isFilt ? 8 : 5.5}
+                        r={isFilt ? 8 : 5.8}
                         fill={Q_FILL[q]}
-                        stroke={isFilt ? '#0f172a' : '#ffffff'}
+                        stroke={isFilt ? '#18181b' : '#ffffff'}
                         strokeWidth={isFilt ? 2.5 : 1.5}
                         style={{ cursor: 'pointer' }}
                         onMouseEnter={() => setIpaTip({ v, m: activeReg.metrics[v.key], q })}
@@ -524,29 +510,24 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                   <div className="tooltip" style={{ left: 10, top: 10 }}>
                     <strong>{ipaTip.v.label} ({ipaTip.q})</strong><br />
                     {benchmarkMode === 'cluster' ? (
-                      <>
-                        Nilai: <strong>{fmtInt(ipaTip.m.val)}</strong> (Cluster: {fmtDec(ipaTip.m.c_mean, 1)})<br />
-                        Gap Cluster: <strong>{ipaTip.m.gap_c_pct >= 0 ? '+' : ''}{fmtDec(ipaTip.m.gap_c_pct, 1)}%</strong>
-                      </>
+                      <>Nilai: <strong>{fmtInt(ipaTip.m.val)}</strong> (Cluster: {fmtDec(ipaTip.m.c_mean, 1)})<br />Selisih: <strong>{ipaTip.m.gap_c_pct >= 0 ? '+' : ''}{fmtDec(ipaTip.m.gap_c_pct, 1)}%</strong></>
                     ) : (
-                      <>
-                        Nilai: <strong>{fmtInt(ipaTip.m.val)}</strong> (Jabar: {fmtDec(ipaTip.v.jabar_mean, 1)})<br />
-                        {ipaTip.m.z >= 0 ? 'Di atas rata-rata Jabar' : 'Di bawah rata-rata Jabar'} (Z = {fmtDec(ipaTip.m.z, 2)})
-                      </>
+                      <>Nilai: <strong>{fmtInt(ipaTip.m.val)}</strong> (Rata-rata Jabar: {fmtDec(ipaTip.v.jabar_mean, 1)})</>
                     )}
                   </div>
                 )}
               </div>
 
               <div>
-                <div className="prio-hdr">
-                  <div className="card-title" style={{ fontSize: '0.84rem' }}>Prioritas Peningkatan (Q1)</div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                  <div className="card-title" style={{ fontSize: '0.88rem' }}>Daftar Prioritas Peningkatan (Q1)</div>
                   <span className="info-wrap" onMouseEnter={() => setSimInfoOpen(true)} onMouseLeave={() => setSimInfoOpen(false)}>
-                    <button type="button" className="info-btn" onClick={() => setSimInfoOpen(true)} onBlur={() => setSimInfoOpen(false)} aria-label="Penjelasan Simulasi Q1">i</button>
+                    <button type="button" className="info-btn" onClick={() => setSimInfoOpen(v => !v)} aria-label="Penjelasan Simulasi">i</button>
                     {simInfoOpen && (
-                      <div className="info-pop prio-pop">
+                      <div className="info-pop">
                         <strong>Cara Hitung Simulasi:</strong><br />
-                        Estimasi indikatif jika indikator Q1 dinaikkan menyamai rata-rata <strong>{benchmarkMode === 'cluster' ? 'Cluster' : 'Jabar'}</strong> berdasarkan bobot model PCR (<code>&beta; &times; &Delta;Z &times; s_Y</code>). Bersifat korelatif, bukan jaminan kausal.<br />
+                        Estimasi indikatif jika indikator Q1 dinaikkan menyamai rata-rata <strong>{benchmarkMode === 'cluster' ? 'tipologi' : 'Jabar'}</strong> berdasarkan model 2025, lalu dikonversi ke nilai rupiah (Rp {fmtInt(data.wasted_summary?.spend_per_visit_rp || 1456330)}/kunjungan).
+                        <br />
                         <button type="button" className="info-pop-link" onClick={() => { setSimInfoOpen(false); onOpenMethod(); }}>
                           Lihat metodologi lengkap &rarr;
                         </button>
@@ -554,32 +535,32 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                     )}
                   </span>
                 </div>
+
                 {checkedStarCount >= 2 && (
                   <div className="sim-warn">
                     Catatan: sub-indikator Hotel Bintang saling berkorelasi; hasil merupakan batas atas estimasi.
                   </div>
                 )}
+
                 <div className="priority-box">
                   {q1Items.length === 0 ? (
                     <div className="empty-q1">
-                      Tidak ada variabel di Kuadran Q1 untuk {activeReg.name} ({benchmarkMode === 'cluster' ? 'sesama Cluster' : 'rata-rata Jabar'}).
+                      Semua indikator berdampak tinggi di {activeReg.name} sudah berada di atas rata-rata pembanding.
                     </div>
                   ) : (
                     <>
                       {[
-                        { lbl: 'Driver Utama (Signifikan)', cls: 'prio-group-lbl', list: primaryQ1 },
-                        { lbl: 'Indikator Pendukung (Indikatif)', cls: 'prio-group-lbl muted', list: supportQ1 }
+                        { lbl: 'Penggerak Utama', list: primaryQ1 },
+                        { lbl: 'Pendukung Layanan', list: supportQ1 }
                       ].filter(g => g.list.length > 0).map(g => (
                         <React.Fragment key={g.lbl}>
-                          <div className={g.cls}>{g.lbl}</div>
+                          <div className="prio-group-lbl">{g.lbl}</div>
                           {g.list.map(item => {
                             const gain = calcPrioGain(item);
+                            const gainRp = calcEconomicImpact(gain, data.wasted_summary).totalRp;
                             const isChk = checkedKeys.has(item.key);
                             const targetMean = benchmarkMode === 'cluster' ? item.c_mean : item.jabar_mean;
                             const gapUnits = Math.max(1, Math.ceil(targetMean - item.val));
-                            const gapPct = benchmarkMode === 'cluster'
-                              ? item.gap_c_pct
-                              : (item.jabar_mean > 0 ? ((item.val - item.jabar_mean) / item.jabar_mean) * 100 : 0);
                             const unit = getUnitLabel(item.key);
                             return (
                               <label key={item.key} className={`prio-item ${isChk ? 'checked' : ''}`}>
@@ -587,15 +568,15 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                                   type="checkbox"
                                   checked={isChk}
                                   onChange={() => toggleCheck(item.key)}
-                                  style={{ marginTop: 3, accentColor: '#059669', width: 15, height: 15, cursor: 'pointer', flexShrink: 0 }}
+                                  style={{ marginTop: 3, accentColor: '#047857', width: 15, height: 15, cursor: 'pointer', flexShrink: 0 }}
                                 />
                                 <div style={{ flex: 1 }}>
                                   <div className="prio-item-top">
                                     <span>{item.label}</span>
-                                    <span style={{ fontWeight: 800, whiteSpace: 'nowrap' }}>+{fmtInt(gain)} wisatawan</span>
+                                    <span className="num" style={{ color: 'var(--good)', whiteSpace: 'nowrap' }}>+{fmtInt(gain)} org</span>
                                   </div>
                                   <div className="prio-item-sub">
-                                    {fmtInt(item.val)} &rarr; {fmtDec(targetMean, 1)} {unit} (<strong>+{fmtInt(gapUnits)}</strong> &bull; Gap <strong>{gapPct >= 0 ? '+' : ''}{fmtDec(gapPct, 1)}%</strong>)
+                                    {fmtInt(item.val)} &rarr; {fmtDec(targetMean, 0)} {unit} (+{fmtInt(gapUnits)}) &bull; Est. <strong>+{fmtRpShort(gainRp)}</strong>
                                   </div>
                                 </div>
                               </label>
@@ -611,6 +592,6 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
           </section>
         </main>
       </div>
-    </div>
+    </section>
   );
 }
