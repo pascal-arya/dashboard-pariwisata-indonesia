@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import SlidingToggle from './SlidingToggle.jsx';
 import { calcEconomicImpact, calcRegionGap, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
 
-const Q_FILL = { Q1: '#be123c', Q2: '#047857', Q3: '#cbd5e1', Q4: '#0284c7' };
-const C_FILL = { 0: '#d97706', 1: '#059669', 2: '#2563eb', 3: '#7c3aed' };
+const Q_FILL = { Q1: '#C98B80', Q2: '#8E9B92', Q3: '#DCDDDB', Q4: '#8FA3B3' };
+const C_FILL = { 0: '#D9C48A', 1: '#8E9B92', 2: '#8FA3B3', 3: '#1C1C1C' };
 const CLUSTER_DESC = {
   0: 'Kawasan urban penyangga metropolitan dengan kepadatan fasilitas kesehatan, rumah makan, dan akses jalan tertinggi.',
   1: 'Destinasi wisata alam & rekreasi utama di Jawa Barat: unggul di jumlah objek wisata alam (ODTW), namun perlu penguatan akomodasi & sanitasi.',
@@ -86,9 +86,9 @@ function useAnimatedNumber(target, duration = 450) {
 }
 
 function levelBadge(z) {
-  if (z >= 0.6) return { text: 'Kuat', color: '#047857' };
-  if (z >= -0.25) return { text: 'Sedang', color: '#1d4ed8' };
-  return { text: 'Perlu Ditingkatkan', color: '#be123c' };
+  if (z >= 0.6) return { text: 'Kuat', color: '#1C1C1C' };
+  if (z >= -0.25) return { text: 'Sedang', color: 'rgba(28,28,28,0.65)' };
+  return { text: 'Perlu Ditingkatkan', color: '#1C1C1C' };
 }
 
 export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelectRegion, onGoPolicy, onOpenMethod }) {
@@ -213,9 +213,9 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
     <section>
       <div className="action-banner">
         <div className="action-banner-left">
-          <span className="action-step">03 &bull; Diagnosis Daerah</span>
+          <span className="action-step">03 &bull; Simulasi Daerah</span>
           <div className="action-title-txt">
-            Pilih kabupaten/kota pada peta untuk melihat kesenjangan fasilitas dan simulasi tambahan nilai ekonomi.
+            Pilih satu Kab/Kota untuk melihat titik lemah infrastrukturnya dan menghitung potensi tambahan wisatawan jika dibenahi.
           </div>
         </div>
         <button type="button" className="btn-primary" onClick={() => onGoPolicy(activeReg.name)}>
@@ -232,7 +232,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
               <div className="card-sub">
                 {mapMode === 'overview'
                   ? 'Warna menunjukkan kelompok tipologi wilayah'
-                  : `Merah (Q1) = perlu memprioritaskan ${varMap[selectedVar].label}`}
+                  : `Terracotta (Q1) = perlu memprioritaskan ${varMap[selectedVar].label}`}
               </div>
             </div>
             <SlidingToggle
@@ -279,7 +279,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 if (mapMode === 'focus') {
                   const q = getQuad(r, selectedVar);
                   if (benchmarkMode === 'cluster' && r.cluster !== activeReg.cluster) {
-                    fill = '#e4e4e7'; dimmed = true;
+                    fill = '#E5E5E5'; dimmed = true;
                   } else {
                     fill = Q_FILL[q];
                     if (onlyQ1 && q !== 'Q1') dimmed = true;
@@ -320,7 +320,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[2] }} />Berkembang</span>
                 <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[0] }} />Urban/Penyangga</span>
                 <span className="legend-item"><span className="legend-swatch" style={{ background: C_FILL[3] }} />Metropolitan</span>
-                <span className="legend-item"><span className="legend-swatch" style={{ background: '#e4e4e7' }} />NA</span>
+                <span className="legend-item"><span className="legend-swatch" style={{ background: '#E5E5E5' }} />NA</span>
               </>
             ) : (
               <>
@@ -351,7 +351,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
               <button
                 type="button"
                 className="cluster-badge"
-                style={{ background: activeReg.cluster_color }}
+                style={{ background: C_FILL[activeReg.cluster], color: activeReg.cluster === 3 ? '#FFFFFF' : '#1C1C1C' }}
                 onClick={() => setClusterOpen(v => !v)}
               >
                 <span>{activeReg.cluster_short}</span>
@@ -366,7 +366,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
             )}
 
             <div className="kpi-grid" style={{ marginTop: clusterOpen ? 12 : 0 }}>
-              <div className={`kpi-box ${totalGain > 0 ? 'hero-simulated' : ''}`}>
+              <div className={`kpi-box ${totalGain > 0 ? 'hero-simulated' : 'hero-default'}`}>
                 <div className="kpi-label">{totalGain > 0 ? 'Simulasi Pengunjung 2025' : 'Total Pengunjung 2025'}</div>
                 <div className="kpi-val">{fmtInt(animatedTotal)}</div>
                 <div className="kpi-sub">
@@ -440,7 +440,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
               </div>
               <div className="profile-chip">
                 <div className="profile-chip-lbl">Keamanan &amp; Sampah</div>
-                <div className="profile-chip-val" style={{ color: sampahPct >= 25 ? '#047857' : '#be123c' }}>
+                <div className="profile-chip-val" style={{ color: '#1C1C1C' }}>
                   {fmtDec(sampahPct, 1)}% terolah
                 </div>
                 <div className="profile-chip-sub">Crime rate {fmtInt(m['Risiko Kriminalitas (Crime Rate)'].val)}/100 rb</div>
@@ -452,8 +452,8 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
           <section className="card">
             <div className="card-header" style={{ flexWrap: 'wrap', gap: 10 }}>
               <div>
-                <div className="card-title">Matriks Prioritas Fasilitas (IPA) &amp; Simulator</div>
-                <div className="card-sub">Centang fasilitas prioritas di sebelah kanan untuk melihat simulasi tambahan wisatawan &amp; rupiah</div>
+                <div className="card-title">Prioritas Pembenahan (IPA) &amp; Simulasi Dampak</div>
+                <div className="card-sub">Centang fasilitas prioritas di sebelah kanan untuk menghitung proyeksi tambahan wisatawan &amp; rupiah</div>
               </div>
               <SlidingToggle
                 options={[
@@ -471,20 +471,20 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
             <div className="ipa-split">
               <div className="svg-wrap" onMouseLeave={() => setIpaTip(null)}>
                 <svg id="ipaChart" viewBox="0 0 520 360" style={{ width: '100%', maxHeight: 245, display: 'block' }}>
-                  <rect x={pad.l} y={pad.t} width={x0 - pad.l} height={yCut - pad.t} fill="#fff1f2" opacity="0.7" />
-                  <rect x={x0} y={pad.t} width={pad.l + plotW - x0} height={yCut - pad.t} fill="#ecfdf5" opacity="0.7" />
-                  <rect x={pad.l} y={yCut} width={x0 - pad.l} height={pad.t + plotH - yCut} fill="#f8fafc" opacity="0.9" />
-                  <rect x={x0} y={yCut} width={pad.l + plotW - x0} height={pad.t + plotH - yCut} fill="#eff6ff" opacity="0.7" />
-                  <text x={pad.l + 8} y={pad.t + 16} fontSize="10" fontWeight="700" fill="#be123c">Prioritas Utama (Q1)</text>
-                  <text x={pad.l + plotW - 8} y={pad.t + 16} textAnchor="end" fontSize="10" fontWeight="700" fill="#047857">Pertahankan (Q2)</text>
-                  <text x={pad.l + 8} y={pad.t + plotH - 8} fontSize="10" fontWeight="600" fill="#64748b">Prioritas Rendah (Q3)</text>
-                  <text x={pad.l + plotW - 8} y={pad.t + plotH - 8} textAnchor="end" fontSize="10" fontWeight="600" fill="#1d4ed8">Sudah Cukup (Q4)</text>
-                  <line x1={x0} y1={pad.t} x2={x0} y2={pad.t + plotH} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
-                  <line x1={pad.l} y1={yCut} x2={pad.l + plotW} y2={yCut} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
-                  <text x={pad.l + plotW / 2} y={352} textAnchor="middle" fontSize="10" fontWeight="600" fill="#52525b">
+                  <rect x={pad.l} y={pad.t} width={x0 - pad.l} height={yCut - pad.t} fill="rgba(201, 139, 128, 0.16)" />
+                  <rect x={x0} y={pad.t} width={pad.l + plotW - x0} height={yCut - pad.t} fill="rgba(200, 213, 187, 0.35)" />
+                  <rect x={pad.l} y={yCut} width={x0 - pad.l} height={pad.t + plotH - yCut} fill="rgba(229, 229, 229, 0.45)" />
+                  <rect x={x0} y={yCut} width={pad.l + plotW - x0} height={pad.t + plotH - yCut} fill="rgba(143, 163, 179, 0.18)" />
+                  <text x={pad.l + 8} y={pad.t + 16} fontSize="10.5" fontWeight="500" fill="#1C1C1C">Prioritas Utama (Q1)</text>
+                  <text x={pad.l + plotW - 8} y={pad.t + 16} textAnchor="end" fontSize="10.5" fontWeight="500" fill="#1C1C1C">Pertahankan (Q2)</text>
+                  <text x={pad.l + 8} y={pad.t + plotH - 8} fontSize="10.5" fontWeight="400" fill="rgba(28,28,28,0.6)">Prioritas Rendah (Q3)</text>
+                  <text x={pad.l + plotW - 8} y={pad.t + plotH - 8} textAnchor="end" fontSize="10.5" fontWeight="400" fill="rgba(28,28,28,0.6)">Sudah Cukup (Q4)</text>
+                  <line x1={x0} y1={pad.t} x2={x0} y2={pad.t + plotH} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
+                  <line x1={pad.l} y1={yCut} x2={pad.l + plotW} y2={yCut} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
+                  <text x={pad.l + plotW / 2} y={352} textAnchor="middle" fontSize="11" fontWeight="400" fill="rgba(28,28,28,0.6)">
                     {benchmarkMode === 'cluster' ? 'Selisih Fasilitas vs Sesama Tipologi (0% = Setara)' : 'Posisi Fasilitas vs Rata-rata Jabar (0 = Setara)'}
                   </text>
-                  <text x={14} y={pad.t + plotH / 2} textAnchor="middle" fontSize="10" fontWeight="600" fill="#52525b" transform={`rotate(-90 14 ${pad.t + plotH / 2})`}>
+                  <text x={14} y={pad.t + plotH / 2} textAnchor="middle" fontSize="11" fontWeight="400" fill="rgba(28,28,28,0.6)" transform={`rotate(-90 14 ${pad.t + plotH / 2})`}>
                     Dampak terhadap Kunjungan
                   </text>
                   {data.variables.map(v => {
@@ -497,7 +497,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                         cy={sy(v.imp_beta)}
                         r={isFilt ? 8 : 5.8}
                         fill={Q_FILL[q]}
-                        stroke={isFilt ? '#18181b' : '#ffffff'}
+                        stroke={isFilt ? '#1C1C1C' : '#FFFFFF'}
                         strokeWidth={isFilt ? 2.5 : 1.5}
                         style={{ cursor: 'pointer' }}
                         onMouseEnter={() => setIpaTip({ v, m: activeReg.metrics[v.key], q })}
@@ -520,7 +520,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
 
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                  <div className="card-title" style={{ fontSize: '0.88rem' }}>Daftar Prioritas Peningkatan (Q1)</div>
+                  <div className="card-title" style={{ fontSize: '0.88rem' }}>Centang Fasilitas Prioritas (Q1) untuk Simulasi</div>
                   <span className="info-wrap" onMouseEnter={() => setSimInfoOpen(true)} onMouseLeave={() => setSimInfoOpen(false)}>
                     <button type="button" className="info-btn" onClick={() => setSimInfoOpen(v => !v)} aria-label="Penjelasan Simulasi">i</button>
                     {simInfoOpen && (
@@ -545,7 +545,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                 <div className="priority-box">
                   {q1Items.length === 0 ? (
                     <div className="empty-q1">
-                      Semua indikator berdampak tinggi di {activeReg.name} sudah berada di atas rata-rata pembanding.
+                      Seluruh indikator berdampak tinggi di {activeReg.name} sudah berada di atas rata-rata {benchmarkMode === 'cluster' ? 'daerah setipologi' : 'Jawa Barat'}. Fokuskan anggaran pada peningkatan kualitas layanan &amp; lama tinggal.
                     </div>
                   ) : (
                     <>
@@ -568,7 +568,7 @@ export default function Page3Recommend({ data, mapPaths, selectedRegion, onSelec
                                   type="checkbox"
                                   checked={isChk}
                                   onChange={() => toggleCheck(item.key)}
-                                  style={{ marginTop: 3, accentColor: '#047857', width: 15, height: 15, cursor: 'pointer', flexShrink: 0 }}
+                                  style={{ marginTop: 3, accentColor: '#1C1C1C', width: 15, height: 15, cursor: 'pointer', flexShrink: 0 }}
                                 />
                                 <div style={{ flex: 1 }}>
                                   <div className="prio-item-top">

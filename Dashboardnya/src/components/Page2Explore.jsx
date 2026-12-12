@@ -19,13 +19,15 @@ const P2_INFRA_ITEMS = [
   { key: ODTW_KEY, name: 'Potensi ODTW' }
 ];
 
+const C_FILL = { 0: '#D9C48A', 1: '#8E9B92', 2: '#8FA3B3', 3: '#1C1C1C' };
+
 function getParadoxInfo(r, medOdtw, medY) {
   const hiO = r.metrics[ODTW_KEY].val >= medOdtw;
   const hiY = r.y_total >= medY;
-  if (hiO && !hiY) return { code: 'hl', label: 'Banyak ODTW, Sepi Wisatawan', color: '#be123c' };
-  if (!hiO && hiY) return { code: 'lh', label: 'Sedikit ODTW, Ramai Wisatawan', color: '#1d4ed8' };
-  if (hiO && hiY) return { code: 'hh', label: 'Banyak ODTW & Ramai Wisatawan', color: '#047857' };
-  return { code: 'll', label: 'Keduanya Rendah', color: '#cbd5e1' };
+  if (hiO && !hiY) return { code: 'hl', label: 'Banyak ODTW, Sepi Wisatawan', color: '#C98B80' };
+  if (!hiO && hiY) return { code: 'lh', label: 'Sedikit ODTW, Ramai Wisatawan', color: '#8FA3B3' };
+  if (hiO && hiY) return { code: 'hh', label: 'Banyak ODTW & Ramai Wisatawan', color: '#8E9B92' };
+  return { code: 'll', label: 'Keduanya Rendah', color: '#DCDDDB' };
 }
 
 function getVal(r, key) {
@@ -77,7 +79,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
     name: r.name,
     x: r.metrics[scatterXKey].val,
     y: r.y_total / 1e6,
-    color: r.cluster_color,
+    color: C_FILL[r.cluster] || '#8E9B92',
     cluster: r.cluster_short
   }));
   const xs = [...pts].map(p => p.x).sort((a, b) => a - b);
@@ -114,9 +116,9 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
     <section>
       <div className="action-banner">
         <div className="action-banner-left">
-          <span className="action-step">02 &bull; Pembuktian Data</span>
+          <span className="action-step">02 &bull; Bukti Data</span>
           <div className="action-title-txt">
-            Banyaknya objek wisata hanya berkorelasi lemah dengan ramainya pengunjung (r = +{odtwCorr.toFixed(2).replace('.', ',')}); penggerak utamanya adalah hotel, klinik, dan kuliner.
+            Jumlah objek wisata hanya berkorelasi lemah dengan kunjungan (r = +{odtwCorr.toFixed(2).replace('.', ',')})&mdash;penentu sebenarnya adalah kesiapan hotel, layanan kesehatan, dan kuliner.
           </div>
         </div>
       </div>
@@ -124,7 +126,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
       {/* Unified Page-Level Control Bar */}
       <div className="p2-control-bar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)' }}>Kategori Daerah:</span>
+          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)' }}>Saring Pola Daerah:</span>
           <div className="city-chips">
             {[
               { id: 'ALL', label: `Semua (${data.regions.length})` },
@@ -161,7 +163,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
             </>
           ) : (
             <span style={{ fontSize: '0.76rem', color: 'var(--text-subtle)' }}>
-              Klik wilayah di peta atau grafik untuk menyorot perbandingan
+              Klik wilayah pada peta atau grafik untuk membandingkan posisinya
             </span>
           )}
         </div>
@@ -173,9 +175,9 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
         <div className="card">
           <div className="card-header" style={{ flexWrap: 'wrap' }}>
             <div>
-              <div className="card-title">Peta Paradoks Destinasi Jawa Barat</div>
+              <div className="card-title">Sebaran Ketimpangan Destinasi Jawa Barat</div>
               <div className="card-sub">
-                {metricKey === 'paradox' ? 'Merah = Banyak objek wisata tapi kunjungan masih sepi' : 'Gradasi nilai indikator tahun 2025'}
+                {metricKey === 'paradox' ? 'Terracotta = Banyak objek wisata, namun kunjungan masih rendah' : 'Gradasi nilai indikator tahun 2025'}
               </div>
             </div>
             <select className="select-clean" value={metricKey} onChange={e => setMetricKey(e.target.value)} aria-label="Metrik peta">
@@ -201,7 +203,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
                   fill = getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).color;
                 } else {
                   const t = Math.pow(getVal(r, activeMetKey) / maxVal, 0.55);
-                  fill = `rgb(${Math.round(255 - t * 38)},${Math.round(240 - t * 162)},${Math.round(234 - t * 192)})`;
+                  fill = `rgb(${Math.round(200 - t * 115)},${Math.round(213 - t * 105)},${Math.round(187 - t * 92)})`;
                 }
                 const isSel = highlightReg === r.name;
                 const isDim = (!filteredSet.has(r.name)) || (highlightReg && highlightReg !== r.name);
@@ -224,10 +226,10 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
           </div>
           {metricKey === 'paradox' && (
             <div className="map-legend">
-              <span className="legend-item"><span className="legend-swatch" style={{ background: '#be123c' }} />Banyak ODTW, Sepi</span>
-              <span className="legend-item"><span className="legend-swatch" style={{ background: '#1d4ed8' }} />Sedikit ODTW, Ramai</span>
-              <span className="legend-item"><span className="legend-swatch" style={{ background: '#047857' }} />Keduanya Tinggi</span>
-              <span className="legend-item"><span className="legend-swatch" style={{ background: '#e4e4e7' }} />Data NA</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#C98B80' }} />Banyak ODTW, Sepi</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#8FA3B3' }} />Sedikit ODTW, Ramai</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#8E9B92' }} />Keduanya Tinggi</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#E5E5E5' }} />Data NA</span>
             </div>
           )}
         </div>
@@ -236,9 +238,9 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
         <div className="card">
           <div className="card-header" style={{ flexWrap: 'wrap' }}>
             <div>
-              <div className="card-title">Top 8 Daerah Potensi Belum Tergarap</div>
+              <div className="card-title">8 Daerah dengan Peluang Terbesar yang Belum Tergarap</div>
               <div className="card-sub">
-                {rankMode === 'wasted' ? 'Kerugian peluang ekonomi ODTW 2025 (cakupan 27 Kab/Kota)' : 'Selisih kunjungan potensial model vs realisasi'}
+                {rankMode === 'wasted' ? 'Peringkat nilai ekonomi yang hilang (Wasted Value, 27 Kab/Kota)' : 'Selisih kapasitas model infrastruktur vs realisasi kunjungan'}
               </div>
             </div>
             <div style={{ display: 'inline-flex', gap: 4 }}>
@@ -268,7 +270,7 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
         <div className="card">
           <div className="card-header" style={{ flexWrap: 'wrap' }}>
             <div>
-              <div className="card-title">Hubungan Fasilitas vs Jumlah Wisatawan</div>
+              <div className="card-title">Uji Korelasi: Fasilitas mana yang Menarik Wisatawan?</div>
               <div className="card-sub">
                 {describeCorr(xMeta.corr_y)} (r = {xMeta.corr_y >= 0 ? '+' : ''}{xMeta.corr_y.toFixed(2).replace('.', ',')}) &bull; Garis putus-putus = nilai tengah
               </div>
@@ -280,18 +282,18 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
 
           <div className="svg-wrap" onMouseLeave={() => setScatTip(null)}>
             <svg viewBox="0 0 560 340" style={{ width: '100%', maxHeight: 245, display: 'block' }}>
-              <rect x={sx(medX)} y={sy(medY)} width={pad.l + pW - sx(medX)} height={pad.t + pH - sy(medY)} fill="#fff1f2" opacity="0.55" />
-              <line x1={sx(medX)} y1={pad.t} x2={sx(medX)} y2={pad.t + pH} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
-              <line x1={pad.l} y1={sy(medY)} x2={pad.l + pW} y2={sy(medY)} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
-              <text x={pad.l + pW / 2} y={332} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#52525b">{xMeta.label}</text>
-              <text x={14} y={pad.t + pH / 2} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#52525b" transform={`rotate(-90 14 ${pad.t + pH / 2})`}>Total Pengunjung 2025 (Juta)</text>
+              <rect x={sx(medX)} y={sy(medY)} width={pad.l + pW - sx(medX)} height={pad.t + pH - sy(medY)} fill="rgba(201, 139, 128, 0.14)" />
+              <line x1={sx(medX)} y1={pad.t} x2={sx(medX)} y2={pad.t + pH} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
+              <line x1={pad.l} y1={sy(medY)} x2={pad.l + pW} y2={sy(medY)} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
+              <text x={pad.l + pW / 2} y={332} textAnchor="middle" fontSize="12" fontWeight="400" fill="rgba(28,28,28,0.6)">{xMeta.label}</text>
+              <text x={14} y={pad.t + pH / 2} textAnchor="middle" fontSize="12" fontWeight="400" fill="rgba(28,28,28,0.6)" transform={`rotate(-90 14 ${pad.t + pH / 2})`}>Total Pengunjung 2025 (Juta)</text>
               {pts.map(pt => {
                 const isHl = highlightReg === pt.name;
                 const op = !filteredSet.has(pt.name) ? 0.15 : (highlightReg && !isHl) ? 0.28 : 1;
                 return (
                   <circle
                     key={pt.name} cx={sx(pt.x)} cy={sy(pt.y)} r={isHl ? 8.5 : 6}
-                    fill={pt.color} stroke={isHl ? '#18181b' : '#ffffff'} strokeWidth={isHl ? 2.5 : 1.5}
+                    fill={pt.color} stroke={isHl ? '#1C1C1C' : '#FFFFFF'} strokeWidth={isHl ? 2.5 : 1.5}
                     opacity={op} style={{ cursor: 'pointer' }}
                     onClick={() => toggleHl(pt.name)}
                     onMouseEnter={() => setScatTip(pt)}
@@ -313,15 +315,15 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
         <div className="card">
           <div className="card-header">
             <div>
-              <div className="card-title">Dampak Kesiapan Fasilitas terhadap Kunjungan</div>
-              <div className="card-sub">Rata-rata wisatawan 2025 (juta) pada daerah Kurang vs Mapan</div>
+              <div className="card-title">Seberapa Besar Dampak Kesiapan Infrastruktur?</div>
+              <div className="card-sub">Rata-rata wisatawan 2025 (juta): daerah di bawah median vs di atas median provinsi</div>
             </div>
           </div>
 
           <div className="svg-wrap" onMouseLeave={() => setInfraTip(null)}>
             <svg viewBox="0 0 540 270" style={{ width: '100%', maxHeight: 245, display: 'block' }}>
-              <circle cx={124} cy={12} r={4} fill="#52525b" /><text x={132} y={15} fontSize="10" fontWeight="600" fill="#52525b">Fasilitas Kurang (&lt; Median)</text>
-              <circle cx={290} cy={12} r={4} fill="#d94e2a" /><text x={298} y={15} fontSize="10" fontWeight="600" fill="#d94e2a">Fasilitas Mapan (&ge; Median)</text>
+              <circle cx={124} cy={12} r={4} fill="#B2C0AA" /><text x={132} y={15} fontSize="11" fontWeight="500" fill="rgba(28,28,28,0.6)">Fasilitas Kurang (&lt; Median)</text>
+              <circle cx={290} cy={12} r={4} fill="#1C1C1C" /><text x={298} y={15} fontSize="11" fontWeight="500" fill="#1C1C1C">Fasilitas Mapan (&ge; Median)</text>
               {infraComp.map((c, i) => {
                 const rowH = (270 - 34) / infraComp.length;
                 const y = 26 + i * rowH + 2;
@@ -329,10 +331,10 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy
                 const stPW = 540 - 122 - 48;
                 return (
                   <g key={c.name} onMouseEnter={() => setInfraTip(c)} style={{ cursor: 'pointer' }}>
-                    <text x={114} y={y + bh + 4} textAnchor="end" fontSize="10" fontWeight="600" fill="#18181b">{c.name}</text>
-                    <rect x={122} y={y} width={(c.k / 5.0) * stPW} height={bh} rx="3" fill="#71717a" />
-                    <rect x={122} y={y + bh + 2} width={(c.m / 5.0) * stPW} height={bh} rx="3" fill="#d94e2a" />
-                    <text x={127 + (c.m / 5.0) * stPW} y={y + bh + 2 + bh - 1} fontSize="9" fontWeight="700" fill="#d94e2a">{fmtDec(c.m, 2)} jt</text>
+                    <text x={114} y={y + bh + 4} textAnchor="end" fontSize="10.5" fontWeight="500" fill="#1C1C1C">{c.name}</text>
+                    <rect x={122} y={y} width={(c.k / 5.0) * stPW} height={bh} rx="4" fill="#B2C0AA" />
+                    <rect x={122} y={y + bh + 2} width={(c.m / 5.0) * stPW} height={bh} rx="4" fill="#1C1C1C" />
+                    <text x={127 + (c.m / 5.0) * stPW} y={y + bh + 2 + bh - 1} fontSize="10" fontWeight="500" fill="#1C1C1C">{fmtDec(c.m, 2)} jt</text>
                   </g>
                 );
               })}

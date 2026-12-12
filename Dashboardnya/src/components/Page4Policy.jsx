@@ -75,9 +75,9 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
     <section>
       <div className="action-banner">
         <div className="action-banner-left">
-          <span className="action-step">04 &bull; Aksi Pemerintah</span>
+          <span className="action-step">04 &bull; Keputusan Kebijakan</span>
           <div className="action-title-txt">
-            Peta prioritas anggaran 2025: terdapat {quickWinCount} daerah <em>Quick Wins</em> (siap dipanen cepat) dan {structCount} daerah <em>Prioritas APBD</em> (butuh intervensi terpadu).
+            Peta arah anggaran 2025: {quickWinCount} daerah siap dipanen cepat (<em>Quick Wins</em>) dan {structCount} daerah membutuhkan paket pembangunan lintas dinas (<em>Prioritas APBD</em>).
           </div>
         </div>
       </div>
@@ -87,9 +87,9 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
         <div className="card">
           <div className="card-header" style={{ flexWrap: 'wrap' }}>
             <div>
-              <div className="card-title">Matriks Prioritas Investasi Provinsi (2025)</div>
+              <div className="card-title">Matriks Prioritas Anggaran Provinsi (2025)</div>
               <div className="card-sub">
-                Kesiapan infrastruktur 5 pilar (X) vs {yMode === 'wasted' ? 'Wasted Value Rp (Y)' : 'Gap Kunjungan Model (Y)'} &bull; Klik titik untuk pilih daerah
+                Kesiapan 5 pilar infrastruktur (sumbu X) vs {yMode === 'wasted' ? 'Wasted Value Rp (sumbu Y)' : 'Gap Kunjungan Model (sumbu Y)'} &bull; Klik titik untuk membuka playbook daerah
               </div>
             </div>
             <div style={{ display: 'inline-flex', gap: 4 }}>
@@ -101,23 +101,23 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
           <div className="svg-wrap" onMouseLeave={() => setMatTip(null)}>
             <svg viewBox="0 0 560 320" style={{ width: '100%', maxHeight: 270, display: 'block' }}>
               {/* Quadrant backgrounds */}
-              <rect x={pad.l} y={pad.t} width={xCut - pad.l} height={yCutPx - pad.t} fill="#fff1f2" opacity="0.7" />
-              <rect x={xCut} y={pad.t} width={pad.l + pW - xCut} height={yCutPx - pad.t} fill="#ecfdf5" opacity="0.7" />
-              <rect x={pad.l} y={yCutPx} width={xCut - pad.l} height={pad.t + pH - yCutPx} fill="#f4f3ef" opacity="0.8" />
-              <rect x={xCut} y={yCutPx} width={pad.l + pW - xCut} height={pad.t + pH - yCutPx} fill="#eff6ff" opacity="0.7" />
+              <rect x={pad.l} y={pad.t} width={xCut - pad.l} height={yCutPx - pad.t} fill="rgba(201, 139, 128, 0.16)" />
+              <rect x={xCut} y={pad.t} width={pad.l + pW - xCut} height={yCutPx - pad.t} fill="rgba(200, 213, 187, 0.35)" />
+              <rect x={pad.l} y={yCutPx} width={xCut - pad.l} height={pad.t + pH - yCutPx} fill="rgba(229, 229, 229, 0.45)" />
+              <rect x={xCut} y={yCutPx} width={pad.l + pW - xCut} height={pad.t + pH - yCutPx} fill="rgba(143, 163, 179, 0.18)" />
 
-              <text x={pad.l + 8} y={pad.t + 16} fontSize="10" fontWeight="700" fill="#be123c">Prioritas APBD (Struktural)</text>
-              <text x={pad.l + pW - 8} y={pad.t + 16} textAnchor="end" fontSize="10" fontWeight="700" fill="#047857">Quick Wins (Siap Dipanen)</text>
-              <text x={pad.l + 8} y={pad.t + pH - 8} fontSize="10" fontWeight="600" fill="#52525b">Pengembangan Bertahap</text>
-              <text x={pad.l + pW - 8} y={pad.t + pH - 8} textAnchor="end" fontSize="10" fontWeight="600" fill="#1d4ed8">Skalakan Kualitas</text>
+              <text x={pad.l + 8} y={pad.t + 16} fontSize="10.5" fontWeight="500" fill="#1C1C1C">Prioritas APBD (Struktural)</text>
+              <text x={pad.l + pW - 8} y={pad.t + 16} textAnchor="end" fontSize="10.5" fontWeight="500" fill="#1C1C1C">Quick Wins (Siap Dipanen)</text>
+              <text x={pad.l + 8} y={pad.t + pH - 8} fontSize="10.5" fontWeight="400" fill="rgba(28,28,28,0.6)">Pengembangan Bertahap</text>
+              <text x={pad.l + pW - 8} y={pad.t + pH - 8} textAnchor="end" fontSize="10.5" fontWeight="400" fill="rgba(28,28,28,0.6)">Skalakan Kualitas</text>
 
-              <line x1={xCut} y1={pad.t} x2={xCut} y2={pad.t + pH} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
-              <line x1={pad.l} y1={yCutPx} x2={pad.l + pW} y2={yCutPx} stroke="#a1a1aa" strokeDasharray="4 4" strokeWidth="1.2" />
+              <line x1={xCut} y1={pad.t} x2={xCut} y2={pad.t + pH} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
+              <line x1={pad.l} y1={yCutPx} x2={pad.l + pW} y2={yCutPx} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
 
-              <text x={pad.l + pW / 2} y={310} textAnchor="middle" fontSize="10" fontWeight="600" fill="#52525b">
+              <text x={pad.l + pW / 2} y={310} textAnchor="middle" fontSize="11" fontWeight="400" fill="rgba(28,28,28,0.6)">
                 Skor Kesiapan Infrastruktur 2025 (0&ndash;100)
               </text>
-              <text x={14} y={pad.t + pH / 2} textAnchor="middle" fontSize="10" fontWeight="600" fill="#52525b" transform={`rotate(-90 14 ${pad.t + pH / 2})`}>
+              <text x={14} y={pad.t + pH / 2} textAnchor="middle" fontSize="11" fontWeight="400" fill="rgba(28,28,28,0.6)" transform={`rotate(-90 14 ${pad.t + pH / 2})`}>
                 {yMode === 'wasted' ? 'Wasted Value (Rp)' : 'Gap Kunjungan Model'}
               </text>
 
@@ -130,8 +130,8 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
                     cx={sx(q.readiness)}
                     cy={sy(q.yVal)}
                     r={isSel ? 8.5 : 5.8}
-                    fill={q.color}
-                    stroke={isSel ? '#18181b' : '#ffffff'}
+                    fill={q.dot || q.color}
+                    stroke={isSel ? '#1C1C1C' : '#FFFFFF'}
                     strokeWidth={isSel ? 2.5 : 1.5}
                     opacity={isDim ? 0.2 : 1}
                     style={{ cursor: 'pointer' }}
@@ -156,8 +156,8 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
         <div className="card">
           <div className="card-header" style={{ marginBottom: 8 }}>
             <div>
-              <div className="card-title">Pilih Daerah Target Intervensi</div>
-              <div className="card-sub">Saring berdasarkan kuadran keputusan kebijakan</div>
+              <div className="card-title">Daftar Daerah Target Intervensi</div>
+              <div className="card-sub">Pilih kuadran untuk memfokuskan alokasi program</div>
             </div>
           </div>
 

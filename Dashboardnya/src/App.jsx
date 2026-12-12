@@ -34,14 +34,14 @@ export default function App() {
     <div className="container">
       <header className="header">
         <div className="header-title">
-          <h1>Dashboard Pariwisata Jawa Barat 2025</h1>
+          <h1>Pariwisata Jawa Barat <span className="title-muted">2025</span></h1>
           <p>
-            Pemetaan ketimpangan wisata, kesiapan infrastruktur &amp; prioritas kebijakan daerah ({data.wasted_summary?.coverage_count ?? 27} Kab/Kota)
+            Diagnosis ketimpangan kunjungan, kesiapan infrastruktur &amp; prioritas anggaran wisata di {data.wasted_summary?.coverage_count ?? 27} Kab/Kota
           </p>
         </div>
         <div className="header-actions">
           <button type="button" className="method-btn" onClick={() => setMethodOpen(true)}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
             </svg>
             <span>Metodologi &amp; Data</span>

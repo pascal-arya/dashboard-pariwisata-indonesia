@@ -28,13 +28,13 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
     <section>
       <div className="action-banner">
         <div className="action-banner-left">
-          <span className="action-step">01 &bull; Masalah Utama</span>
+          <span className="action-step">01 &bull; Urgensi 2025</span>
           <div className="action-title-txt">
-            Jawa Barat kehilangan {fmtRpShort(ws.wasted_potential_rp)} potensi ekonomi wisata di 2025&mdash;menambah objek wisata saja tidak cukup tanpa infrastruktur siap.
+            {fmtRpShort(ws.wasted_potential_rp)} potensi ekonomi wisata Jawa Barat menguap di 2025&mdash;bukan karena kurang destinasi, melainkan infrastruktur pendukung yang tertinggal.
           </div>
         </div>
         <button type="button" className="btn-primary" onClick={onGoPolicy}>
-          Lihat Peta Aksi Pemerintah &rarr;
+          Tentukan Prioritas Anggaran &rarr;
         </button>
       </div>
 
@@ -43,12 +43,12 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
         <div className="p1-kpi-card">
           <div className="p1-kpi-lbl">Realisasi Kunjungan 2025</div>
           <div className="p1-kpi-val">{fmtDec(ms.realisasi_total / 1e6, 2)} Juta</div>
-          <div className="p1-kpi-sub">Total wisatawan di {ms.n_regions} daerah termodelkan</div>
+          <div className="p1-kpi-sub">Wisatawan tercatat di {ms.n_regions} Kab/Kota termodelkan</div>
         </div>
 
         <div className="p1-kpi-card">
           <div className="p1-kpi-lbl">
-            <span>Potensi Belum Tergarap</span>
+            <span>Kunjungan yang Terlewat</span>
             <span className="info-wrap" onMouseEnter={() => setInfoOpen(true)} onMouseLeave={() => setInfoOpen(false)}>
               <button type="button" className="info-btn" onClick={() => setInfoOpen(v => !v)} aria-label="Penjelasan potensi model">i</button>
               {infoOpen && (
@@ -64,20 +64,20 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
             </span>
           </div>
           <div className="p1-kpi-val">+{fmtDec(ms.potensi_gap_total / 1e6, 2)} Juta</div>
-          <div className="p1-kpi-sub">+{fmtDec(ms.potensi_gap_pct, 1)}% di atas realisasi saat ini</div>
+          <div className="p1-kpi-sub">+{fmtDec(ms.potensi_gap_pct, 1)}% ruang tumbuh jika kapasitas infrastruktur terkejar</div>
         </div>
 
         <div className="p1-kpi-card">
-          <div className="p1-kpi-lbl">Valuasi Ekonomi Aktual</div>
+          <div className="p1-kpi-lbl">Nilai Ekonomi Aktual</div>
           <div className="p1-kpi-val">{fmtRpShort(ws.valuasi_aktual_rp)}</div>
-          <div className="p1-kpi-sub">Cakupan penuh {ws.coverage_count} Kab/Kota (belanja BPS 2025)</div>
+          <div className="p1-kpi-sub">Belanja wisatawan aktual di {ws.coverage_count} Kab/Kota (BPS 2025)</div>
         </div>
 
         <div className="p1-kpi-card highlight">
           <div className="p1-kpi-lbl">Wasted Value 2025</div>
           <div className="p1-kpi-val">{fmtRpShort(ws.wasted_potential_rp)}</div>
           <div className="p1-kpi-sub">
-            {wastedHighPot ? `${wastedHighPot.jumlah_daerah} daerah potensi tinggi menyumbang ${fmtRpShort(wastedHighPot.wasted_potential_rp)}` : 'Nilai ekonomi wisata yang belum terpanen'}
+            {wastedHighPot ? `${wastedHighPot.jumlah_daerah} daerah kaya wisata menyumbang ${fmtRpShort(wastedHighPot.wasted_potential_rp)} nilai yang hilang` : 'Nilai ekonomi wisata yang belum terpanen'}
           </div>
         </div>
       </div>
@@ -87,8 +87,8 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
         <div className="card">
           <div className="card-header">
             <div>
-              <div className="card-title">Mengapa banyak tempat wisata belum tentu ramai?</div>
-              <div className="card-sub">Perbandingan kondisi {ms.n_regions} Kab/Kota di Jawa Barat tahun 2025</div>
+              <div className="card-title">Paradoks Pariwisata: Kaya Objek Wisata, Sepi Pengunjung</div>
+              <div className="card-sub">Bukti dari {ms.n_regions} Kab/Kota bahwa menambah tempat wisata baru tidak otomatis mendatangkan wisatawan</div>
             </div>
           </div>
 
@@ -97,31 +97,31 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
               <div className="p1-paradox-num num">{ms.paradox_hl_count}</div>
               <div className="p1-paradox-txt">
                 <strong>Kaya destinasi, tapi sepi pengunjung.</strong><br />
-                Memiliki &ge;{ms.med_odtw} objek wisata, namun kunjungan masih di bawah {fmtDec(ms.med_y / 1e6, 2)} juta.
+                Punya &ge;{ms.med_odtw} objek wisata, namun kunjungan masih di bawah {fmtDec(ms.med_y / 1e6, 2)} juta.
               </div>
             </div>
             <div className="p1-paradox-box">
               <div className="p1-paradox-num num">{ms.paradox_lh_count}</div>
               <div className="p1-paradox-txt">
-                <strong>Sedikit objek, justru ramai wisatawan.</strong><br />
-                Ditopang akses cepat, hotel, kuliner, dan wisata harian (<em>day-trip</em>).
+                <strong>Objek terbatas, justru dibanjiri wisatawan.</strong><br />
+                Menang berkat akses cepat, hotel, kuliner, dan arus wisata harian (<em>day-trip</em>).
               </div>
             </div>
           </div>
 
           <div className="card-title" style={{ fontSize: '0.86rem', marginBottom: 4 }}>
-            5 Faktor Penentu Ramainya Kunjungan (Kurang vs Mapan)
+            5 Infrastruktur yang Membedakan Daerah Sepi vs Ramai
           </div>
           <div className="card-sub" style={{ marginBottom: 8 }}>
-            Rata-rata jumlah wisatawan (juta) antara daerah berfasilitas di bawah nilai tengah vs di atas nilai tengah
+            Perbandingan rata-rata kunjungan 2025 (juta) pada daerah berfasilitas di bawah vs di atas nilai tengah provinsi
           </div>
 
           <div className="p1-infra-list">
             <div className="p1-infra-head">
-              <span>Faktor Pendukung</span>
-              <span style={{ textAlign: 'right' }}>Kurang</span>
-              <span style={{ textAlign: 'right' }}>Mapan</span>
-              <span style={{ textAlign: 'right' }}>Selisih</span>
+              <span>Infrastruktur</span>
+              <span style={{ textAlign: 'right' }}>Di Bawah Median</span>
+              <span style={{ textAlign: 'right' }}>Di Atas Median</span>
+              <span style={{ textAlign: 'right' }}>Lonjakan</span>
             </div>
             {infraRows.map(r => {
               const lift = r.k > 0 ? Math.round(((r.m - r.k) / r.k) * 100) : 0;
@@ -140,44 +140,44 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
         <div className="card">
           <div className="card-header">
             <div>
-              <div className="card-title">3 Temuan Kunci untuk Pengambil Kebijakan</div>
-              <div className="card-sub">Intisari analisis data pariwisata Jawa Barat 2025</div>
+              <div className="card-title">3 Fakta yang Perlu Menjadi Dasar Kebijakan 2025</div>
+              <div className="card-sub">Ringkasan bukti data untuk mengarahkan belanja APBD dan investasi daerah</div>
             </div>
           </div>
 
           <div className="p1-finding-list">
             <div className="p1-finding-item">
               <div className="p1-finding-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>
               </div>
               <div>
-                <div className="p1-finding-title">Potensi Alam Raksasa Tertahan di {wastedHighPot?.jumlah_daerah ?? 8} Daerah</div>
+                <div className="p1-finding-title">{wastedHighPot ? fmtRpShort(wastedHighPot.wasted_potential_rp) : 'Triliunan Rupiah'} Peluang Ekonomi Tertahan di {wastedHighPot?.jumlah_daerah ?? 9} Daerah Kaya Alam</div>
                 <div className="p1-finding-desc">
-                  Pangandaran, Garut, Kab. Tasikmalaya, Cianjur, dan Kuningan menyimpan alam melimpah, namun kehilangan {wastedHighPot ? fmtRpShort(wastedHighPot.wasted_potential_rp) : 'triliunan rupiah'} nilai ekonomi karena amenitas tertinggal.
+                  Pangandaran, Garut, Kab. Tasikmalaya, Cianjur, dan Kuningan memiliki ratusan ODTW, namun nilai ekonominya terlewat karena amenitas pendukung belum siap.
                 </div>
               </div>
             </div>
 
             <div className="p1-finding-item">
               <div className="p1-finding-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /></svg>
               </div>
               <div>
-                <div className="p1-finding-title">Akomodasi &amp; Kuliner Menggandakan Kunjungan</div>
+                <div className="p1-finding-title">Hotel Bintang Melipatgandakan Kunjungan hingga {fmtDec(hotelMult, 1)}&times;</div>
                 <div className="p1-finding-desc">
-                  Daerah dengan Hotel Bintang mapan menarik rata-rata <strong>{fmtDec(hotelRow.m, 2)} juta</strong> wisatawan&mdash;sekitar <strong>{fmtDec(hotelMult, 1)}&times; lipat</strong> daerah yang kurang ({fmtDec(hotelRow.k, 2)} juta).
+                  Daerah dengan akomodasi bintang mapan menarik rata-rata <strong>{fmtDec(hotelRow.m, 2)} juta</strong> wisatawan&mdash;jauh melampaui daerah yang kurang ({fmtDec(hotelRow.k, 2)} juta).
                 </div>
               </div>
             </div>
 
             <div className="p1-finding-item">
               <div className="p1-finding-ico">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>
               </div>
               <div>
-                <div className="p1-finding-title">Kesehatan, Keamanan &amp; Sampah Jadi Penentu Kepercayaan</div>
+                <div className="p1-finding-title">Layanan Kesehatan &amp; Kebersihan Menentukan Kepercayaan Wisatawan</div>
                 <div className="p1-finding-desc">
-                  Klinik Pratama berkorelasi paling kuat dengan kunjungan (r = +0,72), sementara rasio sampah terolah di banyak sentra wisata alam masih di bawah 10%.
+                  Klinik Pratama mencatat korelasi tertinggi dengan kunjungan (r = +0,72), sementara pengolahan sampah di banyak sentra wisata alam masih di bawah 10%.
                 </div>
               </div>
             </div>
@@ -185,10 +185,10 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
 
           <div className="p1-cta-row">
             <button type="button" className="btn-primary" style={{ flex: 1 }} onClick={onGoPolicy}>
-              Buka Playbook Aksi Pemerintah &rarr;
+              Lihat Peta Aksi Pemerintah &rarr;
             </button>
             <button type="button" className="btn-secondary" onClick={onGoExplore}>
-              Eksplorasi Data
+              Uji Buktinya di Eksplorasi
             </button>
           </div>
         </div>

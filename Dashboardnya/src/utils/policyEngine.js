@@ -15,29 +15,33 @@ export const QUADRANT_META = {
     id: 'quick_win',
     label: 'Quick Wins',
     shortDesc: 'Infrastruktur relatif siap, potensi besar tinggal dipanen',
-    color: '#047857',
-    bg: '#ecfdf5'
+    color: '#1C1C1C',
+    dot: '#8E9B92',
+    bg: '#C8D5BB'
   },
   structural: {
     id: 'structural',
     label: 'Prioritas APBD',
     shortDesc: 'Potensi wisata besar, butuh paket pembangunan lintas dinas',
-    color: '#be123c',
-    bg: '#fff1f2'
+    color: '#1C1C1C',
+    dot: '#C98B80',
+    bg: 'rgba(201, 139, 128, 0.24)'
   },
   scale: {
     id: 'scale',
     label: 'Skalakan Kualitas',
     shortDesc: 'Sudah mapan; dorong lama tinggal, MICE & wisatawan asing',
-    color: '#1d4ed8',
-    bg: '#eff6ff'
+    color: '#1C1C1C',
+    dot: '#8FA3B3',
+    bg: 'rgba(143, 163, 179, 0.24)'
   },
   develop: {
     id: 'develop',
     label: 'Pengembangan Bertahap',
     shortDesc: 'Perkuat koridor wisata harian & sinergi wilayah sekitar',
-    color: '#52525b',
-    bg: '#f4f3ef'
+    color: '#1C1C1C',
+    dot: '#B2C0AA',
+    bg: '#E5E5E5'
   }
 };
 
