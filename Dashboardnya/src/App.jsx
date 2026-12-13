@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import data from './data/data.json';
 import mapPaths from './data/jabar_svg.json';
 import Page1Overview from './components/Page1Overview.jsx';
@@ -20,6 +20,41 @@ export default function App() {
   const [selectedRegion, setSelectedRegion] = useState('Pangandaran');
   const [methodOpen, setMethodOpen] = useState(false);
 
+  useEffect(() => {
+    const targets = Array.from(
+      document.querySelectorAll(
+        '.page-stage .action-banner, .page-stage .p1-kpi-card, .page-stage .p2-control-bar, .page-stage .card, .page-stage .p4-na-spotlight'
+      )
+    );
+    if (!targets.length) return undefined;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+      targets.forEach(el => el.classList.add('reveal-item', 'is-visible'));
+      return undefined;
+    }
+
+    targets.forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 260)}ms`);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
+    );
+
+    targets.forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, [page]);
+
   const handleGoRecommend = (regionName) => {
     if (regionName) setSelectedRegion(regionName);
     setPage(3);
@@ -36,7 +71,7 @@ export default function App() {
         <div className="header-title">
           <h1>Pariwisata Jawa Barat <span className="title-muted">2025</span></h1>
           <p>
-            Diagnosis ketimpangan kunjungan, kesiapan infrastruktur &amp; prioritas anggaran wisata di {data.wasted_summary?.coverage_count ?? 27} Kab/Kota
+            Analisis ketimpangan kunjungan, kesiapan infrastruktur, dan potensi pengembangan pariwisata di {data.wasted_summary?.coverage_count ?? 27} Kabupaten/Kota Jawa Barat.
           </p>
         </div>
         <div className="header-actions">
@@ -57,39 +92,41 @@ export default function App() {
         </div>
       </header>
 
-      {page === 1 && (
-        <Page1Overview
-          data={data}
-          onGoExplore={() => setPage(2)}
-          onGoPolicy={() => handleGoPolicy()}
-          onOpenMethod={() => setMethodOpen(true)}
-        />
-      )}
-      {page === 2 && (
-        <Page2Explore
-          data={data}
-          mapPaths={mapPaths}
-          onGoRecommend={handleGoRecommend}
-          onGoPolicy={handleGoPolicy}
-        />
-      )}
-      {page === 3 && (
-        <Page3Recommend
-          data={data}
-          mapPaths={mapPaths}
-          selectedRegion={selectedRegion}
-          onSelectRegion={setSelectedRegion}
-          onGoPolicy={handleGoPolicy}
-          onOpenMethod={() => setMethodOpen(true)}
-        />
-      )}
-      {page === 4 && (
-        <Page4Policy
-          data={data}
-          selectedRegion={selectedRegion}
-          onSelectRegion={setSelectedRegion}
-        />
-      )}
+      <div key={page} className="page-stage">
+        {page === 1 && (
+          <Page1Overview
+            data={data}
+            onGoExplore={() => setPage(2)}
+            onGoPolicy={() => handleGoPolicy()}
+            onOpenMethod={() => setMethodOpen(true)}
+          />
+        )}
+        {page === 2 && (
+          <Page2Explore
+            data={data}
+            mapPaths={mapPaths}
+            onGoRecommend={handleGoRecommend}
+            onGoPolicy={handleGoPolicy}
+          />
+        )}
+        {page === 3 && (
+          <Page3Recommend
+            data={data}
+            mapPaths={mapPaths}
+            selectedRegion={selectedRegion}
+            onSelectRegion={setSelectedRegion}
+            onGoPolicy={handleGoPolicy}
+            onOpenMethod={() => setMethodOpen(true)}
+          />
+        )}
+        {page === 4 && (
+          <Page4Policy
+            data={data}
+            selectedRegion={selectedRegion}
+            onSelectRegion={setSelectedRegion}
+          />
+        )}
+      </div>
 
       <MethodologyModal open={methodOpen} onClose={() => setMethodOpen(false)} data={data} />
     </div>

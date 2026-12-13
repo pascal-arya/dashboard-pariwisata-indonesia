@@ -1,244 +1,96 @@
-# DESIGN.md — "Soft colours for clarity & calm"
+# Design System Specification: Pariwisata Jawa Barat 2025
 
-Design system untuk dashboard. Sumber: palet warna + tipografi Satoshi dari referensi.
-Semua nilai di bawah adalah **source of truth**; jangan pakai warna/font di luar token ini.
-
----
-
-## 1. Prinsip Desain
-
-1. **Calm & clear** — latar netral lembut, aksen sage hijau-abu, tanpa warna jenuh.
-2. **Hierarki lewat tipografi, bukan warna** — ukuran & weight Satoshi yang membedakan level informasi.
-3. **Rounded & soft** — sudut membulat besar, tanpa border tebal, shadow sangat halus.
-4. **Whitespace lega** — data padat tetap harus terasa tenang.
-5. **Kontras teks tinggi** — teks utama selalu Charcoal, bukan abu-abu muda.
+> **Google Stitch Ready (`DESIGN.md`)** — Import this file via **Settings → Design System → Import DESIGN.md** in Google Stitch. All colors, gradients, typography, radius, and component rules below match the live production dashboard.
 
 ---
 
-## 2. Color Tokens
+## 1. Visual Theme & Aesthetic Direction
 
-### Neutral
-| Token | Nama | Hex | Pemakaian |
+- **Style:** Frameless Atmospheric Sage — calm, editorial, data-forward executive dashboard inspired by soft botanical sage surfaces and minimal translucent layering.
+- **Core Rule:** Zero harsh borders, zero heavy drop shadows. Depth is created purely by layering **Mist Alabaster canvas (`#EFF0ED`)**, **Unified Diagonal Sage Mesh outer cards (`--grad-sage-card`)**, and **Translucent Frosted Mist inner tiles (`rgba(255, 255, 255, 0.78)`)**.
+- **Frameless Header & Maps:** The top navigation header and map containers sit directly on the `#EFF0ED` canvas with `background: transparent` and no enclosing box frame.
+
+---
+
+## 2. Color Palette & Gradients
+
+### Neutral & Canvas
+| Role | Token | Value | Usage |
 |---|---|---|---|
-| `--color-bg` | Soft Mist | `#F0F0F0` | Background halaman |
-| `--color-surface` | Pure White | `#FFFFFF` | Card, modal, input |
-| `--color-surface-alt` | Cloud Grey | `#E5E5E5` | Hover, row zebra, chip netral |
-| `--color-border` | Stone Grey | `#DCDDDB` | Border, divider, track chart |
-| `--color-text` | Charcoal | `#1C1C1C` | Teks utama, tombol primer |
+| Page Canvas | `--canvas` | `#EFF0ED` | Main background across all 4 pages (*Mist Alabaster*) |
+| Pebble Track | `--surface-pebble-solid` | `#E3E5E1` | Navigation pill track, inactive filter chips |
+| Inner Mist Tile | `--surface-mist-tile` | `rgba(255, 255, 255, 0.78)` | Inner stat tiles, table rows, checklist rows, playbook rows inside sage cards (`backdrop-filter: blur(8px)`) |
+| Chart Canvas | `--surface-chart` | `rgba(255, 255, 255, 0.86)` | Inner SVG plot area for Scatter, IPA Matrix, and Policy Matrix |
+| Frosted Glass | `--surface-glass` | `rgba(255, 255, 255, 0.20)` | Frosted stat cells inside Deep Sage cards (`backdrop-filter: blur(10px)`) |
+| Pure White | `--surface-white` | `#FFFFFF` | Text on outer sage cards, micro-badges, white chart bars on deep sage |
 
-### Sage (aksen)
-| Token | Nama | Hex | Pemakaian |
+### Typography & Ink
+| Role | Token | Value | Usage |
 |---|---|---|---|
-| `--color-sage-700` | Sage Slate | `#8E9B92` | Aksen utama, judul besar dekoratif, ikon aktif |
-| `--color-sage-500` | Muted Sage | `#9EAC9B` | Seri chart 1, hover aksen |
-| `--color-sage-300` | Soft Sage | `#B2C0AA` | Seri chart 2, badge |
-| `--color-sage-100` | Pale Sage | `#C8D5BB` | Seri chart 3, highlight lembut, bg badge |
+| Jet Charcoal | `--ink-charcoal` | `#181918` | Page H1 title, active nav pill, primary CTA button, text inside light inner tiles, `High Priority` badges |
+| Slate Neutral | `--ink-muted` | `#5A5F5B` | Page subtitle, secondary descriptions inside light inner tiles |
+| Sage Slate Accent | `--sage-slate` | `#7D8F81` | Year accent (`2025`) in H1 title |
+| Pure White on Sage | `--ink-white` | `#FFFFFF` | All outer card headings, KPI numbers, banner text (paired with `--text-shadow-sage`) |
+| Text Shadow on Sage | `--text-shadow-sage` | `0 1px 3px rgba(24,25,24,0.36), 0 0 1px rgba(24,25,24,0.24)` | Ensures crisp legibility of white typography over sage gradients |
 
-### Gradient
+### Unified Signature Sage Gradient (Diagonal Mesh)
+All outer cards, action banners, KPI cards, and highlight panels use one unified diagonal atmospheric sage gradient (`--grad-sage-card`):
 ```css
---gradient-hero: radial-gradient(circle at 50% 55%, #8E9B92 0%, #9EAC9B 25%, #B2C0AA 55%, #C8D5BB 100%);
+background:
+  radial-gradient(110% 95% at 15% 15%, rgba(86, 106, 90, 0.94) 0%, rgba(86, 106, 90, 0) 62%),
+  radial-gradient(95% 90% at 88% 85%, rgba(164, 184, 158, 0.86) 0%, rgba(164, 184, 158, 0) 68%),
+  radial-gradient(85% 75% at 18% 92%, rgba(206, 217, 200, 0.78) 0%, rgba(206, 217, 200, 0) 65%),
+  linear-gradient(140deg, #697D6C 0%, #849885 52%, #A6B8A1 100%);
 ```
-Dipakai untuk: hero card, KPI utama, header panel. Teks di atasnya: Charcoal.
 
-### Turunan teks
-| Token | Nilai | Pemakaian |
-|---|---|---|
-| `--color-text-muted` | `#1C1C1C` @ 60% (`rgba(28,28,28,.6)`) | Label sekunder, caption |
-| `--color-text-subtle` | `#8E9B92` | Judul dekoratif (seperti "Soft colours for" di referensi) |
-
-### Semantik (opsional, tetap nuansa soft)
-Palet referensi tidak punya warna status. Jika dashboard butuh, gunakan turunan lembut ini:
-`--color-success: #8E9B92` · `--color-warning: #D9C48A` · `--color-danger: #C98B80` · `--color-info: #8FA3B3`
-(Selalu sertakan ikon/label, jangan hanya mengandalkan warna.)
+### Monochromatic Map & Chart Data Ramp
+- **Priority / Problem Focus (`Q1` / `Banyak ODTW, Sepi` / `Prioritas APBD`):** `#2C322D` (*Deep Charcoal-Moss*)
+- **High / Optimal (`Q2` / `Keduanya Tinggi` / `Quick Wins`):** `#7B917E` (*Eucalyptus Sage*)
+- **Secondary / Day-Trip (`Q4` / `Sedikit ODTW, Ramai` / `Skalakan Kualitas`):** `#AFC1AA` (*Soft Lichen*)
+- **Low / Baseline (`Q3` / `Keduanya Rendah` / `Bertahap`):** `#CED2CB` (*Pebble Stone*)
+- **NA / Partial Data Regions:** `#DCDFD9` (*Recessed Mist*)
 
 ---
 
 ## 3. Typography — Satoshi
 
-**Font family:** `Satoshi` (sudah terpasang di laptop). Weight: Light 300 · Regular 400 · Medium 500 · Bold 700.
+- **Font Family:** `"Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif` (Fontshare weights: `300, 400, 500, 700`).
+- **Tabular Figures:** Apply `font-variant-numeric: tabular-nums` on all KPI numbers, tables, rankings, and currency values.
 
-```css
-:root {
-  --font-sans: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-/* Font terpasang lokal. Untuk browser/deploy, taruh file di /assets/fonts/ lalu: */
-@font-face { font-family: "Satoshi"; font-weight: 300; font-display: swap;
-  src: local("Satoshi Light"), local("Satoshi-Light"), url("/assets/fonts/Satoshi-Light.woff2") format("woff2"); }
-@font-face { font-family: "Satoshi"; font-weight: 400; font-display: swap;
-  src: local("Satoshi Regular"), local("Satoshi-Regular"), url("/assets/fonts/Satoshi-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Satoshi"; font-weight: 500; font-display: swap;
-  src: local("Satoshi Medium"), local("Satoshi-Medium"), url("/assets/fonts/Satoshi-Medium.woff2") format("woff2"); }
-@font-face { font-family: "Satoshi"; font-weight: 700; font-display: swap;
-  src: local("Satoshi Bold"), local("Satoshi-Bold"), url("/assets/fonts/Satoshi-Bold.woff2") format("woff2"); }
-```
-
-> Catatan: `local()` hanya bekerja di mesin yang punya font-nya. Kalau dashboard di-deploy / dibuka di perangkat lain, **wajib** sertakan file font (lisensi Satoshi dari Fontshare: gratis untuk personal & komersial).
-
-### Type scale
-| Role | Size | Weight | Line-height | Letter-spacing | Warna |
+| Role | Size | Weight | Line Height | Tracking | Color |
 |---|---|---|---|---|---|
-| Heading (H1) | **48px** | Medium 500 | 1.1 | -0.02em | Charcoal |
-| Sub-heading (H2) | **24px** | Light 300 | 1.3 | -0.01em | Charcoal |
-| Section title (H3) | 18px | Medium 500 | 1.3 | 0 | Charcoal |
-| Body | **14px** | Regular 400 | 1.5 | 0 | Charcoal |
-| Caption / label | 12px | Regular 400 | 1.4 | 0.01em | Text muted |
-| Overline (UPPERCASE) | 11px | Medium 500 | 1.2 | 0.12em | Text muted |
-| KPI number | 48px | Bold 700 | 1 | -0.02em | Charcoal |
-| Table numerics | 14px | Medium 500 | 1.4 | 0 | Charcoal (`font-variant-numeric: tabular-nums`) |
-
-Pola judul gaya referensi: dua tone dalam satu kalimat — bagian pembuka **Light + Sage Slate**, bagian inti **Medium + Charcoal**.
-Contoh: `<h1><span class="muted">Soft colours for</span> clarity & calm</h1>`
+| Page Title (H1) | `28px` | Bold `700` | `1.15` | `-0.02em` | `#181918` (year `2025`: `500`, `#7D8F81`) |
+| Card / Section Title | `18px` | SemiBold `600` | `1.3` | `-0.01em` | `#FFFFFF` + text-shadow (or `#181918` on frameless map) |
+| KPI Hero Number | `32px` | Bold `700` | `1.05` | `-0.02em` | `#FFFFFF` + text-shadow |
+| KPI Overline Label | `11px` | SemiBold `600` | `1.2` | `+0.08em` | `rgba(255,255,255,0.92)` UPPERCASE |
+| Body / Table Row | `14px` | Regular–Medium `400–500` | `1.5` | `0` | `#181918` inside inner mist tiles |
+| Caption / Subtext | `12px` | Regular `400` | `1.4` | `0` | `#5A5F5B` on light, `rgba(255,255,255,0.90)` on sage |
 
 ---
 
-## 4. Spacing, Radius, Elevation
+## 4. Layout, Spacing & Shape
 
-**Spacing (basis 4px):** `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64`
-Gap antar card: 16px. Padding card: 24px. Padding halaman: 32px.
-
-**Radius**
-| Token | Nilai | Pemakaian |
-|---|---|---|
-| `--radius-sm` | 12px | Input, chip kecil |
-| `--radius-md` | 20px | Card kecil, swatch/tile |
-| `--radius-lg` | 28px | Card utama, panel |
-| `--radius-pill` | 999px | Tombol, tab, badge, bar Charcoal |
-
-**Elevation:** hampir flat. Pakai border 1px `--color-border` untuk card di atas Soft Mist.
-`--shadow-sm: 0 1px 2px rgba(28,28,28,.04)` · `--shadow-md: 0 8px 24px rgba(28,28,28,.06)` (hanya modal/dropdown).
+- **Container:** `max-width: 1440px`, desktop padding `24px 32px 48px`, grid gap `16px`.
+- **Border Radius:**
+  - Outer cards & banners: `26px`
+  - Inner tiles & chart canvases: `18px–20px`
+  - Table rows / list items: `14px–16px`
+  - Navigation tabs, buttons, chips, status badges: `999px` (Full Pill)
+- **Navigation Shell:** Frameless horizontal header with left title/subtitle and right action group (`Metodologi & Data` translucent pill + 4-tab Pebble Grey sliding pill capsule: `Overview`, `Eksplorasi`, `Rekomendasi Daerah`, `Aksi Pemerintah`).
 
 ---
 
-## 5. Layout
+## 5. Component Patterns
 
-- Grid 12 kolom, max-width konten 1440px, gutter 16px.
-- Sidebar 240px (collapsed 72px), background Soft Mist, item aktif = pill Pale Sage.
-- Pola **bento/tile** seperti referensi: card besar + kolom card kecil + 1 card gradient tinggi.
-- Breakpoint: `sm 640` · `md 768` · `lg 1024` · `xl 1280`. Di bawah `md`, semua card jadi 1 kolom.
-
----
-
-## 6. Komponen
-
-### Card
-```css
-.card { background: var(--color-surface); border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg); padding: 24px; }
-.card--tint { background: var(--color-sage-100); border-color: transparent; }
-.card--hero { background: var(--gradient-hero); border-color: transparent; }
-.card--outline { background: transparent; }   /* seperti tile Soft Mist di referensi */
-```
-
-### Button
-| Varian | Background | Teks | Radius |
-|---|---|---|---|
-| Primary | Charcoal | White | pill |
-| Secondary | Pale Sage | Charcoal | pill |
-| Ghost | transparent, border Stone Grey | Charcoal | pill |
-
-Tinggi 40px, padding 0 20px, Medium 500 14px. Hover primary: `#2A2A2A`; secondary: Soft Sage. Focus: ring 2px `#8E9B92` offset 2px.
-
-### Input / Select
-Background White, border 1px Stone Grey, radius 12px, tinggi 40px, teks 14px. Focus: border Sage Slate + ring `rgba(142,155,146,.3)`. Placeholder: text muted.
-
-### Tabs / Filter chip
-Pill; non-aktif: transparent + teks muted; aktif: Charcoal bg + White text (atau Pale Sage + Charcoal untuk yang lebih ringan).
-
-### Badge / Status
-Pill 12px Medium, padding 4×10. Netral = Cloud Grey; positif = Pale Sage; selain itu pakai warna semantik di §2.
-
-### KPI Card
-Overline label → angka 48px Bold → delta (caption, Sage Slate untuk naik; danger lembut untuk turun) → sparkline Sage Slate.
-KPI paling penting memakai `.card--hero`.
-
-### Table
-Header: overline style, bg transparan, border-bottom Stone Grey. Row: tinggi 52px, hover Cloud Grey @ 50%, tanpa border vertikal. Angka rata kanan + tabular-nums.
-
-### Navigation (sidebar)
-Item 44px, radius pill, ikon 20px stroke 1.5. Aktif: bg Pale Sage, teks Charcoal Medium. Hover: Cloud Grey.
+- **Primary CTA Button:** `#181918` bg, `#FFFFFF` text, `min-height: 40px`, `padding: 0 20px`, `border-radius: 999px`.
+- **Secondary Button:** `#FFFFFF` (or `rgba(255,255,255,0.88)` on sage) bg, `#181918` text, `border-radius: 999px`.
+- **Action Banner:** Full-width `--grad-sage-deep` card, frosted pill step badge (`01 • URGENSI 2025`), white bold headline with shadow, Charcoal CTA pill on right.
+- **Frameless Map Container:** `background: transparent; border: none;` — SVG map polygons use canvas-matched stroke (`#EFF0ED`) so the map floats directly on the page background.
+- **Status Pills:** High Priority = `#181918` bg + `#FFFFFF` text; Medium = `rgba(217, 196, 138, 0.42)` + `#181918`; Good/Optimal = `#D3DFCD` + `#181918`.
 
 ---
 
-## 7. Data Visualization
+## 6. Do's & Don'ts
 
-Urutan warna seri (dari paling gelap ke paling terang):
-`#8E9B92` → `#9EAC9B` → `#B2C0AA` → `#C8D5BB`; seri penekanan/sorotan: `#1C1C1C`.
-- Gridline & track: Stone Grey `#DCDDDB`, 1px, tanpa garis vertikal.
-- Axis label: 12px Regular, text muted.
-- Bar: radius atas 6px. Line: 2px, titik hanya saat hover. Area: gradient Pale Sage → transparan.
-- Tooltip: bg Charcoal, teks White, radius 12px, 12px Medium.
-- Lebih dari 4 seri → gunakan varian garis/pola atau Charcoal sebagai seri ke-5; jangan menambah warna di luar palet.
-
----
-
-## 8. Ikon & Motion
-
-- Ikon: stroke 1.5px, rounded cap/join, ukuran 20px (Lucide / Phosphor Light cocok).
-- Transisi: `150–200ms ease-out` untuk hover/focus; 250ms untuk panel. Hormati `prefers-reduced-motion`.
-
----
-
-## 9. Aksesibilitas
-
-- Teks Charcoal di atas White/Soft Mist/semua tone Sage: kontras ≥ 4.5:1 ✅
-- **Jangan** pakai teks Sage Slate untuk body/label kecil (kontras ≈ 2.9:1 di atas Soft Mist). Hanya untuk judul dekoratif ≥ 24px.
-- Target sentuh min 40×40px. Fokus selalu terlihat. Status tidak boleh hanya dibedakan warna.
-
----
-
-## 10. CSS Variables (siap tempel)
-
-```css
-:root {
-  /* color */
-  --color-bg: #F0F0F0;
-  --color-surface: #FFFFFF;
-  --color-surface-alt: #E5E5E5;
-  --color-border: #DCDDDB;
-  --color-text: #1C1C1C;
-  --color-text-muted: rgba(28, 28, 28, .6);
-  --color-sage-700: #8E9B92;
-  --color-sage-500: #9EAC9B;
-  --color-sage-300: #B2C0AA;
-  --color-sage-100: #C8D5BB;
-  --color-success: #8E9B92;
-  --color-warning: #D9C48A;
-  --color-danger: #C98B80;
-  --color-info: #8FA3B3;
-  --gradient-hero: radial-gradient(circle at 50% 55%, #8E9B92 0%, #9EAC9B 25%, #B2C0AA 55%, #C8D5BB 100%);
-
-  /* type */
-  --font-sans: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --fs-h1: 48px; --fs-h2: 24px; --fs-h3: 18px; --fs-body: 14px; --fs-caption: 12px; --fs-overline: 11px;
-
-  /* shape */
-  --radius-sm: 12px; --radius-md: 20px; --radius-lg: 28px; --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(28, 28, 28, .04);
-  --shadow-md: 0 8px 24px rgba(28, 28, 28, .06);
-}
-
-body { font-family: var(--font-sans); font-size: var(--fs-body); line-height: 1.5;
-  color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; }
-h1 { font-size: var(--fs-h1); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
-h2 { font-size: var(--fs-h2); font-weight: 300; line-height: 1.3; letter-spacing: -.01em; }
-```
-
-### Tailwind (jika dipakai)
-```js
-theme: { extend: {
-  fontFamily: { sans: ['Satoshi', 'system-ui', 'sans-serif'] },
-  colors: {
-    mist: '#F0F0F0', cloud: '#E5E5E5', stone: '#DCDDDB', charcoal: '#1C1C1C',
-    sage: { 700: '#8E9B92', 500: '#9EAC9B', 300: '#B2C0AA', 100: '#C8D5BB' },
-  },
-  borderRadius: { sm: '12px', md: '20px', lg: '28px' },
-}}
-```
-
----
-
-## 11. Do & Don't
-
-**Do**: pakai Charcoal untuk aksi utama · satu card gradient per layar · radius besar konsisten · whitespace lega.
-**Don't**: warna jenuh/neon · border tebal · shadow berat · lebih dari 2 weight font dalam satu card · teks Sage Slate untuk body.
+- **Do:** Keep the exact 4-page layout structure; pair white text over sage gradients with subtle dark text-shadow; keep maps frameless; use Jet Charcoal `#181918` selectively for active states and primary CTAs.
+- **Don't:** Add neon/saturated red, orange, or blue colors; put thick borders or white box frames around maps; use white text on light translucent inner tiles without dark Charcoal contrast.

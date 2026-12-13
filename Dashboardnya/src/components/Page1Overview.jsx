@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { calcInfraComparison, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
+import { calcInfraComparison, fmtDec, fmtRpShort } from '../utils/analytics.js';
 
 const TOP_5_INFRA = [
   { key: 'Jumlah Akomodasi yang Tersedia pada Hotel Bintang', name: 'Hotel Bintang' },
@@ -26,11 +26,11 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
 
   return (
     <section>
-      <div className="action-banner">
+      <div className="action-banner p1-banner-deep">
         <div className="action-banner-left">
-          <span className="action-step">01 &bull; Urgensi 2025</span>
+          <span className="action-step">01 | Urgensi 2025</span>
           <div className="action-title-txt">
-            {fmtRpShort(ws.wasted_potential_rp)} potensi ekonomi wisata Jawa Barat menguap di 2025&mdash;bukan karena kurang destinasi, melainkan infrastruktur pendukung yang tertinggal.
+            {fmtRpShort(ws.wasted_potential_rp)} potensi ekonomi wisata Jawa Barat terlewat begitu saja di 2025. Hal ini bukan karena Jawa Barat adalah daerah dengan tempat wisata yang sedikit dan tidak menarik, tetapi karena infrastruktur pendukung wisata belum siap menyambut wisatawan nusantara dan mancanegara.
           </div>
         </div>
         <button type="button" className="btn-primary" onClick={onGoPolicy}>
@@ -40,13 +40,13 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
 
       {/* 4 KPI Bersih dalam 1 Baris */}
       <div className="p1-kpi-row">
-        <div className="p1-kpi-card">
+        <div className="p1-kpi-card kpi-pebble">
           <div className="p1-kpi-lbl">Realisasi Kunjungan 2025</div>
           <div className="p1-kpi-val">{fmtDec(ms.realisasi_total / 1e6, 2)} Juta</div>
-          <div className="p1-kpi-sub">Wisatawan tercatat di {ms.n_regions} Kab/Kota termodelkan</div>
+          <div className="p1-kpi-sub">Wisatawan tercatat di {ms.n_regions} Kab/Kota di Jawa Barat</div>
         </div>
 
-        <div className="p1-kpi-card">
+        <div className="p1-kpi-card highlight">
           <div className="p1-kpi-lbl">
             <span>Kunjungan yang Terlewat</span>
             <span className="info-wrap" onMouseEnter={() => setInfoOpen(true)} onMouseLeave={() => setInfoOpen(false)}>
@@ -64,20 +64,20 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
             </span>
           </div>
           <div className="p1-kpi-val">+{fmtDec(ms.potensi_gap_total / 1e6, 2)} Juta</div>
-          <div className="p1-kpi-sub">+{fmtDec(ms.potensi_gap_pct, 1)}% ruang tumbuh jika kapasitas infrastruktur terkejar</div>
+          <div className="p1-kpi-sub">+{fmtDec(ms.potensi_gap_pct, 1)}% peningkatan kunjungan wisatawan jika kapasitas infrastruktur terpenuhi</div>
         </div>
 
-        <div className="p1-kpi-card">
+        <div className="p1-kpi-card kpi-pebble">
           <div className="p1-kpi-lbl">Nilai Ekonomi Aktual</div>
           <div className="p1-kpi-val">{fmtRpShort(ws.valuasi_aktual_rp)}</div>
-          <div className="p1-kpi-sub">Belanja wisatawan aktual di {ws.coverage_count} Kab/Kota (BPS 2025)</div>
+          <div className="p1-kpi-sub">Pengeluaran aktual wisatawan di {ws.coverage_count} Kab/Kota di Jawa Barat</div>
         </div>
 
         <div className="p1-kpi-card highlight">
           <div className="p1-kpi-lbl">Wasted Value 2025</div>
           <div className="p1-kpi-val">{fmtRpShort(ws.wasted_potential_rp)}</div>
           <div className="p1-kpi-sub">
-            {wastedHighPot ? `${wastedHighPot.jumlah_daerah} daerah kaya wisata menyumbang ${fmtRpShort(wastedHighPot.wasted_potential_rp)} nilai yang hilang` : 'Nilai ekonomi wisata yang belum terpanen'}
+            {wastedHighPot ? `${fmtRpShort(wastedHighPot.wasted_potential_rp)} berasal dari ${wastedHighPot.jumlah_daerah} daerah dengan daya tarik wisata tinggi` : 'Nilai ekonomi wisata yang belum tergarap'}
           </div>
         </div>
       </div>
@@ -87,8 +87,8 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
         <div className="card">
           <div className="card-header">
             <div>
-              <div className="card-title">Paradoks Pariwisata: Kaya Objek Wisata, Sepi Pengunjung</div>
-              <div className="card-sub">Bukti dari {ms.n_regions} Kab/Kota bahwa menambah tempat wisata baru tidak otomatis mendatangkan wisatawan</div>
+              <div className="card-title">Banyak Destinasi Belum Tentu Ramai Pengunjung</div>
+              <div className="card-sub">Data dari {ms.n_regions} kab/kota di Jawa Barat menunjukkan fasilitas pendukung jauh lebih menentukan daripada jumlah tempat wisata.</div>
             </div>
           </div>
 
@@ -97,14 +97,14 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
               <div className="p1-paradox-num num">{ms.paradox_hl_count}</div>
               <div className="p1-paradox-txt">
                 <strong>Kaya destinasi, tapi sepi pengunjung.</strong><br />
-                Punya &ge;{ms.med_odtw} objek wisata, namun kunjungan masih di bawah {fmtDec(ms.med_y / 1e6, 2)} juta.
+                Mempunyai &ge;{ms.med_odtw} destinasi wisata, tapi angka kunjungan tertahan di bawah {fmtDec(ms.med_y / 1e6, 2)} juta.
               </div>
             </div>
             <div className="p1-paradox-box">
               <div className="p1-paradox-num num">{ms.paradox_lh_count}</div>
               <div className="p1-paradox-txt">
-                <strong>Objek terbatas, justru dibanjiri wisatawan.</strong><br />
-                Menang berkat akses cepat, hotel, kuliner, dan arus wisata harian (<em>day-trip</em>).
+                <strong>Pilihan destinasi terbatas, namun infrastruktur siap.</strong><br />
+                Unggul karena akses cepat, kesiapan hotel, kuliner, dan wisata harian (<em>day-trip</em>).
               </div>
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
             5 Infrastruktur yang Membedakan Daerah Sepi vs Ramai
           </div>
           <div className="card-sub" style={{ marginBottom: 8 }}>
-            Perbandingan rata-rata kunjungan 2025 (juta) pada daerah berfasilitas di bawah vs di atas nilai tengah provinsi
+            Perbandingan rata-rata kunjungan 2025 (juta) pada daerah berfasilitas di bawah vs di atas median provinsi
           </div>
 
           <div className="p1-infra-list">
@@ -121,7 +121,7 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
               <span>Infrastruktur</span>
               <span style={{ textAlign: 'right' }}>Di Bawah Median</span>
               <span style={{ textAlign: 'right' }}>Di Atas Median</span>
-              <span style={{ textAlign: 'right' }}>Lonjakan</span>
+              <span style={{ textAlign: 'right' }} title="Persentase selisih rata-rata kunjungan daerah di atas median dibanding di bawah median">Beda Kunjungan</span>
             </div>
             {infraRows.map(r => {
               const lift = r.k > 0 ? Math.round(((r.m - r.k) / r.k) * 100) : 0;
@@ -140,7 +140,7 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
         <div className="card">
           <div className="card-header">
             <div>
-              <div className="card-title">3 Fakta yang Perlu Menjadi Dasar Kebijakan 2025</div>
+              <div className="card-title">3 Fakta yang Perlu Menjadi Dasar Evaluasi Kebijakan di Tahun Selanjutnya</div>
               <div className="card-sub">Ringkasan bukti data untuk mengarahkan belanja APBD dan investasi daerah</div>
             </div>
           </div>
@@ -151,9 +151,9 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg>
               </div>
               <div>
-                <div className="p1-finding-title">{wastedHighPot ? fmtRpShort(wastedHighPot.wasted_potential_rp) : 'Triliunan Rupiah'} Peluang Ekonomi Tertahan di {wastedHighPot?.jumlah_daerah ?? 9} Daerah Kaya Alam</div>
+                <div className="p1-finding-title">{wastedHighPot ? fmtRpShort(wastedHighPot.wasted_potential_rp) : 'Triliunan Rupiah'} Peluang Ekonomi Tertahan di {wastedHighPot?.jumlah_daerah ?? 9} Daerah dengan Wisata Alam Tinggi</div>
                 <div className="p1-finding-desc">
-                  Pangandaran, Garut, Kab. Tasikmalaya, Cianjur, dan Kuningan memiliki ratusan ODTW, namun nilai ekonominya terlewat karena amenitas pendukung belum siap.
+                  Pangandaran, Garut, Kab. Tasikmalaya, Cianjur, Kuningan, Subang, Bogor, Sukabumi, dan Bandung Barat memiliki ratusan ODTW, tapi nilai ekonominya belum tergarap karena fasilitas pendukungnya belum siap.
                 </div>
               </div>
             </div>
@@ -163,9 +163,9 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V7l8-4v18" /><path d="M19 21V11l-6-4" /></svg>
               </div>
               <div>
-                <div className="p1-finding-title">Hotel Bintang Melipatgandakan Kunjungan hingga {fmtDec(hotelMult, 1)}&times;</div>
+                <div className="p1-finding-title">Hotel Bintang Melipatgandakan Potensi Kunjungan hingga {fmtDec(hotelMult, 1)}&times;</div>
                 <div className="p1-finding-desc">
-                  Daerah dengan akomodasi bintang mapan menarik rata-rata <strong>{fmtDec(hotelRow.m, 2)} juta</strong> wisatawan&mdash;jauh melampaui daerah yang kurang ({fmtDec(hotelRow.k, 2)} juta).
+                  Daerah dengan hotel bintang yang memadai menarik rata-rata <strong>{fmtDec(hotelRow.m, 2)} juta</strong> wisatawan dibanding daerah yang akomodasinya masih minim, hanya menarik rata-rata <strong>{fmtDec(hotelRow.k, 2)} juta</strong> wisatawan.
                 </div>
               </div>
             </div>
@@ -175,9 +175,9 @@ export default function Page1Overview({ data, onGoExplore, onGoPolicy, onOpenMet
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" /></svg>
               </div>
               <div>
-                <div className="p1-finding-title">Layanan Kesehatan &amp; Kebersihan Menentukan Kepercayaan Wisatawan</div>
+                <div className="p1-finding-title">Infrastruktur Kesehatan dan Kebersihan Menentukan Kepercayaan dan Kenyamanan Wisatawan</div>
                 <div className="p1-finding-desc">
-                  Klinik Pratama mencatat korelasi tertinggi dengan kunjungan (r = +0,72), sementara pengolahan sampah di banyak sentra wisata alam masih di bawah 10%.
+                  Wisatawan cenderung memilih daerah dengan kesiapan layanan kesehatan yang memadai&mdash;terlihat dari Klinik Pratama yang memiliki korelasi tertinggi dengan kunjungan (r = +0,72). Namun dari sisi kebersihan lingkungan, pengolahan sampah di banyak sentra wisata alam masih di bawah 10%, sehingga berisiko menurunkan kenyamanan dan minat kunjungan ulang.
                 </div>
               </div>
             </div>

@@ -75,9 +75,9 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
     <section>
       <div className="action-banner">
         <div className="action-banner-left">
-          <span className="action-step">04 &bull; Keputusan Kebijakan</span>
+          <span className="action-step">04 | Keputusan Kebijakan</span>
           <div className="action-title-txt">
-            Peta arah anggaran 2025: {quickWinCount} daerah siap dipanen cepat (<em>Quick Wins</em>) dan {structCount} daerah membutuhkan paket pembangunan lintas dinas (<em>Prioritas APBD</em>).
+            Fokus anggaran untuk tahun berikutnya. Terdapat {quickWinCount} daerah yang bisa diprioritaskan untuk hasil cepat (<em>Quick Wins</em>), sementara {structCount} daerah lainnya butuh dukungan lintas dinas (<em>Prioritas APBD</em>).
           </div>
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
             <div>
               <div className="card-title">Matriks Prioritas Anggaran Provinsi (2025)</div>
               <div className="card-sub">
-                Kesiapan 5 pilar infrastruktur (sumbu X) vs {yMode === 'wasted' ? 'Wasted Value Rp (sumbu Y)' : 'Gap Kunjungan Model (sumbu Y)'} &bull; Klik titik untuk membuka playbook daerah
+                Kesiapan 5 pilar infrastruktur (sumbu X) vs {yMode === 'wasted' ? 'Wasted Value Rp (sumbu Y)' : 'Gap Kunjungan Model (sumbu Y)'} | Klik titik untuk membuka playbook daerah
               </div>
             </div>
             <div style={{ display: 'inline-flex', gap: 4 }}>
@@ -101,18 +101,18 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
           <div className="svg-wrap" onMouseLeave={() => setMatTip(null)}>
             <svg viewBox="0 0 560 320" style={{ width: '100%', maxHeight: 270, display: 'block' }}>
               {/* Quadrant backgrounds */}
-              <rect x={pad.l} y={pad.t} width={xCut - pad.l} height={yCutPx - pad.t} fill="rgba(201, 139, 128, 0.16)" />
-              <rect x={xCut} y={pad.t} width={pad.l + pW - xCut} height={yCutPx - pad.t} fill="rgba(200, 213, 187, 0.35)" />
-              <rect x={pad.l} y={yCutPx} width={xCut - pad.l} height={pad.t + pH - yCutPx} fill="rgba(229, 229, 229, 0.45)" />
-              <rect x={xCut} y={yCutPx} width={pad.l + pW - xCut} height={pad.t + pH - yCutPx} fill="rgba(143, 163, 179, 0.18)" />
+              <rect x={pad.l} y={pad.t} width={xCut - pad.l} height={yCutPx - pad.t} fill="rgba(44, 50, 45, 0.08)" />
+              <rect x={xCut} y={pad.t} width={pad.l + pW - xCut} height={yCutPx - pad.t} fill="rgba(123, 145, 126, 0.20)" />
+              <rect x={pad.l} y={yCutPx} width={xCut - pad.l} height={pad.t + pH - yCutPx} fill="rgba(24, 25, 24, 0.02)" />
+              <rect x={xCut} y={yCutPx} width={pad.l + pW - xCut} height={pad.t + pH - yCutPx} fill="rgba(175, 193, 170, 0.18)" />
 
-              <text x={pad.l + 8} y={pad.t + 16} fontSize="10.5" fontWeight="500" fill="#1C1C1C">Prioritas APBD (Struktural)</text>
-              <text x={pad.l + pW - 8} y={pad.t + 16} textAnchor="end" fontSize="10.5" fontWeight="500" fill="#1C1C1C">Quick Wins (Siap Dipanen)</text>
-              <text x={pad.l + 8} y={pad.t + pH - 8} fontSize="10.5" fontWeight="400" fill="rgba(28,28,28,0.6)">Pengembangan Bertahap</text>
-              <text x={pad.l + pW - 8} y={pad.t + pH - 8} textAnchor="end" fontSize="10.5" fontWeight="400" fill="rgba(28,28,28,0.6)">Skalakan Kualitas</text>
+              <text x={pad.l + 8} y={pad.t + 16} fontSize="10.5" fontWeight="600" fill="#181918">Prioritas APBD (Struktural)</text>
+              <text x={pad.l + pW - 8} y={pad.t + 16} textAnchor="end" fontSize="10.5" fontWeight="600" fill="#181918">Quick Wins (Siap Dipanen)</text>
+              <text x={pad.l + 8} y={pad.t + pH - 8} fontSize="10.5" fontWeight="400" fill="#5A5F5B">Pengembangan Bertahap</text>
+              <text x={pad.l + pW - 8} y={pad.t + pH - 8} textAnchor="end" fontSize="10.5" fontWeight="400" fill="#5A5F5B">Skalakan Kualitas</text>
 
-              <line x1={xCut} y1={pad.t} x2={xCut} y2={pad.t + pH} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
-              <line x1={pad.l} y1={yCutPx} x2={pad.l + pW} y2={yCutPx} stroke="#DCDDDB" strokeDasharray="4 4" strokeWidth="1.2" />
+              <line x1={xCut} y1={pad.t} x2={xCut} y2={pad.t + pH} stroke="rgba(24,25,24,0.16)" strokeDasharray="4 4" strokeWidth="1.2" />
+              <line x1={pad.l} y1={yCutPx} x2={pad.l + pW} y2={yCutPx} stroke="rgba(24,25,24,0.16)" strokeDasharray="4 4" strokeWidth="1.2" />
 
               <text x={pad.l + pW / 2} y={310} textAnchor="middle" fontSize="11" fontWeight="400" fill="rgba(28,28,28,0.6)">
                 Skor Kesiapan Infrastruktur 2025 (0&ndash;100)
@@ -121,25 +121,28 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
                 {yMode === 'wasted' ? 'Wasted Value (Rp)' : 'Gap Kunjungan Model'}
               </text>
 
-              {classifiedList.map(({ reg, q }) => {
-                const isSel = reg.name === activeReg.name;
-                const isDim = quadFilter !== 'ALL' && q.id !== quadFilter;
-                return (
-                  <circle
-                    key={reg.name}
-                    cx={sx(q.readiness)}
-                    cy={sy(q.yVal)}
-                    r={isSel ? 8.5 : 5.8}
-                    fill={q.dot || q.color}
-                    stroke={isSel ? '#1C1C1C' : '#FFFFFF'}
-                    strokeWidth={isSel ? 2.5 : 1.5}
-                    opacity={isDim ? 0.2 : 1}
-                    style={{ cursor: 'pointer' }}
-                    onClick={() => onSelectRegion(reg.name)}
-                    onMouseEnter={() => setMatTip({ reg, q })}
-                  />
-                );
-              })}
+              <g key={yMode}>
+                {classifiedList.map(({ reg, q }, idx) => {
+                  const isSel = reg.name === activeReg.name;
+                  const isDim = quadFilter !== 'ALL' && q.id !== quadFilter;
+                  return (
+                    <circle
+                      key={reg.name}
+                      className="chart-dot"
+                      cx={sx(q.readiness)}
+                      cy={sy(q.yVal)}
+                      r={isSel ? 8.5 : 5.8}
+                      fill={q.dot || q.color}
+                      stroke={isSel ? '#1C1C1C' : '#FFFFFF'}
+                      strokeWidth={isSel ? 2.5 : 1.5}
+                      opacity={isDim ? 0.2 : 1}
+                      style={{ cursor: 'pointer', animationDelay: `${idx * 16}ms` }}
+                      onClick={() => onSelectRegion(reg.name)}
+                      onMouseEnter={() => setMatTip({ reg, q })}
+                    />
+                  );
+                })}
+              </g>
             </svg>
             {matTip && (
               <div className="tooltip" style={{ left: 10, top: 10 }}>
@@ -191,7 +194,7 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
                 <div>
                   <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text)' }}>{reg.name}</div>
                   <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                    Kesiapan {q.readiness}/100 &bull; {q.label}
+                    Kesiapan {q.readiness}/100 | {q.label}
                   </div>
                 </div>
                 <div className="num" style={{ fontSize: '0.8rem', fontWeight: 700, color: q.yVal > 0 ? 'var(--crit)' : 'var(--good)' }}>
@@ -217,11 +220,11 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
                 className="status-pill"
                 style={{ background: activeClassified.q.bg, color: activeClassified.q.color }}
               >
-                {activeClassified.q.label} &bull; Skor Kesiapan {activeClassified.q.readiness}/100
+                {activeClassified.q.label} | Skor Kesiapan {activeClassified.q.readiness}/100
               </span>
             </div>
             <div className="card-sub" style={{ marginTop: 4 }}>
-              {activeClassified.q.shortDesc} &bull; {fmtInt(activeReg.y_total)} wisatawan &bull;{' '}
+              {activeClassified.q.shortDesc} | {fmtInt(activeReg.y_total)} wisatawan |{' '}
               {(activeReg.wasted?.wasted_value_rp || 0) > 0
                 ? `Wasted Value ${fmtRpShort(activeReg.wasted.wasted_value_rp)}`
                 : `Gap Model +${fmtDec(calcRegionGap(activeReg, data.model_summary) / 1e6, 2)} jt`}
@@ -251,10 +254,10 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
 
         {/* Role Model Benchmark */}
         <div className="p4-rolemodel-box">
-          <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text)' }}>
+          <div className="p4-rm-title">
             {roleModel.isTopPerformer ? 'Posisi Acuan Provinsi' : `Benchmark Daerah Acuan: ${roleModel.peer.name}`}
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 3 }}>
+          <div className="p4-rm-sub">
             {roleModel.summary}
           </div>
           {!roleModel.isTopPerformer && (
@@ -308,7 +311,7 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
                 </div>
               </div>
 
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', background: 'var(--surface-2)', padding: '10px 12px', borderRadius: 8, border: '1px solid var(--border)' }}>
+              <div className="p4-agency-box">
                 <div><strong>Kewenangan:</strong> {item.agency}</div>
                 <div style={{ marginTop: 4 }}><strong>Target 2025:</strong> {item.target}</div>
               </div>
@@ -326,19 +329,19 @@ export default function Page4Policy({ data, selectedRegion, onSelectRegion }) {
               <h3 style={{ fontSize: '1rem', fontWeight: 800, marginTop: 6 }}>
                 Kabupaten Tasikmalaya &mdash; Wasted Value Terbesar ke-3 Se-Jabar ({fmtRpShort(tasik.wasted?.wasted_value_rp || 0)})
               </h3>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4, maxWidth: '80ch' }}>
+              <p className="p4-na-desc">
                 Kab. Tasikmalaya tidak masuk dalam model regresi 21 daerah karena data <strong>Hotel Bintang 2025 belum tercatat (NA)</strong>.
                 Namun secara aktual memiliki <strong>{fmtInt(tasik.wasted?.jumlah_odtw || 110)} ODTW</strong> dengan kunjungan baru <strong>{fmtDec((tasik.wasted?.total_kunjungan || 0) / 1e6, 2)} juta</strong>,
                 jaringan jalan <strong>{fmtInt(tasik.jalan_total_km || 0)} km</strong>, <strong>{fmtInt(tasik.rumah_makan || 0)} rumah makan</strong>, dan sampah terolah <strong>{fmtDec(tasik.sampah_terolah_pct || 0, 1)}%</strong>.
               </p>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text)', marginTop: 6 }}>
+              <p className="p4-na-desc" style={{ marginTop: 6 }}>
                 <strong>Langkah 0 Pemerintah:</strong> Lakukan pendataan &amp; sertifikasi akomodasi resmi bersama BPS/PHRI sekaligus penataan sentra kuliner di sekitar koridor ODTW agar potensi Rp 6,81 T ini terpetakan penuh dalam perencanaan APBD.
               </p>
             </div>
           </div>
-          <div style={{ marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border)', fontSize: '0.75rem', color: 'var(--text-subtle)' }}>
+          <div className="p4-na-others">
             <strong>5 Wilayah NA lainnya:</strong>{' '}
-            {otherNas.map(n => `${n.name} (${n.wasted?.wasted_value_rp > 0 ? `Wasted ${fmtRpShort(n.wasted.wasted_value_rp)}` : 'Optimal'})`).join(' • ')}
+            {otherNas.map(n => `${n.name} (${n.wasted?.wasted_value_rp > 0 ? `Wasted ${fmtRpShort(n.wasted.wasted_value_rp)}` : 'Optimal'})`).join(' | ')}
           </div>
         </div>
       )}

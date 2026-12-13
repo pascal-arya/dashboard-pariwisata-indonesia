@@ -15,33 +15,33 @@ export const QUADRANT_META = {
     id: 'quick_win',
     label: 'Quick Wins',
     shortDesc: 'Infrastruktur relatif siap, potensi besar tinggal dipanen',
-    color: '#1C1C1C',
-    dot: '#8E9B92',
-    bg: '#C8D5BB'
+    color: '#181918',
+    dot: '#7B917E',
+    bg: '#C8D6C3'
   },
   structural: {
     id: 'structural',
     label: 'Prioritas APBD',
     shortDesc: 'Potensi wisata besar, butuh paket pembangunan lintas dinas',
-    color: '#1C1C1C',
-    dot: '#C98B80',
-    bg: 'rgba(201, 139, 128, 0.24)'
+    color: '#FFFFFF',
+    dot: '#2C322D',
+    bg: '#181918'
   },
   scale: {
     id: 'scale',
     label: 'Skalakan Kualitas',
     shortDesc: 'Sudah mapan; dorong lama tinggal, MICE & wisatawan asing',
-    color: '#1C1C1C',
-    dot: '#8FA3B3',
-    bg: 'rgba(143, 163, 179, 0.24)'
+    color: '#181918',
+    dot: '#A5B7A1',
+    bg: '#DCE4D7'
   },
   develop: {
     id: 'develop',
     label: 'Pengembangan Bertahap',
     shortDesc: 'Perkuat koridor wisata harian & sinergi wilayah sekitar',
-    color: '#1C1C1C',
-    dot: '#B2C0AA',
-    bg: '#E5E5E5'
+    color: '#181918',
+    dot: '#C5C9C2',
+    bg: '#E4E6E2'
   }
 };
 
@@ -188,7 +188,7 @@ export function generatePolicyPlaybook(reg, data) {
     pillar: 'Akomodasi & Investasi',
     status: akomStatus,
     statusLabel: akomStatus === 'high' ? 'Prioritas Tinggi' : akomStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
-    metricSummary: `${fmtInt(hbUnit)} hotel bintang • ${fmtInt(hbKamar)} kamar`,
+    metricSummary: `${fmtInt(hbUnit)} hotel bintang | ${fmtInt(hbKamar)} kamar`,
     headline: akomHeadline,
     action: akomAction,
     agency: akomAgency,
@@ -228,7 +228,7 @@ export function generatePolicyPlaybook(reg, data) {
     pillar: 'Akses & Kewenangan Jalan',
     status: jalanStatus,
     statusLabel: jalanStatus === 'high' ? 'Prioritas Tinggi' : jalanStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
-    metricSummary: `${fmtInt(jalanKm)} km (Negara ${fmtInt(jNegara)} • Prov ${fmtInt(jProv)} • Kab/Kota ${fmtInt(jKab)})`,
+    metricSummary: `${fmtInt(jalanKm)} km (Negara ${fmtInt(jNegara)} | Prov ${fmtInt(jProv)} | Kab/Kota ${fmtInt(jKab)})`,
     headline: jalanHeadline,
     action: jalanAction,
     agency: jalanAgency,
@@ -295,7 +295,7 @@ export function generatePolicyPlaybook(reg, data) {
     pillar: 'Kesehatan & Keamanan Wisata',
     status: hsStatus,
     statusLabel: hsStatus === 'high' ? 'Prioritas Tinggi' : hsStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
-    metricSummary: `${fmtInt(klinik)} klinik • Crime rate ${fmtInt(crimeRate)}/100 rb`,
+    metricSummary: `${fmtInt(klinik)} klinik | Crime rate ${fmtInt(crimeRate)}/100 rb`,
     headline: hsHeadline,
     action: hsAction,
     agency: hsAgency,
