@@ -134,7 +134,10 @@
         "jalan_provinsi_km": 132,
         "jalan_kabkota_km": 1825,
         "polres": "POLRES BOGOR",
-        "crime_selesai_pct_2025": 42
+        "crime_selesai_pct_2025": 42,
+        "sampah_ton_hari": 1123,
+        "sampah_terolah_ton": 44.45,
+        "sampah_terolah_pct": 3.96
       },
       "wasted": {
         "name": "Bogor",
@@ -287,7 +290,10 @@
         "jalan_provinsi_km": 315,
         "jalan_kabkota_km": 1348,
         "polres": "POLRES SUKABUMI",
-        "crime_selesai_pct_2025": 88
+        "crime_selesai_pct_2025": 88,
+        "sampah_ton_hari": 1400,
+        "sampah_terolah_ton": 120.69,
+        "sampah_terolah_pct": 8.62
       },
       "wasted": {
         "name": "Sukabumi",
@@ -440,7 +446,10 @@
         "jalan_provinsi_km": 186,
         "jalan_kabkota_km": 1335,
         "polres": "POLRES CIANJUR",
-        "crime_selesai_pct_2025": 64
+        "crime_selesai_pct_2025": 64,
+        "sampah_ton_hari": 1123,
+        "sampah_terolah_ton": 57.85,
+        "sampah_terolah_pct": 5.15
       },
       "wasted": {
         "name": "Cianjur",
@@ -593,7 +602,10 @@
         "jalan_provinsi_km": 127,
         "jalan_kabkota_km": 1428,
         "polres": "POLRESTA BANDUNG",
-        "crime_selesai_pct_2025": 94
+        "crime_selesai_pct_2025": 94,
+        "sampah_ton_hari": 1820.62,
+        "sampah_terolah_ton": 44.45,
+        "sampah_terolah_pct": 2.44
       },
       "wasted": {
         "name": "Bandung",
@@ -746,7 +758,10 @@
         "jalan_provinsi_km": 295,
         "jalan_kabkota_km": 1022,
         "polres": "POLRES GARUT",
-        "crime_selesai_pct_2025": 64
+        "crime_selesai_pct_2025": 64,
+        "sampah_ton_hari": 1160.14,
+        "sampah_terolah_ton": 158.88,
+        "sampah_terolah_pct": 13.69
       },
       "wasted": {
         "name": "Garut",
@@ -899,7 +914,10 @@
         "jalan_provinsi_km": 29,
         "jalan_kabkota_km": 1098,
         "polres": "POLRES CIAMIS",
-        "crime_selesai_pct_2025": 73
+        "crime_selesai_pct_2025": 73,
+        "sampah_ton_hari": 506.53,
+        "sampah_terolah_ton": 324.55,
+        "sampah_terolah_pct": 64.07
       },
       "wasted": {
         "name": "Ciamis",
@@ -1052,7 +1070,10 @@
         "jalan_provinsi_km": 86,
         "jalan_kabkota_km": 772,
         "polres": "POLRES KUNINGAN",
-        "crime_selesai_pct_2025": 48
+        "crime_selesai_pct_2025": 48,
+        "sampah_ton_hari": 490.2,
+        "sampah_terolah_ton": 18.58,
+        "sampah_terolah_pct": 3.79
       },
       "wasted": {
         "name": "Kuningan",
@@ -1205,7 +1226,10 @@
         "jalan_provinsi_km": 72,
         "jalan_kabkota_km": 1240,
         "polres": "POLRESTA CIREBON",
-        "crime_selesai_pct_2025": 82
+        "crime_selesai_pct_2025": 82,
+        "sampah_ton_hari": 1254.86,
+        "sampah_terolah_ton": 23.6,
+        "sampah_terolah_pct": 1.88
       },
       "wasted": {
         "name": "Cirebon",
@@ -1358,7 +1382,10 @@
         "jalan_provinsi_km": 127,
         "jalan_kabkota_km": 915,
         "polres": "POLRES MAJALENGKA",
-        "crime_selesai_pct_2025": 56
+        "crime_selesai_pct_2025": 56,
+        "sampah_ton_hari": 958.7,
+        "sampah_terolah_ton": 20.4,
+        "sampah_terolah_pct": 2.13
       },
       "wasted": {
         "name": "Majalengka",
@@ -1511,7 +1538,10 @@
         "jalan_provinsi_km": 107,
         "jalan_kabkota_km": 811,
         "polres": "POLRES SUMEDANG",
-        "crime_selesai_pct_2025": 38
+        "crime_selesai_pct_2025": 38,
+        "sampah_ton_hari": 490.66,
+        "sampah_terolah_ton": 264.21,
+        "sampah_terolah_pct": 53.85
       },
       "wasted": {
         "name": "Sumedang",
@@ -1664,7 +1694,10 @@
         "jalan_provinsi_km": 158,
         "jalan_kabkota_km": 827,
         "polres": "POLRES INDRAMAYU",
-        "crime_selesai_pct_2025": 59
+        "crime_selesai_pct_2025": 59,
+        "sampah_ton_hari": 1164,
+        "sampah_terolah_ton": 625.68,
+        "sampah_terolah_pct": 53.75
       },
       "wasted": {
         "name": "Indramayu",
@@ -1817,7 +1850,10 @@
         "jalan_provinsi_km": 168,
         "jalan_kabkota_km": 1164,
         "polres": "POLRES SUBANG",
-        "crime_selesai_pct_2025": 56
+        "crime_selesai_pct_2025": 56,
+        "sampah_ton_hari": 664.95,
+        "sampah_terolah_ton": 3.3,
+        "sampah_terolah_pct": 0.5
       },
       "wasted": {
         "name": "Subang",
@@ -1970,7 +2006,10 @@
         "jalan_provinsi_km": 59,
         "jalan_kabkota_km": 776,
         "polres": "POLRES PURWAKARTA",
-        "crime_selesai_pct_2025": 35
+        "crime_selesai_pct_2025": 35,
+        "sampah_ton_hari": 183,
+        "sampah_terolah_ton": 71.1,
+        "sampah_terolah_pct": 38.85
       },
       "wasted": {
         "name": "Purwakarta",
@@ -2123,7 +2162,10 @@
         "jalan_provinsi_km": 92,
         "jalan_kabkota_km": 1798,
         "polres": "POLRES KARAWANG",
-        "crime_selesai_pct_2025": 74
+        "crime_selesai_pct_2025": 74,
+        "sampah_ton_hari": 1108.63,
+        "sampah_terolah_ton": 68.5,
+        "sampah_terolah_pct": 6.18
       },
       "wasted": {
         "name": "Karawang",
@@ -2276,7 +2318,10 @@
         "jalan_provinsi_km": 73,
         "jalan_kabkota_km": 648,
         "polres": "POLRES CIMAHI",
-        "crime_selesai_pct_2025": 64
+        "crime_selesai_pct_2025": 64,
+        "sampah_ton_hari": 690.62,
+        "sampah_terolah_ton": 381.73,
+        "sampah_terolah_pct": 55.27
       },
       "wasted": {
         "name": "Bandung Barat",
@@ -2429,7 +2474,10 @@
         "jalan_provinsi_km": 9,
         "jalan_kabkota_km": 633,
         "polres": "POLRES PANGANDARAN",
-        "crime_selesai_pct_2025": 65
+        "crime_selesai_pct_2025": 65,
+        "sampah_ton_hari": 265.9,
+        "sampah_terolah_ton": 64.7,
+        "sampah_terolah_pct": 24.33
       },
       "wasted": {
         "name": "Pangandaran",
@@ -2582,7 +2630,10 @@
         "jalan_provinsi_km": 12,
         "jalan_kabkota_km": 208,
         "polres": "POLRESTA BOGOR KOTA",
-        "crime_selesai_pct_2025": 61
+        "crime_selesai_pct_2025": 61,
+        "sampah_ton_hari": 726.86,
+        "sampah_terolah_ton": 147.92,
+        "sampah_terolah_pct": 20.35
       },
       "wasted": {
         "name": "Kota Bogor",
@@ -2735,7 +2786,10 @@
         "jalan_provinsi_km": 33,
         "jalan_kabkota_km": 118,
         "polres": "POLRES SUKABUMI KOTA",
-        "crime_selesai_pct_2025": 42
+        "crime_selesai_pct_2025": 42,
+        "sampah_ton_hari": 186,
+        "sampah_terolah_ton": 24.53,
+        "sampah_terolah_pct": 13.19
       },
       "wasted": {
         "name": "Kota Sukabumi",
@@ -2888,7 +2942,10 @@
         "jalan_provinsi_km": 39,
         "jalan_kabkota_km": 985,
         "polres": "POLRESTABES BANDUNG",
-        "crime_selesai_pct_2025": 30
+        "crime_selesai_pct_2025": 30,
+        "sampah_ton_hari": 1507.85,
+        "sampah_terolah_ton": 366,
+        "sampah_terolah_pct": 24.27
       },
       "wasted": {
         "name": "Kota Bandung",
@@ -3041,7 +3098,10 @@
         "jalan_provinsi_km": 7,
         "jalan_kabkota_km": 139,
         "polres": "POLRES CIREBON KOTA",
-        "crime_selesai_pct_2025": 78
+        "crime_selesai_pct_2025": 78,
+        "sampah_ton_hari": 218.54,
+        "sampah_terolah_ton": 23.9,
+        "sampah_terolah_pct": 10.94
       },
       "wasted": {
         "name": "Kota Cirebon",
@@ -3194,7 +3254,10 @@
         "jalan_provinsi_km": 38,
         "jalan_kabkota_km": 461,
         "polres": "POLRES TASIKMALAYA KOTA",
-        "crime_selesai_pct_2025": 63
+        "crime_selesai_pct_2025": 63,
+        "sampah_ton_hari": 334.14,
+        "sampah_terolah_ton": 53.56,
+        "sampah_terolah_pct": 16.03
       },
       "wasted": {
         "name": "Kota Tasikmalaya",
@@ -3376,6 +3439,170 @@
     "Kota Bekasi": "Data Kriminalitas Polda Jabar 2025: NA (Wilayah Polda Metro Jaya)",
     "Kota Depok": "Data Kriminalitas Polda Jabar 2025: NA (Wilayah Polda Metro Jaya)"
   },
+  "na_profiles": [
+    {
+      "name": "Tasikmalaya",
+      "reason": "Data Hotel Bintang 2025: NA",
+      "wasted": {
+        "name": "Tasikmalaya",
+        "raw_name": "Kab. Tasikmalaya",
+        "tipe": "Kabupaten",
+        "klaster_ketimpangan": "Potensi Tinggi - Kunjungan Rendah",
+        "jumlah_odtw": 110,
+        "kunjungan_wisnus": 1054865,
+        "kunjungan_wisman": 1597,
+        "total_kunjungan": 1056462,
+        "kunjungan_per_odtw": 9604.2,
+        "target_ideal_kunjungan": 5733284.28355958,
+        "wasted_kunjungan": 4676822.28355958,
+        "valuasi_aktual_rp": 1538557304460,
+        "potensi_valuasi_rp": 8349553900676.32,
+        "wasted_value_rp": 6810996596216.32
+      },
+      "jalan_total_km": 1420,
+      "jalan_negara_km": 74,
+      "jalan_provinsi_km": 115,
+      "jalan_kabkota_km": 1230,
+      "rumah_makan": 114,
+      "sampah_ton_hari": 35,
+      "sampah_terolah_pct": 25.32
+    },
+    {
+      "name": "Kota Cimahi",
+      "reason": "Data Hotel Bintang 2025: NA",
+      "wasted": {
+        "name": "Kota Cimahi",
+        "raw_name": "Kota Cimahi",
+        "tipe": "Kota",
+        "klaster_ketimpangan": "Lainnya / Berkembang",
+        "jumlah_odtw": 4,
+        "kunjungan_wisnus": 134234,
+        "kunjungan_wisman": 1239,
+        "total_kunjungan": 135473,
+        "kunjungan_per_odtw": 33868.25,
+        "target_ideal_kunjungan": 208483.064856712,
+        "wasted_kunjungan": 73010.0648567119,
+        "valuasi_aktual_rp": 197293394090,
+        "potensi_valuasi_rp": 303620141842.775,
+        "wasted_value_rp": 106326747752.775
+      },
+      "jalan_total_km": 119,
+      "jalan_negara_km": 4,
+      "jalan_provinsi_km": 9,
+      "jalan_kabkota_km": 105,
+      "rumah_makan": 197,
+      "sampah_ton_hari": 233.69,
+      "sampah_terolah_pct": 33.35
+    },
+    {
+      "name": "Kota Banjar",
+      "reason": "Data Hotel Bintang 2025: NA",
+      "wasted": {
+        "name": "Kota Banjar",
+        "raw_name": "Kota Banjar",
+        "tipe": "Kota",
+        "klaster_ketimpangan": "Lainnya / Berkembang",
+        "jumlah_odtw": 4,
+        "kunjungan_wisnus": 118303,
+        "kunjungan_wisman": 25,
+        "total_kunjungan": 118328,
+        "kunjungan_per_odtw": 29582,
+        "target_ideal_kunjungan": 208483.064856712,
+        "wasted_kunjungan": 90155.0648567119,
+        "valuasi_aktual_rp": 172324616240,
+        "potensi_valuasi_rp": 303620141842.775,
+        "wasted_value_rp": 131295525602.775
+      },
+      "jalan_total_km": 277,
+      "jalan_negara_km": 15,
+      "jalan_provinsi_km": 9,
+      "jalan_kabkota_km": 253,
+      "rumah_makan": 96,
+      "sampah_ton_hari": 83.72,
+      "sampah_terolah_pct": 24.24
+    },
+    {
+      "name": "Bekasi",
+      "reason": "Data Kriminalitas Polda Jabar 2025: NA (Wilayah Polda Metro Jaya)",
+      "wasted": {
+        "name": "Bekasi",
+        "raw_name": "Kab. Bekasi",
+        "tipe": "Kabupaten",
+        "klaster_ketimpangan": "Mapan / Unggulan",
+        "jumlah_odtw": 15,
+        "kunjungan_wisnus": 3125007,
+        "kunjungan_wisman": 56870,
+        "total_kunjungan": 3181877,
+        "kunjungan_per_odtw": 212125.133333333,
+        "target_ideal_kunjungan": 3181877,
+        "wasted_kunjungan": 0,
+        "valuasi_aktual_rp": 4633862931410,
+        "potensi_valuasi_rp": 4633862931410,
+        "wasted_value_rp": 0
+      },
+      "jalan_total_km": 1138,
+      "jalan_negara_km": 29,
+      "jalan_provinsi_km": 32,
+      "jalan_kabkota_km": 1077,
+      "rumah_makan": 868,
+      "sampah_ton_hari": 2404.34,
+      "sampah_terolah_pct": 3.42
+    },
+    {
+      "name": "Kota Bekasi",
+      "reason": "Data Kriminalitas Polda Jabar 2025: NA (Wilayah Polda Metro Jaya)",
+      "wasted": {
+        "name": "Kota Bekasi",
+        "raw_name": "Kota Bekasi",
+        "tipe": "Kota",
+        "klaster_ketimpangan": "Lainnya / Berkembang",
+        "jumlah_odtw": 3,
+        "kunjungan_wisnus": 570040,
+        "kunjungan_wisman": 0,
+        "total_kunjungan": 570040,
+        "kunjungan_per_odtw": 190013.333333333,
+        "target_ideal_kunjungan": 570040,
+        "wasted_kunjungan": 0,
+        "valuasi_aktual_rp": 830166353200,
+        "potensi_valuasi_rp": 830166353200,
+        "wasted_value_rp": 0
+      },
+      "jalan_total_km": 4712,
+      "jalan_negara_km": 14,
+      "jalan_provinsi_km": 22,
+      "jalan_kabkota_km": 4676,
+      "rumah_makan": 2477,
+      "sampah_ton_hari": 1800,
+      "sampah_terolah_pct": 16.94
+    },
+    {
+      "name": "Kota Depok",
+      "reason": "Data Kriminalitas Polda Jabar 2025: NA (Wilayah Polda Metro Jaya)",
+      "wasted": {
+        "name": "Kota Depok",
+        "raw_name": "Kota Depok",
+        "tipe": "Kota",
+        "klaster_ketimpangan": "Lainnya / Berkembang",
+        "jumlah_odtw": 19,
+        "kunjungan_wisnus": 2210574,
+        "kunjungan_wisman": 9,
+        "total_kunjungan": 2210583,
+        "kunjungan_per_odtw": 116346.473684211,
+        "target_ideal_kunjungan": 2210583,
+        "wasted_kunjungan": 0,
+        "valuasi_aktual_rp": 3219338340390,
+        "potensi_valuasi_rp": 3219338340390,
+        "wasted_value_rp": 0
+      },
+      "jalan_total_km": 2003,
+      "jalan_negara_km": 33,
+      "jalan_provinsi_km": 12,
+      "jalan_kabkota_km": 1958,
+      "rumah_makan": 1732,
+      "sampah_ton_hari": 1279,
+      "sampah_terolah_pct": 16.13
+    }
+  ],
   "model_summary": {
     "n_regions": 21,
     "n_variables": 16,

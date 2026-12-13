@@ -1,8 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { calcInfraComparison, calcMedian, calcRegionGap, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
+import { calcInfraComparison, calcMedian, fmtDec, fmtInt, fmtRpShort } from '../utils/analytics.js';
 
 const ODTW_KEY = 'Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)';
 const HOTEL_KEY = 'Jumlah Kamar yang Tersedia pada Hotel Bintang';
+const NONSTAR_KEY = 'Jumlah Kamar yang Tersedia pada Hotel Nonbintang';
 const KLINIK_KEY = 'Jumlah Klinik Pratama';
 const JALAN_KEY = 'Panjang Jalan (km)';
 const RM_KEY = 'Jumlah Rumah Makan dan Restoran';
@@ -10,33 +11,45 @@ const CRIME_KEY = 'Risiko Kriminalitas (Crime Rate)';
 
 const P2_INFRA_ITEMS = [
   { key: 'Jumlah Akomodasi yang Tersedia pada Hotel Bintang', name: 'Hotel Bintang' },
-  { key: 'Jumlah Klinik Pratama', name: 'Klinik Pratama' },
+  { key: KLINIK_KEY, name: 'Klinik Pratama' },
   { key: 'Jumlah Akomodasi yang Tersedia pada Hotel Nonbintang', name: 'Akom. Nonbintang' },
   { key: RM_KEY, name: 'Rumah Makan' },
   { key: JALAN_KEY, name: 'Panjang Jalan' },
   { key: CRIME_KEY, name: 'Crime Rate' },
   { key: 'Jumlah Rumah Sakit Umum', name: 'RS Umum' },
-  { key: 'Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)', name: 'Potensi ODTW' }
+  { key: ODTW_KEY, name: 'Potensi ODTW' }
 ];
 
-const CORR_KEYS = [
-  'Jumlah Tempat Tidur yang Tersedia pada Hotel Bintang',
-  'Jumlah Kamar yang Tersedia pada Hotel Bintang',
-  'Jumlah Akomodasi yang Tersedia pada Hotel Bintang',
-  'Jumlah Tempat Tidur yang Tersedia pada Hotel Nonbintang',
-  CRIME_KEY,
-  RM_KEY,
-  JALAN_KEY,
-  'Jumlah Potensi Obyek Daya Tarik Wisata (ODTW)'
+const RADAR_AXES = [
+  { key: HOTEL_KEY, short: 'Hotel Bintang' },
+  { key: KLINIK_KEY, short: 'Klinik Pratama' },
+  { key: NONSTAR_KEY, short: 'Hotel Nonbintang' },
+  { key: RM_KEY, short: 'Rumah Makan' },
+  { key: JALAN_KEY, short: 'Panjang Jalan' },
+  { key: ODTW_KEY, short: 'Potensi ODTW' }
 ];
+
+const BAR_METRICS = [
+  { id: 'y_total', label: 'Total Kunjungan 2025', fmt: v => `${fmtDec(v / 1e6, 2)} jt`, axisFmt: v => `${(v / 1e6).toFixed(1)}jt` },
+  { id: 'odtw', label: 'Potensi ODTW (objek)', fmt: v => `${fmtInt(v)} objek`, axisFmt: v => fmtInt(v) },
+  { id: 'hotel_kamar', label: 'Kamar Hotel Bintang', fmt: v => `${fmtInt(v)} kamar`, axisFmt: v => fmtInt(v) },
+  { id: 'rm', label: 'Rumah Makan & Restoran', fmt: v => `${fmtInt(v)} unit`, axisFmt: v => fmtInt(v) },
+  { id: 'jalan', label: 'Panjang Jalan (km)', fmt: v => `${fmtInt(v)} km`, axisFmt: v => fmtInt(v) },
+  { id: 'klinik', label: 'Klinik Pratama', fmt: v => `${fmtInt(v)} unit`, axisFmt: v => fmtInt(v) },
+  { id: 'wasted_rp', label: 'Wasted Value (Rp)', fmt: v => fmtRpShort(v), axisFmt: v => `${(v / 1e12).toFixed(1)}T` },
+  { id: 'sampah_pct', label: 'Sampah Terolah (%)', fmt: v => `${fmtDec(v, 1)}%`, axisFmt: v => `${Math.round(v)}%` }
+];
+
+const C_FILL = { 0: '#9BB099', 1: '#6D8370', 2: '#BCC9B6', 3: '#181918' };
+const CAT_COLORS = ['#2C322D', '#7B917E', '#AFC1AA', '#CED2CB'];
 
 function getParadoxInfo(r, medOdtw, medY) {
   const hiO = r.metrics[ODTW_KEY].val >= medOdtw;
   const hiY = r.y_total >= medY;
-  if (hiO && !hiY) return { code: 'hl', label: 'Banyak ODTW, Sepi Wisatawan', color: '#e11d48' };
-  if (!hiO && hiY) return { code: 'lh', label: 'Sedikit ODTW, Ramai Wisatawan', color: '#0284c7' };
-  if (hiO && hiY) return { code: 'hh', label: 'Banyak ODTW & Ramai Wisatawan', color: '#059669' };
-  return { code: 'll', label: 'ODTW & Wisatawan Rendah', color: '#cbd5e1' };
+  if (hiO && !hiY) return { code: 'hl', label: 'Banyak ODTW, Sepi Wisatawan', color: '#2C322D' };
+  if (!hiO && hiY) return { code: 'lh', label: 'Sedikit ODTW, Ramai Wisatawan', color: '#AFC1AA' };
+  if (hiO && hiY) return { code: 'hh', label: 'Banyak ODTW & Ramai Wisatawan', color: '#7B917E' };
+  return { code: 'll', label: 'Keduanya Rendah', color: '#CED2CB' };
 }
 
 function getVal(r, key) {
@@ -47,63 +60,143 @@ function getVal(r, key) {
 
 function describeCorr(r) {
   const abs = Math.abs(r);
-  if (abs >= 0.5) return 'Korelasi Kuat';
-  if (abs >= 0.3) return 'Korelasi Sedang';
-  return 'Korelasi Lemah';
+  if (abs >= 0.5) return 'Korelasi kuat';
+  if (abs >= 0.3) return 'Korelasi sedang';
+  return 'Korelasi lemah';
 }
 
-export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
+export default function Page2Explore({ data, mapPaths, onGoRecommend, onGoPolicy }) {
   const ms = data.model_summary;
   const paradoxMedOdtw = ms?.med_odtw ?? 31;
   const paradoxMedY = ms?.med_y ?? 1894233;
 
   const infraComp = useMemo(() => calcInfraComparison(data.regions, P2_INFRA_ITEMS), [data]);
   const [metricKey, setMetricKey] = useState('paradox');
-  const [rankMode, setRankMode] = useState('model');
+  const [radarRegion, setRadarRegion] = useState('Pangandaran');
+  const [radarCompare, setRadarCompare] = useState('jabar_avg');
+  const [barVar, setBarVar] = useState('y_total');
   const [scatterXKey, setScatterXKey] = useState(ODTW_KEY);
+  const [catMode, setCatMode] = useState('klaster_wasted');
   const [highlightReg, setHighlightReg] = useState(null);
   const [paradoxFilt, setParadoxFilt] = useState('ALL');
-  const [minY, setMinY] = useState(0);
-  const [minOdtw, setMinOdtw] = useState(0);
-  const [minHotel, setMinHotel] = useState(0);
-  const [minKlinik, setMinKlinik] = useState(0);
 
   const [mapTip, setMapTip] = useState(null);
+  const [radarTip, setRadarTip] = useState(null);
+  const [barTip, setBarTip] = useState(null);
   const [scatTip, setScatTip] = useState(null);
-  const [histTip, setHistTip] = useState(null);
   const [infraTip, setInfraTip] = useState(null);
+  const [catTip, setCatTip] = useState(null);
 
   const varMap = useMemo(() => Object.fromEntries(data.variables.map(v => [v.key, v])), [data]);
   const regMap = useMemo(() => Object.fromEntries(data.regions.map(r => [r.name, r])), [data]);
+  const naMap = useMemo(() => Object.fromEntries((data.na_profiles || []).map(n => [n.name, n])), [data.na_profiles]);
+
+  const all27 = useMemo(() => {
+    return (data.wasted_all_regions || []).map(w => {
+      const r = regMap[w.name];
+      const na = naMap[w.name];
+      return {
+        name: w.name,
+        tipe: w.tipe,
+        klaster: w.klaster_ketimpangan,
+        modeled: Boolean(r),
+        y_total: w.total_kunjungan,
+        odtw: w.jumlah_odtw,
+        wasted_rp: w.wasted_value_rp,
+        rm: r ? r.metrics[RM_KEY]?.val : (na?.rumah_makan ?? null),
+        jalan: r ? r.metrics[JALAN_KEY]?.val : (na?.jalan_total_km ?? null),
+        sampah_pct: r ? r.extra?.sampah_terolah_pct : (na?.sampah_terolah_pct ?? null),
+        hotel_kamar: r ? r.metrics[HOTEL_KEY]?.val : null,
+        klinik: r ? r.metrics[KLINIK_KEY]?.val : null
+      };
+    });
+  }, [data.wasted_all_regions, regMap, naMap]);
 
   const filteredRegs = useMemo(() => data.regions.filter(r =>
-    (r.y_total / 1e6) >= minY &&
-    r.metrics[ODTW_KEY].val >= minOdtw &&
-    r.metrics[HOTEL_KEY].val >= minHotel &&
-    r.metrics[KLINIK_KEY].val >= minKlinik &&
-    (paradoxFilt === 'ALL' || getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).code === paradoxFilt)
-  ), [data, minY, minOdtw, minHotel, minKlinik, paradoxFilt, paradoxMedOdtw, paradoxMedY]);
+    paradoxFilt === 'ALL' || getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).code === paradoxFilt
+  ), [data, paradoxFilt, paradoxMedOdtw, paradoxMedY]);
 
   const filteredSet = useMemo(() => new Set(filteredRegs.map(r => r.name)), [filteredRegs]);
-  const baseRegs = filteredRegs.length ? filteredRegs : data.regions;
   const activeMetKey = metricKey === 'paradox' ? 'y_total' : metricKey;
   const maxVal = useMemo(() => Math.max(...data.regions.map(r => getVal(r, activeMetKey)), 1), [data, activeMetKey]);
 
-  const sumY = filteredRegs.reduce((s, r) => s + r.y_total, 0);
-  const sumOdtw = filteredRegs.reduce((s, r) => s + r.metrics[ODTW_KEY].val, 0);
-  const avgY = filteredRegs.length ? sumY / filteredRegs.length : 0;
-  const avgHotel = filteredRegs.length ? filteredRegs.reduce((s, r) => s + r.metrics[HOTEL_KEY].val, 0) / filteredRegs.length : 0;
-
-  const toggleHl = (name) => setHighlightReg(prev => prev === name ? null : name);
-  const resetFilters = () => {
-    setMinY(0); setMinOdtw(0); setMinHotel(0); setMinKlinik(0); setParadoxFilt('ALL');
+  const toggleHl = (name) => {
+    setHighlightReg(prev => {
+      const next = prev === name ? null : name;
+      if (next && regMap[next]) setRadarRegion(next);
+      return next;
+    });
   };
 
-  // Scatter calculations
+  // --- CHART 2: Radar Plot (6 Main Drivers, percentile-normalized 0-100) ---
+  const radarData = useMemo(() => {
+    const n = data.regions.length || 1;
+    const activeRegObj = regMap[radarRegion] || data.regions[0];
+    const cmpRegObj = radarCompare !== 'jabar_avg' ? regMap[radarCompare] : null;
+
+    const getPct = (val, key) => {
+      const sorted = data.regions.map(r => r.metrics[key]?.val ?? 0).sort((a, b) => a - b);
+      const countLe = sorted.filter(v => v <= val).length;
+      return Math.round((countLe / n) * 100);
+    };
+
+    const axes = RADAR_AXES.map((ax, idx) => {
+      const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / RADAR_AXES.length;
+      const valA = activeRegObj.metrics[ax.key]?.val ?? 0;
+      const scoreA = getPct(valA, ax.key);
+
+      const jMean = varMap[ax.key]?.jabar_mean ?? 0;
+      const valB = cmpRegObj ? (cmpRegObj.metrics[ax.key]?.val ?? 0) : jMean;
+      const scoreB = getPct(valB, ax.key);
+
+      return {
+        ...ax,
+        angle,
+        valA,
+        scoreA,
+        valB,
+        scoreB,
+        corrY: varMap[ax.key]?.corr_y ?? 0
+      };
+    });
+
+    return {
+      activeName: activeRegObj.name,
+      cmpName: cmpRegObj ? cmpRegObj.name : 'Rata-rata Jabar',
+      axes
+    };
+  }, [data.regions, regMap, varMap, radarRegion, radarCompare]);
+
+  const rCx = 230, rCy = 160, rMax = 104;
+  const radarPt = (score, angle) => ({
+    x: rCx + (score / 100) * rMax * Math.cos(angle),
+    y: rCy + (score / 100) * rMax * Math.sin(angle)
+  });
+  const polyStr = (pts) => pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const ptsA = radarData.axes.map(ax => radarPt(ax.scoreA, ax.angle));
+  const ptsB = radarData.axes.map(ax => radarPt(ax.scoreB, ax.angle));
+
+  // --- CHART 3: Vertical Bar Chart (All Regions for Selected Metric) ---
+  const barChart = useMemo(() => {
+    const meta = BAR_METRICS.find(m => m.id === barVar) || BAR_METRICS[0];
+    const valid = all27
+      .filter(x => typeof x[meta.id] === 'number' && !Number.isNaN(x[meta.id]))
+      .sort((a, b) => b[meta.id] - a[meta.id]);
+    const vals = valid.map(x => x[meta.id]);
+    const avg = vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0;
+    const med = calcMedian([...vals].sort((a, b) => a - b));
+    const max = Math.max(...vals, 1) * 1.1;
+    return { meta, items: valid, avg, med, max };
+  }, [all27, barVar]);
+
+  // --- CHART 4: Scatter calculations ---
   const xMeta = varMap[scatterXKey];
   const pts = data.regions.map(r => ({
-    name: r.name, x: r.metrics[scatterXKey].val, y: r.y_total / 1e6,
-    color: r.cluster_color, cluster: r.cluster_short
+    name: r.name,
+    x: r.metrics[scatterXKey].val,
+    y: r.y_total / 1e6,
+    color: C_FILL[r.cluster] || '#8E9B92',
+    cluster: r.cluster_short
   }));
   const xs = [...pts].map(p => p.x).sort((a, b) => a - b);
   const ys = [...pts].map(p => p.y).sort((a, b) => a - b);
@@ -112,333 +205,657 @@ export default function Page2Explore({ data, mapPaths, onGoRecommend }) {
   const xMax = Math.max(...xs) * 1.08 || 10;
   const yMax = Math.max(...ys) * 1.08 || 8;
   const pad = { l: 54, r: 22, t: 22, b: 42 };
-  const pW = 560 - pad.l - pad.r, pH = 355 - pad.t - pad.b;
+  const pW = 560 - pad.l - pad.r, pH = 340 - pad.t - pad.b;
   const sx = x => pad.l + (x / xMax) * pW;
   const sy = y => pad.t + pH - (y / yMax) * pH;
 
-  // Top 8 Wasted Potential (Model Gap vs Wasted Value Rp)
-  const wastedList = useMemo(() => {
-    if (rankMode === 'wasted' && data.wasted_all_regions?.length) {
-      return data.wasted_all_regions
-        .filter(w => w.wasted_value_rp > 0)
-        .map(w => ({ name: w.name, gap: w.wasted_value_rp, modeled: Boolean(regMap[w.name]) }))
-        .sort((a, b) => b.gap - a.gap)
-        .slice(0, 8);
+  // --- CHART 6: Categorical Donut & 100% Stacked Comparison ---
+  const catData = useMemo(() => {
+    let groups = [];
+    if (catMode === 'klaster_wasted') {
+      const order = ['Potensi Tinggi - Kunjungan Rendah', 'Lainnya / Berkembang', 'Mapan / Unggulan'];
+      const labels = {
+        'Potensi Tinggi - Kunjungan Rendah': 'Potensi Tinggi, Kunjungan Rendah',
+        'Lainnya / Berkembang': 'Lainnya / Berkembang',
+        'Mapan / Unggulan': 'Mapan / Unggulan'
+      };
+      groups = order.map((k, idx) => {
+        const mem = all27.filter(x => x.klaster === k);
+        return {
+          label: labels[k],
+          color: CAT_COLORS[idx],
+          count: mem.length,
+          visits: mem.reduce((s, x) => s + x.y_total, 0),
+          wasted: mem.reduce((s, x) => s + x.wasted_rp, 0)
+        };
+      });
+    } else if (catMode === 'tipe') {
+      groups = ['Kabupaten', 'Kota'].map((t, idx) => {
+        const mem = all27.filter(x => x.tipe === t);
+        return {
+          label: `Wilayah ${t}`,
+          color: CAT_COLORS[idx],
+          count: mem.length,
+          visits: mem.reduce((s, x) => s + x.y_total, 0),
+          wasted: mem.reduce((s, x) => s + x.wasted_rp, 0)
+        };
+      });
+    } else {
+      const order = [
+        { code: 'hl', label: 'Banyak ODTW, Sepi' },
+        { code: 'hh', label: 'Keduanya Tinggi' },
+        { code: 'lh', label: 'Sedikit ODTW, Ramai' },
+        { code: 'll', label: 'Keduanya Rendah' }
+      ];
+      groups = order.map((o, idx) => {
+        const mem = data.regions.filter(r => getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).code === o.code);
+        return {
+          label: o.label,
+          color: CAT_COLORS[idx],
+          count: mem.length,
+          visits: mem.reduce((s, r) => s + r.y_total, 0),
+          wasted: mem.reduce((s, r) => s + (r.wasted?.wasted_value_rp ?? 0), 0)
+        };
+      });
     }
-    return baseRegs.map(r => {
-      const gap = calcRegionGap(r, ms);
-      return { name: r.name, gap, modeled: true };
-    }).sort((a, b) => b.gap - a.gap).slice(0, 8);
-  }, [rankMode, baseRegs, data.wasted_all_regions, regMap, ms]);
-  const maxGap = Math.max(...wastedList.map(w => w.gap), 1);
+    const totCount = groups.reduce((s, g) => s + g.count, 0) || 1;
+    const totVisits = groups.reduce((s, g) => s + g.visits, 0) || 1;
+    const totWasted = groups.reduce((s, g) => s + g.wasted, 0) || 1;
+    return { groups, totCount, totVisits, totWasted };
+  }, [catMode, all27, data.regions, paradoxMedOdtw, paradoxMedY]);
 
-  // Histogram
-  const bins = 6;
-  const binSize = maxVal / bins;
-  const binData = Array.from({ length: bins }, (_, b) => {
-    const lo = b * binSize, hi = (b + 1) * binSize;
-    const mem = baseRegs.filter(r => {
-      const v = getVal(r, activeMetKey);
-      return b === bins - 1 ? (v >= lo && v <= hi) : (v >= lo && v < hi);
-    });
-    return { lo, hi, count: mem.length, names: mem.map(m => m.name) };
-  });
-  const maxBin = Math.max(...binData.map(b => b.count), 1);
-  const valsAll = baseRegs.map(r => getVal(r, activeMetKey)).sort((a, b) => a - b);
-  const meanV = valsAll.reduce((a, b) => a + b, 0) / valsAll.length;
-  const medV = calcMedian(valsAll);
-  const fStat = v => {
-    if (activeMetKey === 'y_total') return `${(v / 1e6).toFixed(2).replace('.', ',')} jt`;
-    if (activeMetKey === 'wasted_value_rp') return fmtRpShort(v);
-    return fmtInt(v);
-  };
-  const odtwCorr = varMap[ODTW_KEY]?.corr_y ?? 0.25;
+  const odtwCorr = varMap[ODTW_KEY]?.corr_y ?? 0.22;
 
   return (
     <section>
       <div className="action-banner">
-        <span className="action-step">02 &bull; Pembuktian Data</span>
-        <div className="action-title-txt">
-          Korelasi ODTW terhadap kunjungan lemah (r = {odtwCorr >= 0 ? '+' : ''}{odtwCorr.toFixed(2).replace('.', ',')}); Hotel Bintang adalah penggerak utama yang signifikan secara statistik ({data.regions.length} Kab/Kota).
+        <div className="action-banner-left">
+          <span className="action-step">02 | Bukti Data</span>
+          <div className="action-title-txt">
+            Potensi wisata saja belum cukup. Jumlah objek wisata berkorelasi lemah dengan kunjungan (r = +{odtwCorr.toFixed(2).replace('.', ',')}), sementara kesiapan hotel, layanan kesehatan, dan kuliner menunjukkan keterkaitan jauh lebih kuat dengan daya tarik destinasi.
+          </div>
         </div>
       </div>
 
-      <div className="p2-layout">
-        <aside className="p2-sidebar">
-          <div className="p2-side-panel">
-            <div className="p2-side-title">Filter Kategori Paradoks</div>
-            <div className="city-chips">
-              {[
-                { id: 'ALL', label: 'Semua' },
-                { id: 'hl', label: 'ODTW Tinggi, Sepi' },
-                { id: 'lh', label: 'ODTW Sedikit, Ramai' },
-                { id: 'hh', label: 'Keduanya Tinggi' },
-                { id: 'll', label: 'Keduanya Rendah' }
-              ].map(o => (
-                <button key={o.id} type="button" className={`city-chip ${paradoxFilt === o.id ? 'selected' : ''}`} onClick={() => setParadoxFilt(o.id)}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="p2-side-panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="p2-side-title">Filter Ambang Batas</span>
-              <span style={{ fontSize: '0.7rem', fontWeight: 800, color: 'var(--accent)' }}>{filteredRegs.length} / {data.regions.length}</span>
-            </div>
-            <div className="p2-slider-grp">
-              <div className="p2-slider-hdr"><span>Min. Wisatawan</span><span className="p2-slider-val">{minY.toString().replace('.', ',')} jt</span></div>
-              <input className="p2-range" type="range" min="0" max="7" step="0.5" value={minY} onChange={e => setMinY(parseFloat(e.target.value))} />
-            </div>
-            <div className="p2-slider-grp">
-              <div className="p2-slider-hdr"><span>Min. Potensi ODTW</span><span className="p2-slider-val">{minOdtw} objek</span></div>
-              <input className="p2-range" type="range" min="0" max="220" step="10" value={minOdtw} onChange={e => setMinOdtw(parseInt(e.target.value, 10))} />
-            </div>
-            <div className="p2-slider-grp">
-              <div className="p2-slider-hdr"><span>Min. Kamar Hotel Bintang</span><span className="p2-slider-val">{fmtInt(minHotel)} kamar</span></div>
-              <input className="p2-range" type="range" min="0" max="8000" step="500" value={minHotel} onChange={e => setMinHotel(parseInt(e.target.value, 10))} />
-            </div>
-            <div className="p2-slider-grp">
-              <div className="p2-slider-hdr"><span>Min. Klinik Pratama</span><span className="p2-slider-val">{fmtInt(minKlinik)} unit</span></div>
-              <input className="p2-range" type="range" min="0" max="450" step="25" value={minKlinik} onChange={e => setMinKlinik(parseInt(e.target.value, 10))} />
-            </div>
-            <button type="button" className="btn-pill" onClick={resetFilters} style={{ width: '100%', padding: '6px 10px', fontSize: '0.73rem' }}>
-              Reset Semua Filter
-            </button>
-          </div>
-
-          <div className="p2-side-panel">
-            <div className="p2-side-title">Ringkasan Daerah Tersaring</div>
-            <div className="p2-paradox-mini">
-              <div className="p2-pm-box"><div className="p2-pm-num" style={{ color: 'var(--accent)' }}>{(sumY / 1e6).toFixed(1).replace('.', ',')} jt</div><div className="p2-pm-lbl">Total Wisatawan</div></div>
-              <div className="p2-pm-box"><div className="p2-pm-num">{fmtInt(sumOdtw)}</div><div className="p2-pm-lbl">Total ODTW</div></div>
-              <div className="p2-pm-box"><div className="p2-pm-num">{(avgY / 1e6).toFixed(2).replace('.', ',')} jt</div><div className="p2-pm-lbl">Rata-rata Wisatawan</div></div>
-              <div className="p2-pm-box"><div className="p2-pm-num">{fmtInt(avgHotel)}</div><div className="p2-pm-lbl">Rata-rata Kmr Bintang</div></div>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6, marginTop: 2 }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'var(--text-muted)' }}>
-                {highlightReg ? <>Sorot: <strong style={{ color: 'var(--accent)' }}>{highlightReg}</strong></> : 'Klik daerah di peta/grafik untuk sorot'}
-              </span>
-              {highlightReg && <button type="button" className="btn-pill" onClick={() => setHighlightReg(null)} style={{ padding: '4px 8px', fontSize: '0.68rem' }}>Reset</button>}
-            </div>
-            {highlightReg && (
-              <button type="button" className="p2-rec-btn" onClick={() => onGoRecommend(highlightReg)}>
-                Lihat Rekomendasi {highlightReg} &rarr;
+      {/* Unified Page-Level Control Bar */}
+      <div className="p2-control-bar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)' }}>Saring Pola Daerah:</span>
+          <div className="city-chips">
+            {[
+              { id: 'ALL', label: `Semua (${data.regions.length})` },
+              { id: 'hl', label: 'Banyak ODTW, Sepi' },
+              { id: 'lh', label: 'Sedikit ODTW, Ramai' },
+              { id: 'hh', label: 'Keduanya Tinggi' },
+              { id: 'll', label: 'Keduanya Rendah' }
+            ].map(o => (
+              <button
+                key={o.id}
+                type="button"
+                className={`city-chip ${paradoxFilt === o.id ? 'selected' : ''}`}
+                onClick={() => setParadoxFilt(o.id)}
+              >
+                {o.label}
               </button>
+            ))}
+          </div>
+        </div>
+
+        {highlightReg && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              Terpilih: <strong style={{ color: 'var(--text)' }}>{highlightReg}</strong>
+            </span>
+            <button type="button" className="btn-primary" style={{ padding: '6px 12px', fontSize: '0.76rem' }} onClick={() => onGoPolicy(highlightReg)}>
+              Aksi Pemerintah &rarr;
+            </button>
+            <button type="button" className="btn-secondary" style={{ padding: '6px 10px', fontSize: '0.76rem' }} onClick={() => onGoRecommend(highlightReg)}>
+              Detail IPA
+            </button>
+            <button type="button" className="btn-pill" onClick={() => setHighlightReg(null)}>Reset</button>
+          </div>
+        )}
+      </div>
+
+      {/* BARIS 1: Peta Frameless + Radar Plot 6 Variabel Utama */}
+      <div className="p2-grid-2">
+        {/* 1. Peta Paradoks (Frameless) */}
+        <div className="card card-frameless-map">
+          <div className="card-header" style={{ flexWrap: 'wrap' }}>
+            <div>
+              <div className="card-title">Sebaran Spasial Jawa Barat</div>
+              <div className="card-sub">
+                {metricKey === 'paradox' ? 'Gelap (Charcoal) = Banyak objek wisata, namun kunjungan masih rendah' : 'Gradasi nilai indikator tahun 2025'}
+              </div>
+            </div>
+            <select className="select-clean" value={metricKey} onChange={e => setMetricKey(e.target.value)} aria-label="Metrik peta">
+              <option value="paradox">Paradoks ODTW vs Wisatawan</option>
+              <option value="y_total">Total Pengunjung 2025</option>
+              <option value="wasted_value_rp">Wasted Value (Rp)</option>
+              <option value={ODTW_KEY}>Jumlah ODTW</option>
+              <option value={HOTEL_KEY}>Kamar Hotel Bintang</option>
+              <option value={KLINIK_KEY}>Klinik Pratama</option>
+              <option value={RM_KEY}>Rumah Makan &amp; Restoran</option>
+              <option value={JALAN_KEY}>Panjang Jalan (km)</option>
+              <option value={CRIME_KEY}>Risiko Kriminalitas</option>
+            </select>
+          </div>
+
+          <div className="map-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Pilih wilayah pada peta untuk melihat profil radar dan sorotan datanya.</span>
+          </div>
+
+          <div className="map-wrap" onMouseLeave={() => setMapTip(null)}>
+            <svg viewBox="0 0 800 560" style={{ width: '100%', maxHeight: 265, display: 'block' }}>
+              {mapPaths.map(mp => {
+                const r = regMap[mp.name];
+                if (!r) return <path key={mp.name} className="map-region na-region" d={mp.d} onMouseEnter={() => setMapTip({ name: mp.name, info: data.na_reasons?.[mp.name] || 'Data NA' })} />;
+                let fill;
+                if (metricKey === 'paradox') {
+                  fill = getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).color;
+                } else {
+                  const t = Math.pow(getVal(r, activeMetKey) / maxVal, 0.55);
+                  fill = `rgb(${Math.round(216 - t * 122)},${Math.round(224 - t * 109)},${Math.round(212 - t * 113)})`;
+                }
+                const isSel = highlightReg === r.name;
+                const isDim = (!filteredSet.has(r.name)) || (highlightReg && highlightReg !== r.name);
+                return (
+                  <path
+                    key={mp.name}
+                    className={`map-region clickable ${isSel ? 'selected' : ''} ${isDim ? 'dimmed' : ''}`}
+                    d={mp.d}
+                    fill={fill}
+                    onClick={() => toggleHl(r.name)}
+                    onMouseEnter={() => setMapTip({ name: r.name, info: metricKey === 'paradox' ? getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).label : activeMetKey === 'wasted_value_rp' ? fmtRpShort(getVal(r, activeMetKey)) : `${fmtInt(getVal(r, activeMetKey))}` })}
+                  />
+                );
+              })}
+              {mapPaths.filter(mp => !mp.name.startsWith('Kota ')).map(mp => (
+                <text key={`lbl-${mp.name}`} className="map-label" x={mp.cx} y={mp.cy}>{mp.name}</text>
+              ))}
+            </svg>
+            {mapTip && <div className="tooltip" style={{ left: 10, top: 10 }}><strong>{mapTip.name}</strong><br />{mapTip.info}</div>}
+          </div>
+          {metricKey === 'paradox' && (
+            <div className="map-legend">
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#2C322D' }} />Banyak ODTW, Sepi</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#AFC1AA' }} />Sedikit ODTW, Ramai</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#7B917E' }} />Keduanya Tinggi</span>
+              <span className="legend-item"><span className="legend-swatch" style={{ background: '#DCDFD9' }} />Data NA</span>
+            </div>
+          )}
+        </div>
+
+        {/* 2. Radar Plot 6 Variabel Utama Berpengaruh */}
+        <div className="card">
+          <div className="card-header" style={{ flexWrap: 'wrap', gap: 8 }}>
+            <div>
+              <div className="card-title">Radar Profil 6 Variabel Utama</div>
+              <div className="card-sub">
+                Skor persentil (0&ndash;100) dari 21 Kab/Kota: <strong>{radarData.activeName}</strong> vs <strong>{radarData.cmpName}</strong>
+              </div>
+            </div>
+            <div className="p2-radar-controls">
+              <select className="select-clean" value={radarRegion} onChange={e => setRadarRegion(e.target.value)} aria-label="Pilih daerah radar">
+                {data.regions.map(r => <option key={r.name} value={r.name}>{r.name}</option>)}
+              </select>
+              <select className="select-clean" value={radarCompare} onChange={e => setRadarCompare(e.target.value)} aria-label="Pembanding radar">
+                <option value="jabar_avg">vs Rata-rata Jabar</option>
+                {data.regions.map(r => <option key={r.name} value={r.name}>vs {r.name}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div className="svg-wrap" onMouseLeave={() => setRadarTip(null)}>
+            <svg viewBox="0 0 460 320" style={{ width: '100%', maxHeight: 265, display: 'block' }}>
+              {/* Concentric hexagonal rings */}
+              {[25, 50, 75, 100].map(lvl => {
+                const ringPts = radarData.axes.map(ax => radarPt(lvl, ax.angle));
+                return (
+                  <polygon
+                    key={lvl}
+                    points={polyStr(ringPts)}
+                    fill="none"
+                    stroke="rgba(24, 25, 24, 0.12)"
+                    strokeWidth={lvl === 50 ? '1.2' : '0.9'}
+                    strokeDasharray={lvl === 50 ? '3 3' : undefined}
+                  />
+                );
+              })}
+
+              {/* Axis spokes & labels */}
+              {radarData.axes.map(ax => {
+                const outer = radarPt(100, ax.angle);
+                const lblPt = radarPt(122, ax.angle);
+                const anchor = Math.abs(Math.cos(ax.angle)) < 0.2 ? 'middle' : (Math.cos(ax.angle) > 0 ? 'start' : 'end');
+                return (
+                  <g key={ax.key}>
+                    <line x1={rCx} y1={rCy} x2={outer.x} y2={outer.y} stroke="rgba(24, 25, 24, 0.12)" strokeWidth="1" />
+                    <text
+                      x={lblPt.x}
+                      y={lblPt.y + 3}
+                      textAnchor={anchor}
+                      fontSize="11"
+                      fontWeight="600"
+                      fill="#181918"
+                    >
+                      {ax.short}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Polygons & Vertices */}
+              <g key={`${radarRegion}-${radarCompare}`}>
+                {/* Comparison Polygon */}
+                <polygon
+                  className="p2-radar-poly"
+                  points={polyStr(ptsB)}
+                  fill="rgba(123, 145, 126, 0.18)"
+                  stroke="#7B917E"
+                  strokeWidth="1.8"
+                  strokeDasharray="5 3"
+                />
+
+                {/* Active Region Polygon */}
+                <polygon
+                  className="p2-radar-poly"
+                  points={polyStr(ptsA)}
+                  fill="rgba(44, 50, 45, 0.24)"
+                  stroke="#181918"
+                  strokeWidth="2.2"
+                />
+
+                {/* Interactive Vertices */}
+                {radarData.axes.map((ax, i) => (
+                  <circle
+                    key={ax.key}
+                    className="chart-dot"
+                    cx={ptsA[i].x}
+                    cy={ptsA[i].y}
+                    r="5"
+                    fill="#181918"
+                    stroke="#FFFFFF"
+                    strokeWidth="1.8"
+                    style={{ cursor: 'pointer', animationDelay: `${i * 35}ms` }}
+                    onMouseEnter={() => setRadarTip(ax)}
+                  />
+                ))}
+              </g>
+
+              {/* Legend */}
+              <line x1={18} y1={305} x2={34} y2={305} stroke="#181918" strokeWidth="2.5" />
+              <text x={39} y={308} fontSize="10.5" fontWeight="600" fill="#181918">{radarData.activeName}</text>
+              <line x1={168} y1={305} x2={184} y2={305} stroke="#7B917E" strokeWidth="2" strokeDasharray="4 2" />
+              <text x={189} y={308} fontSize="10.5" fontWeight="500" fill="#5A5F5B">{radarData.cmpName}</text>
+            </svg>
+            {radarTip && (
+              <div className="tooltip" style={{ left: 10, top: 10 }}>
+                <strong>{radarTip.short}</strong> (r = +{radarTip.corrY.toFixed(2).replace('.', ',')})<br />
+                {radarData.activeName}: <strong>{fmtInt(radarTip.valA)}</strong> (Persentil {radarTip.scoreA}/100)<br />
+                {radarData.cmpName}: <strong>{fmtInt(Math.round(radarTip.valB))}</strong> (Persentil {radarTip.scoreB}/100)
+              </div>
             )}
           </div>
-        </aside>
+        </div>
+      </div>
 
-        <div>
-          <div className="p2-grid-3">
-            {/* Map */}
-            <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
-                <div>
-                  <div className="card-title">Peta Paradoks ODTW</div>
-                  <div className="card-sub">{metricKey === 'paradox' ? 'Merah = Banyak ODTW tapi sepi' : 'Gradasi nilai terpilih'}</div>
-                </div>
-                <select className="select-clean" value={metricKey} onChange={e => setMetricKey(e.target.value)} style={{ fontSize: '0.72rem', padding: '4px 8px', maxWidth: 165 }}>
-                  <option value="paradox">Paradoks ODTW vs Wisatawan</option>
-                  <option value="y_total">Total Pengunjung 2025</option>
-                  <option value="wasted_value_rp">Wasted Value (Rp)</option>
-                  <option value={ODTW_KEY}>Potensi ODTW</option>
-                  <option value={HOTEL_KEY}>Kamar Hotel Bintang</option>
-                  <option value={KLINIK_KEY}>Klinik Pratama</option>
-                  <option value={RM_KEY}>Rumah Makan &amp; Restoran</option>
-                  <option value={JALAN_KEY}>Panjang Jalan (km)</option>
-                  <option value={CRIME_KEY}>Risiko Kriminalitas</option>
-                </select>
-              </div>
-              <div className="map-wrap" style={{ padding: 4 }} onMouseLeave={() => setMapTip(null)}>
-                <svg viewBox="0 0 800 560" style={{ width: '100%', maxHeight: 178, display: 'block' }}>
-                  {mapPaths.map(mp => {
-                    const r = regMap[mp.name];
-                    if (!r) return <path key={mp.name} className="map-region na-region" d={mp.d} onMouseEnter={() => setMapTip({ name: mp.name, info: data.na_reasons?.[mp.name] || 'Data NA' })} />;
-                    let fill;
-                    if (metricKey === 'paradox') {
-                      fill = getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).color;
-                    } else {
-                      const t = Math.pow(getVal(r, activeMetKey) / maxVal, 0.55);
-                      fill = `rgb(${Math.round(255 - t * 23)},${Math.round(237 - t * 155)},${Math.round(230 - t * 185)})`;
-                    }
-                    const isSel = highlightReg === r.name;
-                    const isDim = (!filteredSet.has(r.name)) || (highlightReg && highlightReg !== r.name);
-                    return (
-                      <path
-                        key={mp.name}
-                        className={`map-region clickable ${isSel ? 'selected' : ''} ${isDim ? 'dimmed' : ''}`}
-                        d={mp.d}
-                        fill={fill}
-                        onClick={() => toggleHl(r.name)}
-                        onMouseEnter={() => setMapTip({ name: r.name, info: metricKey === 'paradox' ? getParadoxInfo(r, paradoxMedOdtw, paradoxMedY).label : activeMetKey === 'wasted_value_rp' ? fmtRpShort(getVal(r, activeMetKey)) : `${fmtInt(getVal(r, activeMetKey))}` })}
-                      />
-                    );
-                  })}
-                  {mapPaths.filter(mp => !mp.name.startsWith('Kota ')).map(mp => (
-                    <text key={`lbl-${mp.name}`} className="map-label" x={mp.cx} y={mp.cy}>{mp.name}</text>
-                  ))}
-                </svg>
-                {mapTip && <div className="tooltip" style={{ left: 10, top: 10 }}><strong>{mapTip.name}</strong><br />{mapTip.info}</div>}
-              </div>
-            </div>
-
-            {/* Scatter */}
-            <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ flexWrap: 'wrap', gap: 6, marginBottom: 6 }}>
-                <div>
-                  <div className="card-title">Hubungan Fasilitas vs Wisatawan</div>
-                  <div className="card-sub">{describeCorr(xMeta.corr_y)} (r = {xMeta.corr_y >= 0 ? '+' : ''}{xMeta.corr_y.toFixed(2).replace('.', ',')}) &bull; Garis = Median</div>
-                </div>
-                <select className="select-clean" value={scatterXKey} onChange={e => setScatterXKey(e.target.value)} style={{ fontSize: '0.72rem', padding: '4px 8px', maxWidth: 155 }}>
-                  {data.variables.map(v => <option key={v.key} value={v.key}>X: {v.label}</option>)}
-                </select>
-              </div>
-              <div className="svg-wrap" style={{ padding: 4 }} onMouseLeave={() => setScatTip(null)}>
-                <svg viewBox="0 0 560 355" style={{ width: '100%', maxHeight: 178, display: 'block' }}>
-                  <rect x={sx(medX)} y={sy(medY)} width={pad.l + pW - sx(medX)} height={pad.t + pH - sy(medY)} fill="#fff1f2" opacity="0.65" />
-                  <rect x={pad.l} y={pad.t} width={sx(medX) - pad.l} height={sy(medY) - pad.t} fill="#f0f9ff" opacity="0.65" />
-                  <line x1={sx(medX)} y1={pad.t} x2={sx(medX)} y2={pad.t + pH} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth="1.2" />
-                  <line x1={pad.l} y1={sy(medY)} x2={pad.l + pW} y2={sy(medY)} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth="1.2" />
-                  <text x={pad.l + pW / 2} y={347} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569">{xMeta.label}</text>
-                  <text x={14} y={pad.t + pH / 2} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#475569" transform={`rotate(-90 14 ${pad.t + pH / 2})`}>Total Pengunjung 2025 (Juta)</text>
-                  {pts.map(pt => {
-                    const isHl = highlightReg === pt.name;
-                    const op = !filteredSet.has(pt.name) ? 0.15 : (highlightReg && !isHl) ? 0.28 : 1;
-                    return (
-                      <circle
-                        key={pt.name} cx={sx(pt.x)} cy={sy(pt.y)} r={isHl ? 8.5 : 5.8}
-                        fill={pt.color} stroke={isHl ? '#18181b' : '#ffffff'} strokeWidth={isHl ? 2.5 : 1.5}
-                        opacity={op} style={{ cursor: 'pointer' }}
-                        onClick={() => toggleHl(pt.name)}
-                        onMouseEnter={() => setScatTip(pt)}
-                      />
-                    );
-                  })}
-                </svg>
-                {scatTip && <div className="tooltip" style={{ left: 10, top: 10 }}><strong>{scatTip.name}</strong> ({scatTip.cluster})<br />{xMeta.label}: <strong>{fmtInt(scatTip.x)}</strong><br />Wisatawan: <strong>{scatTip.y.toFixed(2).replace('.', ',')} jt</strong></div>}
-              </div>
-            </div>
-
-            {/* Top 8 Wasted Potential */}
-            <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ marginBottom: 6, flexWrap: 'wrap', gap: 4 }}>
-                <div>
-                  <div className="card-title">Top 8 Potensi Belum Tergarap</div>
-                  <div className="card-sub">{rankMode === 'wasted' ? 'Wasted Value ODTW (27 Kab/Kota)' : 'Selisih potensi model vs realisasi'}</div>
-                </div>
-                <div style={{ display: 'inline-flex', gap: 4 }}>
-                  <button type="button" className={`btn-pill ${rankMode === 'model' ? 'active' : ''}`} style={{ padding: '3px 8px', fontSize: '0.67rem' }} onClick={() => setRankMode('model')}>Model (Jt)</button>
-                  <button type="button" className={`btn-pill ${rankMode === 'wasted' ? 'active' : ''}`} style={{ padding: '3px 8px', fontSize: '0.67rem' }} onClick={() => setRankMode('wasted')}>Wasted (Rp)</button>
-                </div>
-              </div>
-              <div className="p2-bars-compact">
-                {wastedList.map((item, idx) => (
-                  <div
-                    key={item.name}
-                    className={`p2-rank-row ${highlightReg === item.name ? 'active' : ''}`}
-                    style={!item.modeled ? { opacity: 0.72, cursor: 'default' } : undefined}
-                    onClick={() => item.modeled && toggleHl(item.name)}
-                    title={!item.modeled ? 'Wilayah NA pada model PCR 21 daerah' : undefined}
-                  >
-                    <span className="p2-rank-name">{idx + 1}. {item.name}{!item.modeled ? ' (NA)' : ''}</span>
-                    <div className="p2-bar-track"><div className="p2-bar-fill sig" style={{ width: `${Math.max(4, (item.gap / maxGap) * 100)}%` }} /></div>
-                    <span className="p2-rank-val">{rankMode === 'wasted' ? fmtRpShort(item.gap) : `+${(item.gap / 1e6).toFixed(2).replace('.', ',')} jt`}</span>
-                  </div>
-                ))}
-              </div>
+      {/* BARIS 2: Vertical Bar Chart Distribusi Seluruh Kab/Kota */}
+      <div className="card p2-full-card">
+        <div className="card-header" style={{ flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <div className="card-title">Distribusi Antar Daerah: {barChart.meta.label}</div>
+            <div className="card-sub">
+              Cakupan {barChart.items.length} Kab/Kota | Rata-rata: <strong>{barChart.meta.fmt(barChart.avg)}</strong> | Median: <strong>{barChart.meta.fmt(barChart.med)}</strong>
             </div>
           </div>
+          <select className="select-clean" value={barVar} onChange={e => setBarVar(e.target.value)} aria-label="Pilih variabel grafik batang">
+            {BAR_METRICS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
+          </select>
+        </div>
 
-          <div className="p2-grid-3" style={{ marginBottom: 0 }}>
-            {/* Histogram */}
-            <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ marginBottom: 6 }}>
-                <div>
-                  <div className="card-title">Sebaran &amp; Ketimpangan</div>
-                  <div className="card-sub">Distribusi daerah berdasarkan metrik peta</div>
-                </div>
-              </div>
-              <div className="svg-wrap" style={{ padding: 4 }} onMouseLeave={() => setHistTip(null)}>
-                <svg viewBox="0 0 520 210" style={{ width: '100%', maxHeight: 112, display: 'block' }}>
-                  {binData.map((b, i) => {
-                    const hPad = { l: 30, r: 16, t: 20, b: 30 };
-                    const hpW = 520 - hPad.l - hPad.r, hpH = 210 - hPad.t - hPad.b;
-                    const barW = hpW / bins, bh = (b.count / maxBin) * hpH;
-                    const bx = hPad.l + i * barW + 6, by = hPad.t + hpH - bh, bw = barW - 12;
+        <div className="svg-wrap" onMouseLeave={() => setBarTip(null)}>
+          <svg viewBox="0 0 960 285" style={{ width: '100%', maxHeight: 280, display: 'block' }}>
+            {(() => {
+              const bPad = { l: 58, r: 20, t: 20, b: 84 };
+              const bwTotal = 960 - bPad.l - bPad.r;
+              const bhTotal = 285 - bPad.t - bPad.b;
+              const n = barChart.items.length || 1;
+              const step = bwTotal / n;
+              const barW = Math.max(10, step - 7);
+              const avgY = bPad.t + bhTotal - (barChart.avg / barChart.max) * bhTotal;
+
+              return (
+                <>
+                  {/* Horizontal grid ticks */}
+                  {[0.25, 0.5, 0.75, 1].map(frac => {
+                    const gy = bPad.t + bhTotal - frac * bhTotal;
                     return (
-                      <g key={i} onMouseEnter={() => setHistTip(b)} style={{ cursor: 'pointer' }}>
-                        <rect x={bx} y={by} width={bw} height={Math.max(4, bh)} rx="6" fill={i === 0 ? '#18181b' : '#f25c3b'} opacity="0.85" />
-                        <text x={bx + bw / 2} y={by - 5} textAnchor="middle" fontSize="10" fontWeight="800" fill="#18181b">{b.count}</text>
-                        <text x={bx + bw / 2} y={hPad.t + hpH + 14} textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#71717a">
-                          {activeMetKey === 'y_total' ? `${(b.lo / 1e6).toFixed(1)}jt` : activeMetKey === 'wasted_value_rp' ? `${(b.lo / 1e12).toFixed(1)}T` : fmtInt(b.lo)}
+                      <g key={frac}>
+                        <line x1={bPad.l} y1={gy} x2={bPad.l + bwTotal} y2={gy} stroke="rgba(24,25,24,0.08)" strokeWidth="1" />
+                        <text x={bPad.l - 8} y={gy + 3} textAnchor="end" fontSize="9.5" fill="#5A5F5B">
+                          {barChart.meta.axisFmt(barChart.max * frac)}
                         </text>
                       </g>
                     );
                   })}
-                </svg>
-                {histTip && <div className="tooltip" style={{ left: 10, top: 8 }}><strong>{histTip.count} daerah:</strong> {histTip.names.join(', ') || '-'}</div>}
-              </div>
-              <div className="p2-stat-pills">
-                <div className="p2-stat-pill"><div className="p2-stat-pill-lbl">Min</div><div className="p2-stat-pill-val">{fStat(valsAll[0])}</div></div>
-                <div className="p2-stat-pill"><div className="p2-stat-pill-lbl">Median</div><div className="p2-stat-pill-val">{fStat(medV)}</div></div>
-                <div className="p2-stat-pill"><div className="p2-stat-pill-lbl">Rata-rata</div><div className="p2-stat-pill-val">{fStat(meanV)}</div></div>
-                <div className="p2-stat-pill"><div className="p2-stat-pill-lbl">Maks</div><div className="p2-stat-pill-val">{fStat(valsAll[valsAll.length - 1])}</div></div>
+
+                  {/* Bars */}
+                  <g key={barVar}>
+                    {barChart.items.map((item, idx) => {
+                      const val = item[barChart.meta.id];
+                      const bh = Math.max(3, (val / barChart.max) * bhTotal);
+                      const bx = bPad.l + idx * step + (step - barW) / 2;
+                      const by = bPad.t + bhTotal - bh;
+                      const isHl = highlightReg === item.name;
+                      const isDim = (item.modeled && !filteredSet.has(item.name)) || (highlightReg && !isHl);
+                      const fill = isHl ? '#181918' : (val >= barChart.avg ? '#5E7363' : '#AFC1AA');
+
+                      return (
+                        <g
+                          key={item.name}
+                          style={{ cursor: item.modeled ? 'pointer' : 'default' }}
+                          opacity={isDim ? 0.28 : 1}
+                          onClick={() => item.modeled && toggleHl(item.name)}
+                          onMouseEnter={() => setBarTip({ item, val })}
+                        >
+                          <rect
+                            className="p2-bar-rect"
+                            x={bx}
+                            y={by}
+                            width={barW}
+                            height={bh}
+                            rx="4"
+                            fill={fill}
+                            style={{ animationDelay: `${idx * 18}ms` }}
+                          />
+                          <text
+                            x={bx + barW / 2}
+                            y={bPad.t + bhTotal + 11}
+                            textAnchor="end"
+                            fontSize="9.5"
+                            fontWeight={isHl ? '700' : '500'}
+                            fill="#181918"
+                            transform={`rotate(-42 ${bx + barW / 2} ${bPad.t + bhTotal + 11})`}
+                          >
+                            {item.name}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </g>
+
+                  {/* Average reference line */}
+                  <line x1={bPad.l} y1={avgY} x2={bPad.l + bwTotal} y2={avgY} stroke="#181918" strokeDasharray="5 4" strokeWidth="1.4" />
+                  <rect x={bPad.l + bwTotal - 160} y={Math.max(4, avgY - 19)} width={156} height={17} rx="6" fill="rgba(255,255,255,0.9)" />
+                  <text x={bPad.l + bwTotal - 8} y={Math.max(15, avgY - 7)} textAnchor="end" fontSize="10" fontWeight="600" fill="#181918">
+                    Rata-rata: {barChart.meta.fmt(barChart.avg)}
+                  </text>
+                </>
+              );
+            })()}
+          </svg>
+          {barTip && (
+            <div className="tooltip" style={{ left: 10, top: 10 }}>
+              <strong>{barTip.item.name}</strong>{!barTip.item.modeled ? ' (NA Model)' : ''}<br />
+              {barChart.meta.label}: <strong>{barChart.meta.fmt(barTip.val)}</strong><br />
+              vs Rata-rata: <strong>{barTip.val >= barChart.avg ? '+' : ''}{fmtDec(((barTip.val - barChart.avg) / (barChart.avg || 1)) * 100, 1)}%</strong>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* BARIS 3: Scatter Plot Korelasi + Grouped Bar Kurang vs Mapan */}
+      <div className="p2-grid-2">
+        {/* 4. Scatter Hubungan Fasilitas */}
+        <div className="card">
+          <div className="card-header" style={{ flexWrap: 'wrap' }}>
+            <div>
+              <div className="card-title">Uji Korelasi: Fasilitas yang Paling Berkaitan dengan Kunjungan</div>
+              <div className="card-sub">
+                {describeCorr(xMeta.corr_y)} (r = {xMeta.corr_y >= 0 ? '+' : ''}{xMeta.corr_y.toFixed(2).replace('.', ',')}) | Garis putus-putus = median
               </div>
             </div>
+            <select className="select-clean" value={scatterXKey} onChange={e => setScatterXKey(e.target.value)} aria-label="Variabel sumbu X">
+              {data.variables.map(v => <option key={v.key} value={v.key}>X: {v.label}</option>)}
+            </select>
+          </div>
 
-            {/* Kurang vs Mapan */}
-            <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ marginBottom: 6 }}>
-                <div>
-                  <div className="card-title">Dampak Infrastruktur: Kurang vs Mapan</div>
-                  <div className="card-sub">Rata-rata wisatawan 2025 ({data.regions.length} daerah)</div>
-                </div>
-              </div>
-              <div className="svg-wrap" style={{ padding: 4 }} onMouseLeave={() => setInfraTip(null)}>
-                <svg viewBox="0 0 540 270" style={{ width: '100%', maxHeight: 168, display: 'block' }}>
-                  <circle cx={124} cy={10} r={4} fill="#18181b" /><text x={132} y={13} fontSize="9.5" fontWeight="700" fill="#18181b">Fasilitas Kurang (&lt; Med)</text>
-                  <circle cx={276} cy={10} r={4} fill="#f25c3b" /><text x={284} y={13} fontSize="9.5" fontWeight="700" fill="#f25c3b">Fasilitas Mapan (&ge; Med)</text>
-                  {infraComp.map((c, i) => {
-                    const rowH = (270 - 30) / infraComp.length, y = 22 + i * rowH + 2, bh = Math.max(5, (rowH - 8) / 2), stPW = 540 - 118 - 44;
-                    return (
-                      <g key={c.name} onMouseEnter={() => setInfraTip(c)} style={{ cursor: 'pointer' }}>
-                        <text x={112} y={y + bh + 4} textAnchor="end" fontSize="9.5" fontWeight="700" fill="#18181b">{c.name}</text>
-                        <rect x={118} y={y} width={(c.k / 5.0) * stPW} height={bh} rx="3" fill="#18181b" />
-                        <rect x={118} y={y + bh + 2} width={(c.m / 5.0) * stPW} height={bh} rx="3" fill="#f25c3b" />
-                        <text x={123 + (c.m / 5.0) * stPW} y={y + bh + 2 + bh - 1} fontSize="8.8" fontWeight="800" fill="#f25c3b">{fmtDec(c.m, 2)} jt</text>
-                      </g>
-                    );
-                  })}
-                </svg>
-                {infraTip && <div className="tooltip" style={{ left: 10, top: 8 }}><strong>{infraTip.name}</strong><br />Kurang: {fmtDec(infraTip.k, 2)} jt &bull; Mapan: {fmtDec(infraTip.m, 2)} jt (+{Math.round(((infraTip.m - infraTip.k) / infraTip.k) * 100)}%)</div>}
-              </div>
-            </div>
-
-            {/* Korelasi Indikator */}
-            <div className="card" style={{ padding: '11px 13px' }}>
-              <div className="card-header" style={{ marginBottom: 6 }}>
-                <div>
-                  <div className="card-title">Korelasi Indikator ke Wisatawan (r)</div>
-                  <div className="card-sub">Korelasi terhadap kunjungan ({data.regions.length} daerah)</div>
-                </div>
-              </div>
-              <div className="p2-bars-compact">
-                {CORR_KEYS.map(k => varMap[k]).filter(Boolean).map(v => {
-                  const isHi = v.corr_y >= 0.5, isOdtw = v.label === 'Potensi ODTW';
+          <div className="svg-wrap" onMouseLeave={() => setScatTip(null)}>
+            <svg viewBox="0 0 560 340" style={{ width: '100%', maxHeight: 310, display: 'block' }}>
+              <rect x={sx(medX)} y={sy(medY)} width={pad.l + pW - sx(medX)} height={pad.t + pH - sy(medY)} fill="rgba(44, 50, 45, 0.06)" />
+              <line x1={sx(medX)} y1={pad.t} x2={sx(medX)} y2={pad.t + pH} stroke="rgba(24, 25, 24, 0.16)" strokeDasharray="4 4" strokeWidth="1.2" />
+              <line x1={pad.l} y1={sy(medY)} x2={pad.l + pW} y2={sy(medY)} stroke="rgba(24, 25, 24, 0.16)" strokeDasharray="4 4" strokeWidth="1.2" />
+              <text x={pad.l + pW / 2} y={332} textAnchor="middle" fontSize="12" fontWeight="400" fill="rgba(28,28,28,0.6)">{xMeta.label}</text>
+              <text x={14} y={pad.t + pH / 2} textAnchor="middle" fontSize="12" fontWeight="400" fill="rgba(28,28,28,0.6)" transform={`rotate(-90 14 ${pad.t + pH / 2})`}>Total Pengunjung 2025 (Juta)</text>
+              <g key={scatterXKey}>
+                {pts.map((pt, idx) => {
+                  const isHl = highlightReg === pt.name;
+                  const op = !filteredSet.has(pt.name) ? 0.15 : (highlightReg && !isHl) ? 0.28 : 1;
                   return (
-                    <div key={v.key} className="p2-bar-item" style={isOdtw ? { background: '#fff1f2' } : undefined}>
-                      <div className="p2-bar-top">
-                        <span>{v.label}{isOdtw ? ' (Lemah)' : ''}</span>
-                        <span style={{ color: isHi ? 'var(--accent)' : 'var(--text-muted)' }}>r = {v.corr_y >= 0 ? '+' : ''}{v.corr_y.toFixed(2).replace('.', ',')}</span>
-                      </div>
-                      <div className="p2-bar-track"><div className={`p2-bar-fill ${isHi ? 'sig' : ''}`} style={{ width: `${Math.max(4, Math.abs(v.corr_y) * 100)}%` }} /></div>
-                    </div>
+                    <circle
+                      key={pt.name}
+                      className="chart-dot"
+                      cx={sx(pt.x)}
+                      cy={sy(pt.y)}
+                      r={isHl ? 8.5 : 6}
+                      fill={pt.color}
+                      stroke={isHl ? '#1C1C1C' : '#FFFFFF'}
+                      strokeWidth={isHl ? 2.5 : 1.5}
+                      opacity={op}
+                      style={{ cursor: 'pointer', animationDelay: `${idx * 16}ms` }}
+                      onClick={() => toggleHl(pt.name)}
+                      onMouseEnter={() => setScatTip(pt)}
+                    />
                   );
                 })}
+              </g>
+            </svg>
+            {scatTip && (
+              <div className="tooltip" style={{ left: 10, top: 10 }}>
+                <strong>{scatTip.name}</strong> ({scatTip.cluster})<br />
+                {xMeta.label}: <strong>{fmtInt(scatTip.x)}</strong><br />
+                Wisatawan: <strong>{scatTip.y.toFixed(2).replace('.', ',')} jt</strong>
               </div>
+            )}
+          </div>
+        </div>
+
+        {/* 5. Dampak Infrastruktur Kurang vs Mapan */}
+        <div className="card p2-card-deep">
+          <div className="card-header">
+            <div>
+              <div className="card-title">Seberapa Besar Dampak Kesiapan Infrastruktur?</div>
+              <div className="card-sub">Rata-rata kunjungan 2025 (juta) pada daerah dengan fasilitas di bawah vs di atas median provinsi</div>
             </div>
+          </div>
+
+          <div className="svg-wrap" onMouseLeave={() => setInfraTip(null)}>
+            <svg viewBox="0 0 560 356" style={{ width: '100%', maxHeight: 340, display: 'block' }}>
+              {(() => {
+                const infraMax = Math.max(5, Math.ceil(Math.max(...infraComp.flatMap(c => [c.k, c.m]), 1)));
+                const leftX = 136;
+                const rightPad = 66;
+                const barAreaW = 560 - leftX - rightPad;
+                const topY = 34;
+                const bottomY = 330;
+                const rowH = (bottomY - topY) / (infraComp.length || 1);
+                const ticks = Array.from({ length: infraMax + 1 }, (_, t) => t);
+
+                return (
+                  <>
+                    {/* Legend */}
+                    <rect x={leftX} y={9} width={10} height={10} rx={3} fill="rgba(255,255,255,0.44)" />
+                    <text x={leftX + 15} y={18} fontSize="11" fontWeight="500" fill="rgba(255,255,255,0.88)">Fasilitas Kurang (&lt; Median)</text>
+                    <rect x={leftX + 178} y={9} width={10} height={10} rx={3} fill="#FFFFFF" />
+                    <text x={leftX + 193} y={18} fontSize="11" fontWeight="600" fill="#FFFFFF">Fasilitas Mapan (&ge; Median)</text>
+
+                    {/* Vertical gridlines & axis ticks */}
+                    {ticks.map(t => {
+                      const gx = leftX + (t / infraMax) * barAreaW;
+                      return (
+                        <g key={t}>
+                          <line x1={gx} y1={topY - 2} x2={gx} y2={bottomY} stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray={t === 0 ? undefined : '3 3'} />
+                          <text x={gx} y={346} textAnchor="middle" fontSize="10" fontWeight="500" fill="rgba(255,255,255,0.78)">
+                            {t === 0 ? '0' : `${t} jt`}
+                          </text>
+                        </g>
+                      );
+                    })}
+
+                    {/* Grouped Horizontal Bars */}
+                    {infraComp.map((c, i) => {
+                      const y = topY + i * rowH + 5;
+                      const wK = Math.max(4, (c.k / infraMax) * barAreaW);
+                      const wM = Math.max(4, (c.m / infraMax) * barAreaW);
+                      return (
+                        <g key={c.name} onMouseEnter={() => setInfraTip(c)} style={{ cursor: 'pointer' }}>
+                          <text x={leftX - 10} y={y + 15} textAnchor="end" fontSize="11.5" fontWeight="600" fill="#FFFFFF">{c.name}</text>
+                          <rect className="p2-hbar-rect" x={leftX} y={y} width={wK} height={11} rx="4" fill="rgba(255,255,255,0.44)" style={{ animationDelay: `${i * 45}ms` }} />
+                          <text x={leftX + wK + 6} y={y + 9} fontSize="10" fontWeight="500" fill="rgba(255,255,255,0.88)">{fmtDec(c.k, 2)} jt</text>
+                          <rect className="p2-hbar-rect" x={leftX} y={y + 13} width={wM} height={12} rx="4" fill="#FFFFFF" style={{ animationDelay: `${i * 45 + 60}ms` }} />
+                          <text x={leftX + wM + 6} y={y + 23} fontSize="10.5" fontWeight="700" fill="#FFFFFF">{fmtDec(c.m, 2)} jt</text>
+                        </g>
+                      );
+                    })}
+                  </>
+                );
+              })()}
+            </svg>
+            {infraTip && (
+              <div className="tooltip" style={{ left: 10, top: 8 }}>
+                <strong>{infraTip.name}</strong><br />
+                Kurang: {fmtDec(infraTip.k, 2)} jt | Mapan: {fmtDec(infraTip.m, 2)} jt (+{Math.round(((infraTip.m - infraTip.k) / infraTip.k) * 100)}%)
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* BARIS 4: Donut & 100% Stacked Bar Komposisi Kategorik */}
+      <div className="card p2-full-card">
+        <div className="card-header" style={{ flexWrap: 'wrap', gap: 10 }}>
+          <div>
+            <div className="card-title">Komposisi Kategorik: Proporsi Daerah vs Kunjungan vs Wasted Value</div>
+            <div className="card-sub">
+              Membandingkan distribusi variabel kategorik terhadap kontribusi kunjungan dan nilai ekonomi yang terlewat
+            </div>
+          </div>
+          <div style={{ display: 'inline-flex', gap: 6, flexWrap: 'wrap' }}>
+            {[
+              { id: 'klaster_wasted', label: 'Klaster Ketimpangan (27)' },
+              { id: 'paradox', label: 'Paradoks ODTW (21)' },
+              { id: 'tipe', label: 'Kabupaten vs Kota (27)' }
+            ].map(m => (
+              <button
+                key={m.id}
+                type="button"
+                className={`btn-pill ${catMode === m.id ? 'active' : ''}`}
+                onClick={() => setCatMode(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="p2-cat-split">
+          {/* Donut Chart */}
+          <div className="svg-wrap" style={{ padding: '14px 12px' }} onMouseLeave={() => setCatTip(null)}>
+            <svg viewBox="0 0 260 220" style={{ width: '100%', maxHeight: 215, display: 'block' }}>
+              {(() => {
+                const R = 64, C = 2 * Math.PI * R;
+                let offset = 0;
+                return (
+                  <g key={catMode}>
+                    {catData.groups.map((g, idx) => {
+                      const frac = g.count / catData.totCount;
+                      const len = frac * C;
+                      const dashOffset = -offset;
+                      offset += len;
+                      return (
+                        <circle
+                          key={g.label}
+                          className="p2-donut-seg"
+                          cx={130}
+                          cy={92}
+                          r={R}
+                          fill="none"
+                          stroke={g.color}
+                          strokeWidth="26"
+                          strokeDasharray={`${len} ${C}`}
+                          strokeDashoffset={dashOffset}
+                          transform="rotate(-90 130 92)"
+                          style={{ cursor: 'pointer', animationDelay: `${idx * 65}ms` }}
+                          onMouseEnter={() => setCatTip(g)}
+                        />
+                      );
+                    })}
+                    <text x={130} y={89} textAnchor="middle" fontSize="22" fontWeight="700" fill="#181918">
+                      {catData.totCount}
+                    </text>
+                    <text x={130} y={106} textAnchor="middle" fontSize="10.5" fontWeight="500" fill="#5A5F5B">
+                      Kab/Kota
+                    </text>
+                  </g>
+                );
+              })()}
+            </svg>
+            <div className="map-legend" style={{ marginTop: 4, justifyContent: 'center' }}>
+              {catData.groups.map(g => (
+                <span key={g.label} className="legend-item" style={{ fontSize: '11.5px', color: '#181918' }}>
+                  <span className="legend-swatch" style={{ background: g.color }} />
+                  {g.label} ({g.count})
+                </span>
+              ))}
+            </div>
+            {catTip && (
+              <div className="tooltip" style={{ left: 10, top: 10 }}>
+                <strong>{catTip.label}</strong><br />
+                Jumlah: <strong>{catTip.count} daerah</strong> ({fmtDec((catTip.count / catData.totCount) * 100, 1)}%)<br />
+                Kunjungan: <strong>{fmtDec(catTip.visits / 1e6, 2)} jt</strong> ({fmtDec((catTip.visits / catData.totVisits) * 100, 1)}%)<br />
+                Wasted Value: <strong>{fmtRpShort(catTip.wasted)}</strong> ({fmtDec((catTip.wasted / catData.totWasted) * 100, 1)}%)
+              </div>
+            )}
+          </div>
+
+          {/* 3 Horizontal 100% Stacked Bars */}
+          <div key={catMode} className="p2-stacked-list">
+            {[
+              { title: 'Proporsi Jumlah Daerah (%)', getV: g => g.count, tot: catData.totCount, fmt: g => `${g.count} daerah` },
+              { title: 'Proporsi Total Kunjungan 2025 (%)', getV: g => g.visits, tot: catData.totVisits, fmt: g => `${fmtDec(g.visits / 1e6, 2)} jt` },
+              { title: 'Proporsi Wasted Value 2025 (%)', getV: g => g.wasted, tot: catData.totWasted, fmt: g => fmtRpShort(g.wasted) }
+            ].map(row => (
+              <div key={row.title} className="p2-stacked-row">
+                <div className="p2-stacked-hdr">
+                  <span>{row.title}</span>
+                </div>
+                <div className="p2-stacked-bar">
+                  {catData.groups.filter(g => row.getV(g) > 0).map(g => {
+                    const pct = (row.getV(g) / row.tot) * 100;
+                    const isDark = g.color === '#2C322D' || g.color === '#7B917E';
+                    return (
+                      <div
+                        key={g.label}
+                        className="p2-stacked-seg"
+                        style={{
+                          width: `${pct}%`,
+                          background: g.color,
+                          color: isDark ? '#FFFFFF' : '#181918'
+                        }}
+                        title={`${g.label}: ${row.fmt(g)} (${fmtDec(pct, 1)}%)`}
+                      >
+                        {pct >= 11 ? `${fmtDec(pct, 1)}%` : ''}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

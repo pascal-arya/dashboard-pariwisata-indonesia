@@ -40,3 +40,17 @@ export function calcInfraComparison(regions, items) {
     return { name, k: avgM(low), m: avgM(hi) };
   });
 }
+
+export function calcEconomicImpact(visitsGain, wastedSummary) {
+  const gain = Math.max(0, Number(visitsGain) || 0);
+  const spendPerVisit = wastedSummary?.spend_per_visit_rp || 1456330;
+  const totalRp = gain * spendPerVisit;
+  const assumptions = wastedSummary?.assumptions || [];
+  const breakdown = assumptions.map((a) => ({
+    komponen: a.komponen,
+    nilaiPerVisit: a.nilai_rp,
+    rp: gain * (a.nilai_rp || 0),
+    sharePct: spendPerVisit > 0 ? Math.round(((a.nilai_rp || 0) / spendPerVisit) * 100) : 0
+  }));
+  return { totalRp, spendPerVisit, breakdown };
+}
