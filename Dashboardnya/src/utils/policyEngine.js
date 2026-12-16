@@ -14,7 +14,7 @@ export const QUADRANT_META = {
   quick_win: {
     id: 'quick_win',
     label: 'Quick Wins',
-    shortDesc: 'Infrastruktur relatif siap, potensi besar tinggal dipanen',
+    shortDesc: 'Infrastruktur sudah siap, sementara potensi ekonomi & tambahan wisatawannya tinggi sehingga cepat menghasilkan',
     color: '#181918',
     dot: '#7B917E',
     bg: '#C8D6C3'
@@ -22,7 +22,7 @@ export const QUADRANT_META = {
   structural: {
     id: 'structural',
     label: 'Prioritas APBD',
-    shortDesc: 'Potensi wisata besar, butuh paket pembangunan lintas dinas',
+    shortDesc: 'Potensi ekonomi & tambahan wisatawannya besar, tapi jalan, hotel, dan fasilitas dasarnya masih tertinggal sehingga perlu pembangunan APBD bersama',
     color: '#FFFFFF',
     dot: '#2C322D',
     bg: '#181918'
@@ -30,7 +30,7 @@ export const QUADRANT_META = {
   scale: {
     id: 'scale',
     label: 'Skalakan Kualitas',
-    shortDesc: 'Sudah mapan; dorong lama tinggal, MICE & wisatawan asing',
+    shortDesc: 'Infrastruktur sudah mapan dan potensi tambahannya kecil; fokus tingkatkan mutu layanan agar wisatawan betah menginap lebih lama & belanja lebih banyak',
     color: '#181918',
     dot: '#A5B7A1',
     bg: '#DCE4D7'
@@ -38,7 +38,7 @@ export const QUADRANT_META = {
   develop: {
     id: 'develop',
     label: 'Pengembangan Bertahap',
-    shortDesc: 'Perkuat koridor wisata harian & sinergi wilayah sekitar',
+    shortDesc: 'Infrastruktur masih tertinggal dan potensi tambahannya relatif kecil; perkuat bertahap untuk wisata harian akhir pekan',
     color: '#181918',
     dot: '#C5C9C2',
     bg: '#E4E6E2'
@@ -189,6 +189,10 @@ export function generatePolicyPlaybook(reg, data) {
     status: akomStatus,
     statusLabel: akomStatus === 'high' ? 'Prioritas Tinggi' : akomStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
     metricSummary: `${fmtInt(hbUnit)} hotel bintang | ${fmtInt(hbKamar)} kamar`,
+    metricPills: [
+      { iconKey: 'Hotel Bintang', text: `${fmtInt(hbUnit)} hotel bintang` },
+      { iconKey: 'Hotel Bintang', text: `${fmtInt(hbKamar)} kamar` }
+    ],
     headline: akomHeadline,
     action: akomAction,
     agency: akomAgency,
@@ -229,6 +233,12 @@ export function generatePolicyPlaybook(reg, data) {
     status: jalanStatus,
     statusLabel: jalanStatus === 'high' ? 'Prioritas Tinggi' : jalanStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
     metricSummary: `${fmtInt(jalanKm)} km (Negara ${fmtInt(jNegara)} | Prov ${fmtInt(jProv)} | Kab/Kota ${fmtInt(jKab)})`,
+    metricPills: [
+      { iconKey: 'Jalan', text: `Total ${fmtInt(jalanKm)} km` },
+      { iconKey: 'Jalan', text: `Negara ${fmtInt(jNegara)}` },
+      { iconKey: 'Jalan', text: `Prov ${fmtInt(jProv)}` },
+      { iconKey: 'Jalan', text: `Kab/Kota ${fmtInt(jKab)}` }
+    ],
     headline: jalanHeadline,
     action: jalanAction,
     agency: jalanAgency,
@@ -263,6 +273,9 @@ export function generatePolicyPlaybook(reg, data) {
     status: rmStatus,
     statusLabel: rmStatus === 'high' ? 'Prioritas Tinggi' : rmStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
     metricSummary: `${fmtInt(rmUnit)} rumah makan & restoran`,
+    metricPills: [
+      { iconKey: 'Rumah Makan', text: `${fmtInt(rmUnit)} rumah makan & restoran` }
+    ],
     headline: rmHeadline,
     action: rmAction,
     agency: rmAgency,
@@ -296,6 +309,10 @@ export function generatePolicyPlaybook(reg, data) {
     status: hsStatus,
     statusLabel: hsStatus === 'high' ? 'Prioritas Tinggi' : hsStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
     metricSummary: `${fmtInt(klinik)} klinik | Crime rate ${fmtInt(crimeRate)}/100 rb`,
+    metricPills: [
+      { iconKey: 'Klinik Pratama', text: `${fmtInt(klinik)} klinik` },
+      { iconKey: 'Kriminalitas', text: `Crime rate ${fmtInt(crimeRate)}/100 rb` }
+    ],
     headline: hsHeadline,
     action: hsAction,
     agency: hsAgency,
@@ -329,6 +346,10 @@ export function generatePolicyPlaybook(reg, data) {
     status: wasteStatus,
     statusLabel: wasteStatus === 'high' ? 'Prioritas Tinggi' : wasteStatus === 'mid' ? 'Perlu Ditingkatkan' : 'Sudah Baik',
     metricSummary: `${fmtDec(sampahPct, 1)}% terolah (${fmtDec(sampahTon, 0)} ton/hari)`,
+    metricPills: [
+      { iconKey: 'Sampah', text: `${fmtDec(sampahPct, 1)}% terolah` },
+      { iconKey: 'Sampah', text: `${fmtDec(sampahTon, 0)} ton/hari` }
+    ],
     headline: wasteHeadline,
     action: wasteAction,
     agency: wasteAgency,
@@ -381,17 +402,17 @@ export function buildPolicyBriefText(reg, playbook, roleModel, quadrant) {
   const wastedRp = reg.wasted?.wasted_value_rp || 0;
   const top3 = playbook.slice(0, 3);
   const lines = [
-    `RINGKASAN KEBIJAKAN PARIWISATA 2025 — ${reg.name.toUpperCase()}`,
+    `RINGKASAN KEBIJAKAN PARIWISATA 2025: ${reg.name.toUpperCase()}`,
     `==================================================`,
     `• Realisasi Kunjungan 2025 : ${fmtInt(reg.y_total)} wisatawan (${fmtInt(reg.metrics[KEY_ODTW]?.val ?? 0)} ODTW)`,
-    `• Wasted Value ODTW        : ${wastedRp > 0 ? fmtRpShort(wastedRp) : 'Sudah melampaui benchmark provinsi'}`,
+    `• Potensi Ekonomi Diraih   : ${wastedRp > 0 ? fmtRpShort(wastedRp) : 'Sudah melampaui benchmark provinsi'}`,
     `• Skor Kesiapan Infrastruktur: ${quadrant.readiness}/100 (${quadrant.label})`,
     ``,
     `3 PRIORITAS AKSI PEMERINTAH:`,
     ...top3.map((p, i) => `${i + 1}. [${p.statusLabel}] ${p.pillar}\n   - Temuan : ${p.headline}\n   - Aksi   : ${p.action}\n   - Instansi: ${p.agency}`),
     ``,
     `BENCHMARK DAERAH ACUAN:`,
-    roleModel.isTopPerformer ? roleModel.summary : `${roleModel.peer.name} — ${roleModel.summary}`
+    roleModel.isTopPerformer ? roleModel.summary : `${roleModel.peer.name}: ${roleModel.summary}`
   ];
   return lines.join('\n');
 }

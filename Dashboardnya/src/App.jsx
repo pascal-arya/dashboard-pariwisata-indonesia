@@ -12,12 +12,14 @@ const TABS = [
   { value: 1, label: 'Overview' },
   { value: 2, label: 'Eksplorasi' },
   { value: 3, label: 'Rekomendasi Daerah' },
-  { value: 4, label: 'Aksi Pemerintah' }
+  { value: 4, label: 'Aksi Pemprov' }
 ];
 
 export default function App() {
   const [page, setPage] = useState(1);
   const [selectedRegion, setSelectedRegion] = useState('Pangandaran');
+  const [policyView, setPolicyView] = useState('matrix');
+  const [exploreFocus, setExploreFocus] = useState(null);
   const [methodOpen, setMethodOpen] = useState(false);
 
   useEffect(() => {
@@ -55,13 +57,23 @@ export default function App() {
     return () => observer.disconnect();
   }, [page]);
 
+  const handleGoExplore = (target = null) => {
+    setExploreFocus(target ? { target, ts: Date.now() } : null);
+    setPage(2);
+  };
+
   const handleGoRecommend = (regionName) => {
     if (regionName) setSelectedRegion(regionName);
     setPage(3);
   };
 
   const handleGoPolicy = (regionName) => {
-    if (regionName) setSelectedRegion(regionName);
+    if (regionName) {
+      setSelectedRegion(regionName);
+      setPolicyView('playbook');
+    } else {
+      setPolicyView('matrix');
+    }
     setPage(4);
   };
 
@@ -84,7 +96,10 @@ export default function App() {
           <SlidingToggle
             options={TABS}
             value={page}
-            onChange={setPage}
+            onChange={nextPage => {
+              setExploreFocus(null);
+              setPage(nextPage);
+            }}
             sliderClassName="nav-slider"
             role="tablist"
             ariaLabel="Halaman Dashboard"
@@ -96,7 +111,7 @@ export default function App() {
         {page === 1 && (
           <Page1Overview
             data={data}
-            onGoExplore={() => setPage(2)}
+            onGoExplore={handleGoExplore}
             onGoPolicy={() => handleGoPolicy()}
             onOpenMethod={() => setMethodOpen(true)}
           />
@@ -105,6 +120,8 @@ export default function App() {
           <Page2Explore
             data={data}
             mapPaths={mapPaths}
+            exploreFocus={exploreFocus}
+            onClearExploreFocus={() => setExploreFocus(null)}
             onGoRecommend={handleGoRecommend}
             onGoPolicy={handleGoPolicy}
           />
@@ -124,6 +141,8 @@ export default function App() {
             data={data}
             selectedRegion={selectedRegion}
             onSelectRegion={setSelectedRegion}
+            policyView={policyView}
+            onChangePolicyView={setPolicyView}
           />
         )}
       </div>

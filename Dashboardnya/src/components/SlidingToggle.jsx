@@ -26,7 +26,17 @@ export default function SlidingToggle({
 
   useEffect(() => {
     window.addEventListener('resize', updateSlider);
-    return () => window.removeEventListener('resize', updateSlider);
+    document.fonts?.ready?.then(updateSlider);
+    const activeEl = btnRefs.current[value];
+    let ro;
+    if (activeEl && typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateSlider);
+      ro.observe(activeEl);
+    }
+    return () => {
+      window.removeEventListener('resize', updateSlider);
+      if (ro) ro.disconnect();
+    };
   }, [value]);
 
   return (
